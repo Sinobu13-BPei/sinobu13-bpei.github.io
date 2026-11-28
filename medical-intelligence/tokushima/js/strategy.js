@@ -1,7 +1,7 @@
 
 /* Additional published research visualisations; no cookies or personal data. */
 (()=>{
-const D=window.TOKUSHIMA_RESEARCH||null;
+let D=window.TOKUSHIMA_RESEARCH||null;
 const esc=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
 const byId=id=>document.getElementById(id);
 function srcLink(url,title='原典'){return '<a class="src-link" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(title)+' ↗</a>'}
@@ -53,7 +53,7 @@ function associationGeo(){
 }
 function addExistingFacilityLinks(){const tb=byId('hospitalRows');if(tb){Array.from(tb.rows).forEach(row=>{if(row.cells.length<6)return;const name=row.cells[0]?.textContent?.trim()||'';const found=D.institutions.find(p=>p[0]===name);let a=document.createElement('a');a.textContent='地理院地図';a.className='btn';a.style.padding='4px 8px';a.style.marginLeft='6px';a.target='_blank';a.rel='noopener';a.href=found?gsi(found[3],found[4]):'https://maps.gsi.go.jp/#12/34.04/134.52/';a.title=found?'参考位置を地理院地図で見る':'徳島県の地理院地図を表示（施設位置ではありません）';row.cells[5].appendChild(a)})}}
 function drawCharts(){if(!window.Chart||!D)return;Chart.defaults.font.family='"Meiryo UI",Meiryo,"Yu Gothic",sans-serif';Chart.defaults.color='#426075';let c=byId('deep-doctors');if(c)new Chart(c,{type:'bar',data:{labels:D.areas.map(a=>a.name),datasets:[{label:'2024 医師数',data:D.areas.map(a=>a.doctors2024),backgroundColor:['#247bb1','#d48252','#66a185']} ]},options:{plugins:{legend:{display:false}},scales:{y:{beginAtZero:true}},responsive:true,maintainAspectRatio:false}});c=byId('deep-devices');if(c)new Chart(c,{type:'bar',data:{labels:D.equipment.map(e=>e.label),datasets:[{label:'徳島県（旧計画）',data:D.equipment.map(e=>e.prefRate),backgroundColor:'#167eb0'},{label:'全国（同計画）',data:D.equipment.map(e=>e.nationalRate),backgroundColor:'#cba05b'}]},options:{indexAxis:'y',plugins:{legend:{position:'bottom'}},scales:{x:{beginAtZero:true,title:{display:true,text:'調整人口あたり台数：2020年計画記載値'}}},responsive:true,maintainAspectRatio:false}})}
-function init(){if(!D){fetch('./data/research.json').then(r=>r.json()).then(v=>{window.TOKUSHIMA_RESEARCH=v;render()}).catch(()=>{const p=byId('research-load');if(p)p.textContent='外部データを読み込めません。公開HTMLの本文・原典リンクを参照してください。'});return}render()}
+function init(){if(!D){fetch('./data/research.json').then(r=>r.json()).then(v=>{D=v;window.TOKUSHIMA_RESEARCH=v;render()}).catch(()=>{const p=byId('research-load');if(p)p.textContent='外部データを読み込めません。公開HTMLの本文・原典リンクを参照してください。'});return}render()}
 for(let i=0;i<5;i++){let input=byId('weight-'+i);if(input)input.addEventListener('input',()=>{byId('weight-view-'+i).textContent=input.value+'%';calc()})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
