@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>老健から特養への転換戦略</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 中央銀行の調査月報のように、冷静で数字に誠実な戦略レポート
+   IDEA: 病院の経営会議に配る「政策と市場の調査月報」。分析の流れ（PEST→KSF）を一本の道として見せる
+   PICTURE: 分析フローの道しるべ、ポジショニングマップ、47都道府県タイルマップ（Google マップ連動）
+   COLOUR and TYPE: 白地・墨・深いティール(老健)＋琥珀(特養)＋青(介護医療院)＋赤(リスク)／Noto Serif JP見出し＋Noto Sans JP本文
+   LAYOUT: 結論とKSF→市場データ→地図→分析7段階→KSF→特養化の判断→グループ・病院→行動→出典 */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e6ecee);--mute:light-dark(#56616b,#9aa9b0);
+--rule:light-dark(#d9dee2,#25343a);--panel:light-dark(#f4f7f8,#121d20);
+--teal:light-dark(#0b5d63,#4fb3b8);--amb:light-dark(#b06c06,#e6a843);--red:light-dark(#b23a2b,#ef7d6c);--grn:light-dark(#2f6b3a,#7cc48a);--sky:light-dark(#3f659c,#8fb0de);--gry:light-dark(#7d8790,#6f7d84)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--teal);text-underline-offset:2px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.band.alt{background:var(--panel)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Noto Serif JP",serif;line-height:1.3;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(28px,4.2vw,44px);line-height:1.2}h2{font-size:clamp(22px,2.6vw,30px)}h3{font-size:17px}
+.kicker{font:700 13.5px "Noto Sans JP";color:var(--teal);margin:0 0 6px}
+p{max-width:72ch}.mute{color:var(--mute)}.sm{font-size:13.5px}
+hr{border:0;border-top:1px solid var(--rule);margin:0}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.scroll{overflow-x:auto}html{scroll-padding-top:64px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+nav.top{display:flex;gap:6px;padding:10px max(5vw,16px);border-bottom:1px solid var(--rule);background:var(--bg);font-size:14px;overflow-x:auto}
+nav.top a{flex:none;padding:7px 12px;border:1px solid var(--rule);border-radius:99px;text-decoration:none;color:var(--ink);white-space:nowrap}
+@media(min-width:900px){nav.top{position:sticky;top:0;z-index:5}}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.verdict{border-left:4px solid var(--teal);padding:2px 0 2px 16px;font-size:17px;margin:14px 0}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.kpi{background:var(--bg);padding:12px 14px}.kpi b{display:block;font:700 clamp(22px,2.6vw,30px)/1.15 "Noto Sans JP";white-space:nowrap}
+.kpi span{display:block;font-size:13px;color:var(--mute);line-height:1.45}.up{color:var(--grn)}.dn{color:var(--red)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:980px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:460px){.grid4{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--bg);border:1px solid var(--rule);border-radius:10px;padding:16px 18px}.alt .card{background:var(--bg)}
+.card h3{margin-bottom:.35em}.card ul{margin:.3em 0 0;padding-left:1.15em}.card li{margin:.3em 0}
+.chart h3{margin-bottom:.15em}.note{font-size:13px;color:var(--mute);margin:.4em 0 0;max-width:none}
+table{border-collapse:collapse;width:100%;font-size:14.5px}th,td{border-bottom:1px solid var(--rule);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-weight:700;background:var(--panel)}.alt th{background:var(--bg)}td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin:6px 0}.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.bars .row{display:grid;grid-template-columns:minmax(6.5em,9.5em) minmax(0,1fr) 4.4em;gap:10px;align-items:center;margin:5px 0;font-size:14px;line-height:1.35}
+.bars .track{background:var(--panel);height:16px;border-radius:3px;position:relative}.alt .bars .track{background:var(--bg)}.bars .fill{height:100%;border-radius:3px}
+.bars .mk{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+.bars .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bars .hl>span:first-child{font-weight:700}
+.dv .track{display:flex;background:none}.dv .half{width:50%;height:16px;display:flex}.dv .half.l{justify-content:flex-end;border-right:2px solid var(--ink)}
+.stk{display:flex;height:26px;border-radius:4px;overflow:hidden;margin:4px 0 2px}.stk div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;white-space:nowrap;overflow:hidden}
+.picto{display:flex;flex-wrap:wrap;gap:2px}.picto svg{width:16px;height:20px}
+.prow{display:grid;grid-template-columns:4.2em minmax(0,1fr) 5em;align-items:center;gap:8px;font-size:13.5px;margin:4px 0}
+.beds{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:3px;max-width:460px}.beds span{aspect-ratio:1;border-radius:3px}
+.steps{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;list-style:none;padding:0;margin:0}
+.steps li a{display:flex;flex-direction:column;justify-content:center;height:100%;min-height:72px;padding:10px;border-radius:8px;background:var(--bg);border:1px solid var(--rule);text-decoration:none;color:var(--ink);position:relative}
+.steps li a b{font-size:16px}.steps li a span{font-size:12px;color:var(--mute);line-height:1.4}
+.steps li:last-child a{background:var(--teal);border-color:var(--teal);color:#fff}.steps li:last-child a span{color:#e5f2f2}
+@media(max-width:900px){.steps{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:460px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;list-style:none;padding:0;margin:8px 0 0;counter-reset:f}
+.flow li{counter-increment:f;background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:10px;font-size:13.5px;line-height:1.45}
+.flow li::before{content:counter(f);display:block;font:700 20px "Noto Sans JP";color:var(--teal)}
+.flow li:last-child{background:var(--amb);border-color:var(--amb);color:#fff}.flow li:last-child::before{color:#fff}
+@media(max-width:700px){.flow{grid-template-columns:minmax(0,1fr)}.flow li{display:flex;gap:10px;align-items:center}.flow li::before{font-size:16px}}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+.ctrl button{font:inherit;font-size:14px;min-height:44px;padding:8px 14px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:8px;cursor:pointer}
+.ctrl button[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+button:focus-visible,a:focus-visible,th:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
+.mapwrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){.mapwrap{grid-template-columns:minmax(0,1fr)}}
+.jmap{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));grid-template-rows:repeat(13,minmax(0,1fr));gap:3px;aspect-ratio:1;max-width:620px}
+.jmap button{border:0;border-radius:4px;font:700 clamp(9px,1.3vw,13px)/1 "Noto Sans JP";padding:0;cursor:pointer;transition:transform .15s}
+.jmap button:hover,.jmap button[aria-pressed=true]{transform:scale(1.12);z-index:2;outline:2px solid var(--ink)}
+@media(prefers-reduced-motion:reduce){.jmap button{transition:none}}
+.info{min-height:180px}.info .links{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin-top:8px}
+.tag{flex:none;display:inline-block;font-size:12.5px;padding:1px 8px;border-radius:99px;border:1px solid var(--rule);margin:2px 4px 2px 0;white-space:nowrap;background:var(--bg)}
+.hi{background:var(--teal);color:#fff;border-color:var(--teal)}.md{background:var(--amb);color:#fff;border-color:var(--amb)}.lo{background:var(--panel)}.rd{background:var(--red);color:#fff;border-color:var(--red)}
+.vr td:nth-child(n+2):nth-child(-n+5){text-align:center;white-space:nowrap}
+.y{color:var(--grn);font-weight:700}.nn{color:var(--red);font-weight:700}.pp{color:var(--amb);font-weight:700}
+.ksf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:k}
+@media(max-width:900px){.ksf{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.ksf{grid-template-columns:minmax(0,1fr)}}
+.ksf .card{border-top:4px solid var(--teal)}.ksf .card h3::before{counter-increment:k;content:"KSF " counter(k) "　";color:var(--teal);font-family:"Noto Sans JP";font-size:13px}
+.ksf .kpi-t{font-size:13.5px;background:var(--panel);border-radius:6px;padding:6px 10px;margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0;padding:0;list-style:none}.chips li{font-size:13.5px;border:1px solid var(--teal);color:var(--teal);border-radius:99px;padding:3px 10px;background:var(--bg)}
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));border-top:3px solid var(--teal);margin-top:14px}
+.timeline div{padding:12px 12px 0 0;position:relative;font-size:14px}.timeline div::before{content:"";position:absolute;top:-9px;left:0;width:14px;height:14px;border-radius:50%;background:var(--teal);border:3px solid var(--bg)}
+.timeline b{display:block;font-size:15px}
+.src li{margin:.3em 0;font-size:13.5px;overflow-wrap:anywhere}
+.callout{background:var(--teal);color:#fff;border-radius:10px;padding:14px 18px}.callout a{color:#fff;font-weight:700}
+.fac{list-style:none;padding:0;margin:8px 0 0;font-size:13.5px}.fac li{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;padding:6px 0;border-top:1px dashed var(--rule)}.fac li b{flex:1 1 12em}
+footer{background:var(--panel);border-top:1px solid var(--rule)}
+@media(max-width:600px){body{font-size:15.5px}table{font-size:13px}.bars .row{grid-template-columns:7em minmax(0,1fr) 3.9em;font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.vr.stack td{text-align:start!important}}
+
+#econ input{width:100%;max-width:155px;min-height:44px;font:inherit;font-size:16px;padding:6px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink)}#econ{min-width:300px} .scroll{-webkit-overflow-scrolling:touch} @media(max-width:600px){nav.top{position:sticky;top:0;z-index:9;padding-top:max(8px,env(safe-area-inset-top))}nav.top a{min-height:44px;display:flex;align-items:center}.band{padding:24px 16px}.kpi b{font-size:clamp(16px,5vw,23px);white-space:normal}.fig{overflow:hidden}.jmap{gap:2px}.jmap button{font-size:9px}.card{padding:14px}.timeline{grid-template-columns:1fr;border-top:0;border-left:3px solid var(--teal);padding-left:15px}.timeline div::before{left:-24px;top:15px}#econ th,#econ td{padding:6px}.wrap{overflow-wrap:anywhere}} @supports not (color:light-dark(white,black)){:root{--bg:#fff;--ink:#14161a;--mute:#56616b;--rule:#d9dee2;--panel:#f4f7f8;--teal:#0b5d63;--amb:#b06c06;--red:#b23a2b;--grn:#2f6b3a;--sky:#3f659c;--gry:#7d8790}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav class="top" aria-label="目次">
+<a href="#summary">結論</a><a href="#market">市場データ</a><a href="#map">47都道府県</a><a href="#pest">PEST</a><a href="#c3">3C</a><a href="#stp">STP</a><a href="#mix">4P・4C</a><a href="#vrio">VRIO</a><a href="#f5">5F</a><a href="#ksf">KSF</a><a href="#decision">特養化の判断</a><a href="#groups">グループ・病院</a><a href="#action">次の行動</a><a href="#deep">深掘り・採算試算</a><a href="#sources">出典</a>
+</nav>
+
+<!-- 1. 結論 -->
+<header class="band" id="summary"><div class="wrap">
+<p class="kicker">調査レポート｜2026年11月30日時点｜病院（老健を運営する法人）の立場で分析</p>
+<div class="hero">
+<div>
+<h1>老健の特養化は、病院経営の万能薬ではない。<br>勝ち筋は「医療を持つ介護」の再設計</h1>
+<p class="verdict"><b>結論：</b>医療法人は特養を開設できず、特養の添付調査の全国平均では収支差率が老健よりわずかに低く、入所希望者も減っています。老健の勝ち負けを決めているのは「特養かどうか」ではなく、<b>稼働率・類型（在宅復帰の機能）・人件費率</b>です。特養化に合理性があるのは、大都市部・下位類型の老健・関連の社会福祉法人ありの3条件を重要な判断材料としますが、個別条件によって異なります。</p>
+<p class="sm"><b>分析から導いたKSF（成功の鍵）</b></p>
+<ul class="chips"><li>稼働率92%以上</li><li>在宅強化型以上への類型アップ</li><li>人件費率60%前後</li><li>在宅医療と組む医療機能</li><li>地域と制度に合わせた再編</li><li>病院・老健・在宅の一体経営</li></ul>
+<p class="sm mute" style="margin-top:12px">補足：国の支援は減っていません。介護分野の補正予算は令和6年度1,103億円→令和7年度2,721億円と2.5倍です<a href="#s1">[1]</a><a href="#s24">[24]</a>。</p>
+</div>
+<div>
+<div class="kpis" role="list">
+<div class="kpi" role="listitem"><span>老健 施設数（2024）</span><b>4,214</b><span class="dn">前年比 ▲36</span></div>
+<div class="kpi" role="listitem"><span>特養 施設数（2024）</span><b>8,621</b><span class="up">前年比 +73</span></div>
+<div class="kpi" role="listitem"><span>収支差率（R7決算）</span><b>0.8%｜0.7%</b><span>老健｜特養</span></div>
+<div class="kpi" role="listitem"><span>赤字施設の割合（R7決算）</span><b>48.2%｜49.1%</b><span>老健｜特養</span></div>
+<div class="kpi" role="listitem"><span>利用率（2024）</span><b>88.2%｜94.5%</b><span>老健｜特養</span></div>
+<div class="kpi" role="listitem"><span>特養入所申込者（要介護3+）</span><b>20.6万人</b><span class="dn">3年で ▲18.4%</span></div>
+</div>
+<p class="note">出典：<a href="#s2">[2]</a><a href="#s3">[3]</a><a href="#s5">[5]</a><a href="#s25">[25]</a></p>
+</div>
+</div>
+<h3 style="margin-top:28px">分析の流れ</h3>
+<ol class="steps">
+<li><a href="#pest"><b>PEST</b><span>外部環境</span></a></li>
+<li><a href="#c3"><b>3C</b><span>顧客・競合・自社</span></a></li>
+<li><a href="#stp"><b>STP</b><span>誰に・どの立ち位置で</span></a></li>
+<li><a href="#mix"><b>4P</b><span>提供側の打ち手</span></a></li>
+<li><a href="#mix"><b>4C</b><span>利用者・家族の視点</span></a></li>
+<li><a href="#vrio"><b>VRIO</b><span>経営資源の強さ</span></a></li>
+<li><a href="#f5"><b>5F</b><span>業界の力関係</span></a></li>
+<li><a href="#ksf"><b>KSF</b><span>成功の鍵</span></a></li>
+</ol>
+</div></header>
+<hr>
+
+<!-- 2. 市場データ -->
+<section class="band alt" id="market"><div class="wrap">
+<p class="kicker">市場データ</p>
+<h2>老健は2019年がピークで減少、長期療養の受け皿は介護医療院へ。採算は全サービスで最低水準</h2>
+<div class="legend"><span><i style="background:var(--amb)"></i>特養</span><span><i style="background:var(--teal)"></i>老健</span><span><i style="background:var(--sky)"></i>介護医療院</span><span><i style="background:var(--gry)"></i>介護療養型医療施設（2024年3月廃止）</span></div>
+<div class="grid2">
+<div class="chart"><h3>施設数の推移（2000〜2024年）</h3><div class="fig"><svg id="cCount" role="img" aria-label="特養と老健の施設数推移"></svg></div><p class="note">網かけの2009〜14年は調査方法の変更期のため掲載していません<a href="#s2">[2]</a>。</p></div>
+<div class="chart"><h3>定員の推移</h3><div class="fig"><svg id="cCap" role="img" aria-label="特養と老健の定員推移"></svg></div><p class="note">2024年：特養604,469人（+1.1%）、老健365,939人（▲0.9%）<a href="#s25">[25]</a>。</p></div>
+<div class="chart"><h3>長期療養の受け皿の入れ替わり（2017〜2024年）</h3><div class="fig"><svg id="cShift" role="img" aria-label="介護医療院と介護療養型医療施設の施設数推移"></svg></div><p class="note">介護医療院は2024年に917施設（前年比+15.9%）<a href="#s2">[2]</a>。</p></div>
+<div class="chart"><h3>開設主体の構成（2024年）</h3><div id="ownerBars"></div>
+<div class="legend"><span><i style="background:var(--amb)"></i>社会福祉法人</span><span><i style="background:var(--teal)"></i>医療法人</span><span><i style="background:var(--sky)"></i>地方公共団体等</span><span><i style="background:var(--gry)"></i>その他</span></div>
+<p class="note">特養の95.7%は社会福祉法人、老健の75.5%は医療法人<a href="#s25">[25]</a>。</p></div>
+</div>
+
+<div class="grid2" style="margin-top:28px">
+<div class="chart"><h3>全介護サービスの収支差率（令和7年度決算）</h3><div class="bars" id="svcBars"></div>
+<p class="note">棒＝令和7年度、縦線＝令和6年度。税引前・補助金を除く<a href="#s3">[3]</a>。</p></div>
+<div>
+<div class="chart"><h3>老健の赤字施設割合と利益率（WAM融資先）</h3><div class="fig" style="min-height:270px"><svg id="cRoken" role="img" aria-label="老健の赤字施設割合と事業利益率の推移"></svg></div>
+<div class="legend"><span><i style="background:var(--red)"></i>赤字施設割合</span><span><i style="background:var(--teal)"></i>事業利益率</span></div>
+<p class="note">2022年度が底（赤字41.6%）<a href="#s26">[26]</a>。対象は融資先で、厚労省調査とは異なります。</p></div>
+<div class="chart" style="margin-top:14px"><h3>特養の赤字施設割合：従来型とユニット型（WAM）</h3><div class="fig" style="min-height:240px"><svg id="cToku" role="img" aria-label="特養の従来型とユニット型の赤字割合推移"></svg></div>
+<div class="legend"><span><i style="background:var(--amb)"></i>従来型（多床室中心）</span><span><i style="background:var(--sky)"></i>ユニット型</span></div>
+<p class="note">老健を多床室のまま特養にすると「従来型」に入ります<a href="#s22">[22]</a>。</p></div>
+</div>
+</div>
+
+<div class="grid2" style="margin-top:28px">
+<div class="chart"><h3>病院の赤字割合（調査別）</h3><div class="bars" id="hospBars"></div>
+<p class="note">調査ごとに対象と定義が異なります<a href="#s4">[4]</a><a href="#s14">[14]</a><a href="#s27">[27]</a><a href="#s28">[28]</a><a href="#s29">[29]</a>。病院の医業利益率は2024年度△7.8%→2025年度△8.1%<a href="#s4">[4]</a>。</p></div>
+<div class="chart"><h3>国の賃上げ支援（介護職員1人あたり月額相当）</h3><div class="fig" style="min-height:260px"><svg id="cPay" role="img" aria-label="介護職員の賃上げ支援額の推移"></svg></div>
+<div class="legend"><span><i style="background:var(--teal)"></i>基本</span><span><i style="background:var(--amb)"></i>生産性向上などの上乗せ</span></div>
+<p class="note">出典<a href="#s30">[30]</a><a href="#s31">[31]</a><a href="#s1">[1]</a><a href="#s10">[10]</a>。上乗せの要件に生産性向上の取組が入り、テクノロジー導入が報酬に直結しています。</p></div>
+</div>
+<div class="chart" style="margin-top:20px"><h3>介護分野の補正予算（億円）</h3><div id="budgetStk"></div>
+<p class="note">令和6年度補正<a href="#s24">[24]</a>／令和7年度補正<a href="#s1">[1]</a>。施設が直接受け取れるのは、サービス継続支援（定員1人6千円）、食材料費支援（定員1人1.8万円）、大規模修繕（基準単価6,160万円）など。病院の病床削減には1床410.4万円の支援があります<a href="#s12">[12]</a>。</p></div>
+</div></section>
+<hr>
+
+<!-- 3. 地図 -->
+<section class="band" id="map"><div class="wrap">
+<p class="kicker">47都道府県マップ</p>
+<h2>特養が足りないのは都市部。老健は西日本と地方に厚い</h2>
+<p>指標を選ぶと色が変わります。県をタップすると右に数値が出て、Google マップと厚生労働省の介護事業所検索へのリンクが開けます。</p>
+<div class="ctrl" role="group" aria-label="表示する指標">
+<button data-m="tkd" aria-pressed="true">特養／高齢者10万人</button>
+<button data-m="rkd" aria-pressed="false">老健／高齢者10万人</button>
+<button data-m="med" aria-pressed="false">老健の医療法人比率</button>
+<button data-m="wt" aria-pressed="false">特養申込者の割合</button>
+<button data-m="wd" aria-pressed="false">申込者割合の変化</button>
+<button data-m="ag" aria-pressed="false">高齢化率の伸び</button>
+</div>
+<div class="mapwrap">
+<div><div class="jmap" id="jmap" role="group" aria-label="日本のタイルマップ"></div><div class="legend" id="mapLegend"></div></div>
+<div class="card info" id="mapInfo" aria-live="polite"><h3>読み方</h3><p class="sm">東京・神奈川・埼玉・千葉・愛知・大阪は特養の密度が低く、需要は2040年以降も伸びる「都市型」です。山梨・島根・秋田は要介護認定者に占める特養申込者の割合が高く、地方でも特養のニーズが残っています。鳥取・徳島・大分・熊本は老健の密度が高く、老健どうしの競争が激しい地域です。</p></div>
+</div>
+<div class="grid2" style="margin-top:24px"><div class="chart"><h3>特養の密度が高い10県</h3><div class="bars" id="rankTop"></div></div><div class="chart"><h3>特養の密度が低い10都府県</h3><div class="bars" id="rankLow"></div></div></div>
+<details style="margin-top:20px"><summary style="cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center">47都道府県の一覧表を開く（見出しで並べ替え）</summary>
+<div class="scroll" style="max-height:520px;overflow-y:auto;margin-top:8px">
+<table id="ptab"><thead><tr><th data-k="0" tabindex="0">都道府県</th><th class="n" data-k="1" tabindex="0">特養</th><th class="n" data-k="2" tabindex="0">老健</th><th class="n" data-k="3" tabindex="0">医療法人</th><th class="n" data-k="4" tabindex="0">65歳以上(千人)</th><th class="n" data-k="5" tabindex="0">特養/10万</th><th class="n" data-k="6" tabindex="0">老健/10万</th><th class="n" data-k="7" tabindex="0">申込者割合%</th><th class="n" data-k="8" tabindex="0">高齢化率の伸び</th><th>リンク</th></tr></thead><tbody></tbody></table></div></details>
+<p class="note">出典：施設数は令和6年介護サービス施設・事業所調査（2024年10月1日）<a href="#s7">[7]</a>、人口は令和8年版高齢社会白書（2024年、伸びは2050年推計との差）<a href="#s8">[8]</a>、申込者割合は要介護認定者に占める特養入所申込者（要介護3以上）の割合（R4→R7）<a href="#s5">[5]</a>。合計は特養8,621・老健4,214で全国値と一致します。医療法人は3,180で、全国値3,181と1施設の差があります。</p>
+</div></section>
+<hr>
+
+<!-- 4. PEST -->
+<section class="band alt" id="pest"><div class="wrap">
+<p class="kicker">① PEST：マクロ環境</p>
+<h2>政策は「医療は賃上げ、介護は再編」。老健には逆風が強い</h2>
+<div class="grid2">
+<div class="grid2" style="gap:14px">
+<div class="card"><h3>P｜政治・制度</h3><ul class="sm">
+<li>診療報酬本体+3.09%（2026年6月〜）<a href="#s9">[9]</a></li>
+<li>介護の期中改定+2.03%（同）<a href="#s10">[10]</a></li>
+<li>令和9年度介護報酬改定の議論中。老健の収支差は全サービスで最低と指摘<a href="#s11">[11]</a></li>
+<li>その他型・療養型の老健に室料負担（2025年8月〜）<a href="#s13">[13]</a></li>
+<li>第10期介護保険事業計画（2027〜29年度）を策定中</li></ul></div>
+<div class="card"><h3>E｜経済</h3><ul class="sm">
+<li>病院の医業利益率△8.1%（2025年度）<a href="#s4">[4]</a></li>
+<li>自治体病院の84%が経常赤字<a href="#s14">[14]</a></li>
+<li>建設費の高騰で施設整備の補助単価は毎年引き上げ（R8 +7.7%）<a href="#s15">[15]</a></li>
+<li>補助金を除くと老健・特養とも収支差率1%未満<a href="#s3">[3]</a></li></ul></div>
+<div class="card"><h3>S｜社会</h3><ul class="sm">
+<li>高齢化率29.3%（2024）→34.8%（2040）<a href="#s16">[16]</a></li>
+<li>高齢者のいる世帯に占める単身世帯は35.2%→45.1%（2020→2050）<a href="#s32">[32]</a></li>
+<li>需要の地域差：中山間はすでに減少、都市部は2040年以降も増加<a href="#s17">[17]</a></li>
+<li>介護職員は2040年度に272万人が必要<a href="#s6">[6]</a></li></ul></div>
+<div class="card"><h3>T｜技術</h3><ul class="sm">
+<li>介護テクノロジー導入補助：経費の3/4、上限1,000万円規模<a href="#s18">[18]</a></li>
+<li>介護情報基盤に125億円（R7補正）<a href="#s1">[1]</a></li>
+<li>テクノロジー未導入：特養5.4%、老健10.9%<a href="#s3">[3]</a></li>
+<li>処遇改善加算の上位区分は生産性向上が要件<a href="#s10">[10]</a></li></ul></div>
+</div>
+<div>
+<div class="chart"><h3>老健への影響度（−3＝強い脅威、+3＝大きな機会）</h3><div class="bars dv" id="pestBars"></div><p class="note">本レポートの評価。根拠は左のカードの各出典。</p></div>
+<div class="chart" style="margin-top:16px"><h3>必要な介護職員数（1人形＝10万人）</h3><div id="pictoStaff"></div><p class="note">2022年の実人員215万人から、2040年までに57万人の上積みが必要<a href="#s6">[6]</a>。</p></div>
+</div>
+</div>
+</div></section>
+<hr>
+
+<!-- 5. 3C -->
+<section class="band" id="c3"><div class="wrap">
+<p class="kicker">② 3C：顧客・競合・自社</p>
+<h2>病院の強みは「医療の流れ」。特養化はそれを手放す</h2>
+<div class="grid2">
+<div class="fig" style="min-height:360px"><svg id="c3svg" role="img" aria-label="3C分析の図"></svg></div>
+<table class="stack"><thead><tr><th>視点</th><th>現状</th><th>示唆</th></tr></thead><tbody>
+<tr><td><b>Customer</b><br>高齢者・家族</td><td>医療ニーズのある中重度者が増加。特養入所者の平均要介護度は3.92、低所得者が6割<a href="#s19">[19]</a>。単身高齢者が増え、家族の介護力は弱まる</td><td>「医療があり、家に帰れる」「最期まで任せられる」施設が選ばれる</td></tr>
+<tr><td><b>Competitor</b><br>競合・代替</td><td>社会福祉法人の特養（赤字49.1%）、急増する介護医療院、在宅医療・訪問看護、他病院グループの老健</td><td>特養市場は空床の奪い合い。在宅は競合ではなく連携相手にできる</td></tr>
+<tr><td><b>Company</b><br>老健を運営する病院</td><td>医師・看護・リハ職と、急性期→回復期→老健→在宅の流れを持つ。医療法人は特養を設置できず、建物は8㎡・多床室中心</td><td>強みは医療とリハ。特養化はその価値をゼロにする方向</td></tr>
+</tbody></table>
+</div>
+</div></section>
+<hr>
+
+<!-- 6. STP -->
+<section class="band alt" id="stp"><div class="wrap">
+<p class="kicker">③ STP：誰に、どの立ち位置で</p>
+<h2>狙うのは「医療とリハが要り、家に帰りたい中重度者」。立ち位置は特養ではなく在宅への中継点</h2>
+<div class="grid2">
+<div>
+<div class="chart"><h3>S｜セグメンテーション（医療ニーズ × 在宅に戻れる見込み）</h3>
+<div class="scroll"><table id="segTab" style="text-align:center"><thead><tr><th>医療ニーズ ＼ 在宅復帰</th><th style="text-align:center">見込みあり</th><th style="text-align:center">見込み薄い</th></tr></thead><tbody>
+<tr><th>高い</th><td><span class="tag hi">主ターゲット</span><br>術後・肺炎後などの中重度。老健（超強化型）</td><td><span class="tag lo">連携</span><br>介護医療院・在宅医療</td></tr>
+<tr><th>中くらい</th><td><span class="tag hi">主ターゲット</span><br>リハで在宅へ。通所・訪問リハで支える</td><td><span class="tag md">副ターゲット</span><br>看取り期。在宅看取りと連携</td></tr>
+<tr><th>低い</th><td><span class="tag md">副ターゲット</span><br>家族のレスパイト（短期入所）</td><td><span class="tag lo">対象外</span><br>特養・有料老人ホームの領域</td></tr>
+</tbody></table></div></div>
+<div class="card" style="margin-top:14px"><h3>T｜ターゲティング</h3><ul class="sm">
+<li><b>主：</b>急性期・回復期を退院した要介護2〜4で、在宅復帰を目指す人（母体病院・近隣病院から）</li>
+<li><b>副：</b>在宅療養中の人とその家族（短期入所・通所リハ・看取り期の支援）</li>
+<li><b>外す：</b>医療ニーズが低い長期の生活支援（特養・有料老人ホームの領域）</li></ul></div>
+</div>
+<div class="chart"><h3>P｜ポジショニングマップ（概念図）</h3><div class="fig" style="min-height:400px"><svg id="posMap" role="img" aria-label="ポジショニングマップ：医療の濃さと滞在期間"></svg></div>
+<p class="note">横軸＝医療の濃さ、縦軸＝滞在期間。矢印は目指す移動（その他型の老健→在宅強化型）。本レポートの見立てによる概念図です。</p></div>
+</div>
+</div></section>
+<hr>
+
+<!-- 7. 4P・4C -->
+<section class="band" id="mix"><div class="wrap">
+<p class="kicker">④ 4P ⇔ ⑤ 4C：提供側の打ち手と、利用者・家族から見た価値</p>
+<h2>同じ打ち手を、高齢者と家族の目線で言い換えると「帰れる・払える・すぐ入れる・よく分かる」</h2>
+<div class="scroll"><table class="stack"><thead><tr><th style="width:16%">4P（病院・老健）</th><th>打ち手</th><th style="width:16%">4C（高齢者・家族）</th><th>求められる価値</th></tr></thead><tbody>
+<tr><td><b>Product</b><br>サービス</td><td>在宅強化型以上の入所、短期入所、通所・訪問リハ、看取り、在宅医療との連携</td><td><b>Customer value</b><br>顧客価値</td><td>家に帰れる。帰れなくても最期まで任せられる</td></tr>
+<tr><td><b>Price</b><br>価格</td><td>公定価格＋加算（在宅復帰・リハ・看取り）。その他型の多床室は室料負担（月8千円相当）<a href="#s13">[13]</a>。食費は2026年8月から1日100円引上げ<a href="#s10">[10]</a></td><td><b>Cost</b><br>負担</td><td>月々の負担が読める。低所得者は補足給付で負担が抑えられる（特養入所者の6割が対象）</td></tr>
+<tr><td><b>Place</b><br>立地・経路</td><td>母体病院に隣接し、退院当日の入所。送迎・訪問の圏域を設計</td><td><b>Convenience</b><br>利便性</td><td>待たずに入れる。家族が通える距離にある</td></tr>
+<tr><td><b>Promotion</b><br>伝え方</td><td>病院の地域連携室・MSW、ケアマネへの情報提供、介護サービス情報公表システムでの公開</td><td><b>Communication</b><br>対話</td><td>家族に方針と状態を分かりやすく説明し、ICTで状況を共有する</td></tr>
+</tbody></table></div>
+<div class="grid2" style="margin-top:20px">
+<div class="chart"><h3>Product：類型ごとの1日単価（円）</h3><div class="bars" id="typePrice"></div><p class="note">2024年度、WAM<a href="#s26">[26]</a>。棒は12,000円を起点に表示。超強化型と基本型の差は約2,600円/日。</p></div>
+<div class="chart"><h3>Customer value：看取り体制と待機者（1施設あたり、特養）</h3><div class="bars" id="mitoriBars"></div><p class="note">看取り体制がある施設に待機者が集まる<a href="#s22">[22]</a>。</p></div>
+</div>
+</div></section>
+<hr>
+
+<!-- 8. VRIO -->
+<section class="band alt" id="vrio"><div class="wrap">
+<p class="kicker">⑥ VRIO：経営資源の強さ</p>
+<h2>持続的な強みは「母体病院からの患者の流れ」と「医療・リハ機能」だけ</h2>
+<div class="grid2">
+<div class="scroll"><table class="vr stack"><thead><tr><th>経営資源</th><th>V</th><th>R</th><th>I</th><th>O</th><th>判定</th><th>特養化すると</th></tr></thead><tbody>
+<tr><td>母体病院からの退院→入所の流れ</td><td class="y">○</td><td class="y">○</td><td class="y">○</td><td class="pp">△</td><td><b>持続的な優位</b></td><td class="nn">弱まる</td></tr>
+<tr><td>医師・看護・リハ職</td><td class="y">○</td><td class="y">○</td><td class="pp">△</td><td class="pp">△</td><td><b>一時的な優位</b></td><td class="nn">失う</td></tr>
+<tr><td>在宅復帰・通所・訪問の機能</td><td class="y">○</td><td class="pp">△</td><td class="pp">△</td><td class="pp">△</td><td>互角〜一時的</td><td class="nn">失う</td></tr>
+<tr><td>介護人材</td><td class="y">○</td><td class="nn">×</td><td class="nn">×</td><td class="pp">△</td><td>互角</td><td>変わらない</td></tr>
+<tr><td>特養のノウハウ・社会福祉法人</td><td class="y">○</td><td class="nn">×</td><td>—</td><td class="nn">×</td><td><b>劣位</b></td><td class="pp">新たに必要</td></tr>
+<tr><td>建物（8㎡・多床室・老朽化）</td><td class="nn">×</td><td>—</td><td>—</td><td>—</td><td><b>劣位</b></td><td class="pp">改修費が必要</td></tr>
+</tbody></table><p class="note">V＝価値、R＝希少性、I＝模倣困難性、O＝組織。</p></div>
+<div class="chart"><h3>VRIOスコア（○＝2、△＝1、×・—＝0、満点8）</h3><div class="bars" id="vrioBars"></div>
+<div class="chart" style="margin-top:16px"><h3>強みを生かせているか：黒字施設と赤字施設の差（老健、2024年度）</h3><div class="fig" style="min-height:260px"><svg id="cDot" role="img" aria-label="老健の類型別、黒字と赤字施設の入所利用率と人件費率"></svg></div>
+<div class="legend"><span><i style="background:var(--teal)"></i>黒字施設</span><span><i style="background:var(--red)"></i>赤字施設</span></div>
+<p class="note">赤字施設は利用率が3〜5ポイント低く、人件費率が7〜8ポイント高い<a href="#s26">[26]</a>。資源の差より「組織（O）」の差が大きい。</p></div></div>
+</div>
+</div></section>
+<hr>
+
+<!-- 9. 5F -->
+<section class="band" id="f5"><div class="wrap">
+<p class="kicker">⑦ 5フォース：業界の力関係</p>
+<h2>最大の脅威は在宅への流れとグループ病院の参入。高齢者と家族の選ぶ力も強まっている</h2>
+<div class="grid2">
+<div class="fig" style="min-height:420px"><svg id="f5svg" role="img" aria-label="5フォース分析の図"></svg></div>
+<table class="stack"><thead><tr><th>力</th><th>強さ</th><th>根拠</th></tr></thead><tbody>
+<tr><td><b>代替品</b><br>在宅医療・在宅介護・在宅看取り</td><td><span class="tag rd">強</span></td><td>訪問看護ステーションは2017年10,305→2024年18,042（+75%）<a href="#s2">[2]</a>。最期を迎えたい場所は自宅が54.6%<a href="#s33">[33]</a></td></tr>
+<tr><td><b>新規参入</b><br>グループ病院</td><td><span class="tag rd">強</span></td><td>病院グループが病床を減らし、老健・介護医療院・特養（社福併設）を束ねて参入。介護医療院の87.8%は医療法人<a href="#s25">[25]</a></td></tr>
+<tr><td><b>買い手</b><br>高齢者・高齢者家族</td><td><span class="tag md">中〜強</span></td><td>特養の待機者が減り選択肢が増加。単身高齢者が増え、負担（室料・食費）への目が厳しい</td></tr>
+<tr><td><b>売り手</b><br>人材・建設</td><td><span class="tag rd">強</span></td><td>人材紹介で採用した介護・看護職員の57.4%が半年以内に退職<a href="#s21">[21]</a>。建設費も高騰</td></tr>
+<tr><td><b>業界内の競争</b></td><td><span class="tag md">中〜強</span></td><td>老健の利用率88.2%。過疎地域の従来型特養は約半数が赤字<a href="#s22">[22]</a></td></tr>
+</tbody></table>
+</div>
+<div class="grid3" style="margin-top:24px">
+<div class="chart"><h3>代替品：訪問看護ステーション数</h3><div class="fig" style="min-height:230px"><svg id="cHomeNurse" role="img" aria-label="訪問看護ステーション数の推移"></svg></div><p class="note">2021・22年は公表値を確認できず未掲載<a href="#s2">[2]</a>。</p></div>
+<div class="chart"><h3>代替品：亡くなる場所の変化（練馬区の例）</h3><div class="fig" style="min-height:230px"><svg id="cDeath" role="img" aria-label="練馬区の死亡場所の割合推移"></svg></div>
+<div class="legend"><span><i style="background:var(--gry)"></i>病院</span><span><i style="background:var(--teal)"></i>自宅</span><span><i style="background:var(--amb)"></i>老人ホーム</span></div>
+<p class="note">看取り死に占める割合。2014→2023年で病院79%→59%<a href="#s34">[34]</a>。自宅・老人ホームの区別はグラフから推定。全国でも自宅死は2000年13.9%→2015年13%と横ばいで、施設での看取りが増加<a href="#s35">[35]</a>。</p></div>
+<div class="chart"><h3>買い手：高齢者世帯の単身化</h3><div class="bars" id="singleBars"></div><p class="note">世帯主が65歳以上の世帯に占める単身世帯の割合<a href="#s32">[32]</a>。家族の介護力が弱まり、施設と在宅の両方に支援を求める層が増えます。</p></div>
+</div>
+</div></section>
+<hr>
+
+<!-- 10. KSF -->
+<section class="band alt" id="ksf"><div class="wrap">
+<p class="kicker">分析全体から導くKSF（成功の鍵）</p>
+<h2>病院が老健で勝つための6つの鍵。特養化はどれにも直接は効かない</h2>
+<div class="ksf">
+<div class="card"><h3>稼働率92%以上</h3><p class="sm">母体病院・近隣病院・ケアマネからの入所の流れを仕組みにする。</p><p class="sm mute">根拠：VRIO（患者の流れ＝持続的優位）、黒字施設の利用率は91〜93%</p><div class="kpi-t">目安：100床で稼働率+4ptなら年約2,100万円の増収</div></div>
+<div class="card"><h3>在宅強化型以上への類型アップ</h3><p class="sm">在宅復帰・リハ・退所後支援を強化し、単価と評価を上げる。</p><p class="sm mute">根拠：STP（主ターゲット）、4P（Product）、類型別の採算差</p><div class="kpi-t">目安：基本型→超強化型で年約8,500万円の増収</div></div>
+<div class="card"><h3>人件費率60%前後</h3><p class="sm">見守り機器・記録ソフト・インカムの導入とタスクシフトで、配置の効率を上げる。処遇改善加算の上位区分も取る。</p><p class="sm mute">根拠：PEST（T）、5F（売り手＝人材が強い）、赤字施設は人件費率+7〜8pt</p><div class="kpi-t">目安：人件費率7pt改善で年約3,300万円の利益改善</div></div>
+<div class="card"><h3>在宅医療と組む医療機能</h3><p class="sm">看取り・医療ニーズへの対応と、訪問診療・訪問看護との連携。在宅を競合ではなく出口と入口にする。</p><p class="sm mute">根拠：5F（代替品＝在宅）、4C（最期まで任せられる）、看取り体制で待機者+20人以上</p><div class="kpi-t">目安：看取り体制・協力医療機関要件の充足</div></div>
+<div class="card"><h3>地域と制度に合わせた再編</h3><p class="sm">第10期計画の枠、病床適正化（1床410.4万円）、介護医療院化を組み合わせて設計する。</p><p class="sm mute">根拠：PEST（P）、47都道府県マップ、地域3類型</p><div class="kpi-t">期限：病床適正化は2027年3月末までの削減が対象</div></div>
+<div class="card"><h3>病院・老健・在宅の一体経営</h3><p class="sm">法人グループで病院⇄老健⇄在宅の流れを一体で管理。必要なら社会福祉法人と連携・併設する。</p><p class="sm mute">根拠：5F（グループ病院の参入）、有力グループの共通点、3C（Company）</p><div class="kpi-t">形：グループ化、社会福祉連携推進法人など</div></div>
+</div>
+<div class="chart" style="margin-top:22px"><h3>KSFごとの効果の目安（100床の老健、年間・万円）</h3><div class="bars" id="ksfBars"></div>
+<p class="note">単純計算。稼働率は4人×365日×14,545円（加算型の単価）、類型アップは2,597円×90人×365日、人件費率は入所収入（14,545円×90人×365日）の7%。実際の効果は施設により異なります<a href="#s26">[26]</a>。</p></div>
+</div></section>
+<hr>
+
+<!-- 11. 特養化の判断 -->
+<section class="band" id="decision"><div class="wrap">
+<p class="kicker">特養化の判断</p>
+<h2>特養化が成り立つのは「都市部・下位類型・社福あり」の3条件を重要な判断材料とする</h2>
+<div class="grid2">
+<div class="chart"><h3>面積のみの試算：100床から約75床相当</h3><div class="beds" id="beds" aria-label="100床のうち75床が残るイメージ"></div>
+<div class="legend"><span><i style="background:var(--amb)"></i>特養として残る75床</span><span><i style="background:var(--rule)"></i>面積基準で失う25床</span></div>
+<p class="note">老健の居室は1人8㎡、特養は1人10.65㎡。全室が最低面積と仮定した面積のみの単純計算。実際の定員は図面・条例等によって異なる（8÷10.65≒0.75）。</p></div>
+<div class="chart"><h3>転換の手続き（2〜4年、1つでも止まれば不可）</h3><ol class="flow"><li>市町村の計画に枠</li><li>社会福祉法人の設立</li><li>老健の廃止・補助金協議</li><li>改修（10.65㎡化）</li><li>特養の指定・開設</li></ol>
+<p class="note">特養を設置できるのは自治体・社会福祉法人・日赤・厚生連など<a href="#s20">[20]</a>。</p></div>
+</div>
+<div class="grid2" style="margin-top:24px">
+<div class="chart"><h3>Pros &amp; Cons（重要度の合計）</h3><div class="bars" id="pcBars"></div>
+<table class="stack" style="margin-top:10px"><thead><tr><th>Pros</th><th>Cons</th></tr></thead><tbody>
+<tr><td>●●● 社会福祉法人は法人税・固定資産税が原則非課税</td><td>●●● 医療法人は特養を開設できない</td></tr>
+<tr><td>●● 在宅復帰の要件がなく稼働が安定（利用率94.5%）</td><td>●●● 採算は老健より悪い（0.7%、赤字49.1%）</td></tr>
+<tr><td>●● 薬・検査を外部の医療保険で出せる</td><td>●●● 社会福祉法人の資金は病院に回せない</td></tr>
+<tr><td>●● 下位類型の老健は既に生活施設扱い</td><td>●● 申込者は3年で18.4%減</td></tr>
+<tr><td>● 特養の修繕・建替えに補助メニュー</td><td>●● 定員が約25%減る／●● 2〜4年かかり補助金返還の可能性</td></tr>
+</tbody></table></div>
+</div>
+</div>
+<div style="margin-top:24px"><div class="chart"><h3>地域 × 老健の類型ごとの打ち手</h3>
+<div class="scroll"><table><thead><tr><th>類型 ＼ 地域</th><th>大都市部</th><th>一般市</th><th>中山間・人口減少</th></tr></thead><tbody>
+<tr><td><b>超強化型・在宅強化型</b></td><td><span class="tag hi">維持・強化</span></td><td><span class="tag hi">維持・強化</span></td><td><span class="tag md">多機能化</span></td></tr>
+<tr><td><b>加算型・基本型</b></td><td><span class="tag hi">類型アップ</span></td><td><span class="tag md">類型アップか一部を介護医療院へ</span></td><td><span class="tag md">統合・集約</span></td></tr>
+<tr><td><b>その他型・療養型</b></td><td><span class="tag hi">特養化を検討</span></td><td><span class="tag md">介護医療院化／特定施設</span></td><td><span class="tag lo">縮小・撤退も選択肢</span></td></tr>
+</tbody></table></div>
+<p class="note">需要は大都市部で2040年以降も増加、一般市は増加の後に減少、中山間はすでに減少<a href="#s17">[17]</a>。</p></div>
+</div></section>
+<hr>
+
+<!-- 12. グループ・病院 -->
+<section class="band alt" id="groups"><div class="wrap">
+<p class="kicker">特養に強いグループと、病院・施設リンク</p>
+<h2>勝っているのは「病院と介護を同じ傘の下に持つ」法人</h2>
+<div class="grid2" style="margin-bottom:18px">
+<div class="callout"><b>介護施設を探す</b><br><a href="https://www.kaigokensaku.mhlw.go.jp/">介護サービス情報公表システム（厚生労働省）</a><br><span class="sm">特養・老健・介護医療院の類型、定員、職員体制を確認できます</span></div>
+<div class="callout"><b>病院を探す</b><br><a href="https://www.iryou.teikyouseido.mhlw.go.jp/">医療情報ネット（ナビイ）（厚生労働省）</a><br><span class="sm">病院の機能、病床、設備を確認できます</span></div>
+</div>
+<div class="chart"><h3>主要グループの病院数</h3><div class="bars" id="grpBars"></div><p class="note">2025年の値（TMGは2021年、聖隷は2015年）<a href="#s23">[23]</a>。</p></div>
+<div class="grid3" id="groupCards" style="margin-top:16px"></div>
+<p class="note">法人名は公式サイト、施設は公式サイト（確認できたもの）とGoogle マップにリンクしています（2026年11月30日確認）。</p>
+</div></section>
+<hr>
+
+<!-- 13. 行動 -->
+<section class="band" id="action"><div class="wrap">
+<p class="kicker">キヤノンメディカルの視点と次の行動</p>
+<h2>再編の相談相手になった企業が、次の更新案件を取る</h2>
+<div class="grid2">
+<div class="chart"><h3>再編の選択肢ごとの医療機器需要（−2〜+2）</h3><div class="bars dv" id="demandBars"></div><p class="note">本レポートの見立てによる定性評価。</p></div>
+<div class="grid2" style="gap:14px">
+<div class="card"><h3>提案の型</h3><ul class="sm"><li>「病床再編＋老健強化＋検査集約」の再編パッケージ</li><li>老健・介護医療院・訪問診療向けのポータブル機器（撮影台・ポータブルX線は大林製作所など周辺機器メーカーと組む）</li><li>心電図・生体情報モニタは日本光電と組む</li></ul></div>
+<div class="card"><h3>資金と販路</h3><ul class="sm"><li>CMFのリース、オリックス・レンテックの短期レンタル</li><li>メディパル・スズケン・アルフレッサ・東邦と再編情報を共有</li><li>ポータブル領域は病院本体の更新と束ねて差別化</li></ul></div>
+</div>
+</div>
+<h3 style="margin-top:24px">次の3つの行動</h3>
+<ol>
+<li>重点県の第10期計画（素案）で、特養・老健・介護医療院の整備見込みを確認する</li>
+<li>老健を運営する医療法人をリスト化し、類型・築年数・母体病院の機器更新時期を突き合わせる（類型は介護サービス情報公表システムで確認）</li>
+<li>令和9年度介護報酬改定の答申（2027年1月ごろ見込み）を受け、老健・介護医療院の評価の変化を提案に反映する</li>
+</ol>
+<div class="timeline">
+<div><b>2026年6月</b>診療報酬+3.09%・介護の期中改定+2.03%</div>
+<div><b>2026〜27年度</b>第10期介護保険事業計画の策定</div>
+<div><b>2027年3月</b>病床数適正化支援の対象期限</div>
+<div><b>2027年4月</b>令和9年度介護報酬改定・制度改正</div>
+<div><b>2040年</b>高齢化率34.8%、介護職員272万人が必要</div>
+</div>
+</div></section>
+<hr>
+
+<section class="band alt" id="deep"><div class="wrap"><p class="kicker">追加研究｜経営再編・設備需要</p><h2>老健・特養・介護医療院を同じ物差しで比較する</h2><div class="scroll"><table><thead><tr><th>戦略</th><th>成立条件</th><th>リスク</th><th>設備需要の仮説</th></tr></thead><tbody><tr><td>老健維持・強化</td><td>退院患者の流入、在宅復帰、リハ人材</td><td>退所先不足・人件費増</td><td>リハ、診察、搬送、ICT</td></tr><tr><td>特養の新規指定</td><td>適格設置主体、整備枠、条例適合</td><td>定員減、改修、資産移転</td><td>移乗、浴室、見守り</td></tr><tr><td>介護医療院化</td><td>長期療養需要、開設許可、医療体制</td><td>看護・夜間体制</td><td>診察、吸引、搬送</td></tr><tr><td>在宅・通所強化</td><td>居宅支援、訪問圏域</td><td>移動時間と人材</td><td>可搬機器、情報連携</td></tr><tr><td>統合・縮小</td><td>利用者移行、行政・債権者協議</td><td>地域アクセス、雇用</td><td>移設、再利用、廃棄</td></tr></tbody></table></div><h3 style="margin-top:24px">転換の法務・建築・財務ゲート</h3><ol class="flow"><li>設置主体・整備枠を行政に相談</li><li>図面・条例・消防・建築用途確認</li><li>補助金財産処分・担保・税務確認</li><li>利用者移行・雇用・医療連携</li><li>資金調達・認可指定・開設</li></ol><p>既存社会福祉法人との連携でも、法人ごとの独立した会計・資産・意思決定を尊重する。補助金財産の転用・譲渡に伴う承認や返還は個別確認。居室面積のみで定員を確定しない。共用部、避難経路、ユニット構成、自治体条例も確認する。</p><p class="sm">一次資料：<a href="https://www.mhlw.go.jp/web/t_doc?dataId=82999413">特養設備運営基準</a>／<a href="https://www.mhlw.go.jp/stf/newpage_41379.html">介護職員の必要数</a>／<a href="https://laws.e-gov.go.jp/law/411M50000100046">e-Gov 特養基準</a>／<a href="https://www.mhlw.go.jp/content/12300000/001763608.pdf">第10期計画の論点（案）</a></p><h3>地域別の事業判断</h3><div class="grid3"><div class="card"><h3>大都市部</h3>85歳以上人口、実待機者、用地費、夜勤人材を確認。高需要でも整備枠や人材制約に注意。</div><div class="card"><h3>一般市</h3>二次医療圏と日常生活圏域を重ね、病院退院先、近隣施設の空床、在宅支援を調査。</div><div class="card"><h3>人口減少地域</h3>需要ピーク、職員通勤圏、統合後のアクセスを確認。建替えより共同化を優先する場合もある。</div></div><h3 style="margin-top:24px">操作型採算シミュレーター</h3><p class="note">初期値は説明用の仮定。公定報酬や見積ではありません。日額は食費等を含む総収入想定。費用は減価償却・利息・税を除く現金営業費用、投資は確定補助金控除後の想定。</p><div class="scroll"><table id="econ"><thead><tr><th>入力項目</th><th>老健継続</th><th>転換後</th></tr></thead><tbody><tr><th>定員（人）</th><td><input aria-label="定員（人） 老健" id="ec01" type="number" inputmode="decimal" min="0" step="1" value="100"></td><td><input aria-label="定員（人） 転換後" id="ec02" type="number" inputmode="decimal" min="0" step="1" value="75"></td></tr><tr><th>稼働率（%）</th><td><input aria-label="稼働率（%） 老健" id="ec11" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="88.2"></td><td><input aria-label="稼働率（%） 転換後" id="ec12" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="94.5"></td></tr><tr><th>1日収入（円）</th><td><input aria-label="1日収入（円） 老健" id="ec21" type="number" inputmode="decimal" min="0" step="1" value="14545"></td><td><input aria-label="1日収入（円） 転換後" id="ec22" type="number" inputmode="decimal" min="0" step="1" value="13000"></td></tr><tr><th>年人件費（万円）</th><td><input aria-label="年人件費（万円） 老健" id="ec31" type="number" inputmode="decimal" min="0" step="1" value="30000"></td><td><input aria-label="年人件費（万円） 転換後" id="ec32" type="number" inputmode="decimal" min="0" step="1" value="23000"></td></tr><tr><th>年その他費用（万円）</th><td><input aria-label="年その他費用（万円） 老健" id="ec41" type="number" inputmode="decimal" min="0" step="1" value="14000"></td><td><input aria-label="年その他費用（万円） 転換後" id="ec42" type="number" inputmode="decimal" min="0" step="1" value="10000"></td></tr><tr><th>初期投資（万円）</th><td><input aria-label="初期投資（万円） 老健" id="ec51" type="number" inputmode="decimal" min="0" step="1" value="0"></td><td><input aria-label="初期投資（万円） 転換後" id="ec52" type="number" inputmode="decimal" min="0" step="1" value="20000"></td></tr></tbody></table></div><div class="grid2" style="margin-top:12px"><div class="card" id="ec1" aria-live="polite"></div><div class="card" id="ec2" aria-live="polite"></div></div><div class="card" id="ecdiff" style="margin-top:12px" aria-live="polite"></div><p class="note">年間収入＝定員×稼働率×365×日額。現金営業余剰＝収入−人件費−その他費用。単純回収＝増分投資÷増分余剰。通所・訪問収入、運転資金、借入返済、税、更新投資は別途評価。</p><script>(()=>{const f=n=>Math.round(n).toLocaleString('ja-JP');function calc(){const a=[1,2].map(j=>{let v=Array.from({length:6},(_,i)=>Math.max(0,Number(document.getElementById('ec'+i+j).value)||0));v[1]=Math.min(100,v[1]);let rev=v[0]*v[1]/100*365*v[2]/10000,c=v[3]+v[4],p=rev-c,b=v[0]*365*v[2]/10000;document.getElementById('ec'+j).innerHTML='<h3>'+(j===1?'老健継続':'転換後')+'</h3>年間収入 <b>'+f(rev)+'万円</b><br>現金営業余剰 <b>'+f(p)+'万円</b><br>損益分岐稼働率 '+(b>0?(c/b*100).toFixed(1)+'%':'算出不可')+'<br>稼働率1ポイントの収入感応度 '+f(b/100)+'万円';return {p,i:v[5]}});let d=a[1].p-a[0].p,i=a[1].i-a[0].i;document.getElementById('ecdiff').textContent='転換による年間増分余剰 '+f(d)+'万円／増分投資 '+f(i)+'万円／単純回収 '+(d>0&&i>=0?(i/d).toFixed(1)+'年':'算出対象外');}document.querySelectorAll('#econ input').forEach(e=>e.addEventListener('input',calc));calc()})();</script><h3 style="margin-top:24px">大林製作所の事業機会｜設備から動線改善へ</h3><div class="grid2"><div class="card"><h3>病院・老健</h3>撮影台、体位保持、検査時の移乗・搬送の改善。耐荷重、清掃性、既存装置適合、保守を確認。</div><div class="card"><h3>特養・介護医療院</h3>移乗負担軽減、診察環境、協力医療機関との搬送連携。施設内撮影を当然とせず法令・医療提供体制を確認。</div><div class="card"><h3>施設改修</h3>設備棚卸し、再利用・更新・撤去。床荷重、扉幅、エレベーター、工事工程、感染対策を設計者と確認。</div><div class="card"><h3>協業</h3>画像診断メーカー、地域商社、設計事務所、介護機器企業と共同提案。移乗時間、介助人数、保守費を評価。</div></div><p class="note">製品ラインナップの断定ではなく需要仮説。仕様・販売可否は<a href="https://www.obayashi-mfg.co.jp/">大林製作所公式サイト</a>等で確認。放射線機器は法令、有資格者、防護等の運用要件を満たすことが前提。</p><h3>90日行動計画（提案目標）</h3><div class="timeline"><div><b>30日</b>整備計画・築年・施設類型から20法人抽出</div><div><b>60日</b>5施設で動線・設備・人材課題を調査</div><div><b>90日</b>再利用・更新を比較した共同提案3件</div></div><h3 style="margin-top:24px">反対意見とデータの限界</h3><p>老健強化が常に最適ではない。地域に長期生活支援需要があり、適格法人と改修条件が整えば特養は合理的。逆に都市部でも人材・資金が確保できなければ成立しない。県別施設密度・申込者数のみで不足を断定しない。WAM融資先と厚労省調査は母集団・利益定義・年度が異なる。原資料の統計値と出典は保持したが、全数値・リンクの再照合は未完了。政策案と確定制度を区別する。</p></div></section>
+<section class="band alt" id="sources"><div class="wrap">
+<h2>出典</h2>
+<ol class="src">
+<li id="s1"><a href="https://www.mhlw.go.jp/content/12300000/001602138.pdf">厚生労働省 令和7年度補正予算案の概要（老健局関係）</a></li>
+<li id="s2"><a href="https://www.mhlw.go.jp/toukei/saikin/hw/kaigo/service24/dl/press.pdf">令和6年介護サービス施設・事業所調査</a>／<a href="https://www.mhlw.go.jp/toukei/saikin/hw/kaigo/service24/dl/sankouhyou.pdf">参考表2020〜24</a>／<a href="https://www.mhlw.go.jp/toukei/saikin/hw/kaigo/service23/dl/sankouhyou.pdf">参考表2019〜23</a>／<a href="https://www.mhlw.go.jp/toukei/saikin/hw/kaigo/service00/toukei.html">H12</a>・<a href="https://www.mhlw.go.jp/toukei/saikin/hw/kaigo/service02/kekka3.html">H14</a>・<a href="https://www.mhlw.go.jp/toukei/saikin/hw/kaigo/service05/toukei.html">H17</a>・<a href="https://www.mhlw.go.jp/toukei/saikin/hw/kaigo/service08/toukei.html">H20</a>・<a href="https://www.mhlw.go.jp/toukei/saikin/hw/kaigo/service15/dl/press.pdf">H27</a>・<a href="https://www.mhlw.go.jp/toukei/saikin/hw/kaigo/service17/dl/kekka-gaiyou.pdf">H29</a>・<a href="https://www.mhlw.go.jp/toukei/saikin/hw/kaigo/service18/dl/kekka-gaiyou_1.pdf">H30</a>・<a href="https://www.mhlw.go.jp/toukei/saikin/hw/kaigo/service19/dl/kekka-gaiyou_1.pdf">R1</a>・<a href="https://www.mhlw.go.jp/toukei/saikin/hw/kaigo/service20/dl/kekka-gaiyou_1.pdf">R2</a>・<a href="https://www.mhlw.go.jp/toukei/saikin/hw/kaigo/service21/dl/kekka-gaiyou_1.pdf">R3</a></li>
+<li id="s3"><a href="https://www.mhlw.go.jp/content/12300000/001769456.pdf">令和8年度介護事業経営実態調査 関連資料</a>／<a href="https://www.mhlw.go.jp/content/12300000/001769457.pdf">同 調査結果（案）</a></li>
+<li id="s4"><a href="https://www.jmedj.co.jp/blogs/product/product_29409">日本医事新報：3病院団体「2026年度病院経営定期調査」中間報告</a></li>
+<li id="s5"><a href="https://www.mhlw.go.jp/content/12304250/001620895.pdf">厚生労働省 特別養護老人ホームの入所申込者の状況（令和7年度）</a></li>
+<li id="s6"><a href="https://www.mhlw.go.jp/stf/newpage_41379.html">厚生労働省 第9期介護保険事業計画に基づく介護職員の必要数</a></li>
+<li id="s7"><a href="https://www.e-stat.go.jp/stat-search/files?layout=dataset&amp;toukei=00450042">e-Stat 令和6年介護サービス施設・事業所調査（都道府県・開設主体別）</a></li>
+<li id="s8"><a href="https://www8.cao.go.jp/kourei/whitepaper/w-2026/html/zenbun/s1_1_4.html">内閣府 令和8年版高齢社会白書 都道府県別高齢化率</a></li>
+<li id="s9"><a href="https://www.wam.go.jp/content/wamnet/pcpub/top/watch/20260515_001.html">WAM NET 令和8年度診療報酬改定のポイント</a></li>
+<li id="s10"><a href="https://www.wam.go.jp/content/wamnet/pcpub/top/watch/20260515_002.html">WAM NET 令和8年度介護報酬臨時改定</a>／<a href="https://www.pref.hiroshima.lg.jp/uploaded/attachment/658380.pdf">広島県 処遇改善加算の要点</a></li>
+<li id="s11"><a href="https://www.mhlw.go.jp/content/12300000/001765222.pdf">介護給付費分科会 第273回 介護老人保健施設（改定の方向性）</a></li>
+<li id="s12"><a href="https://www.pref.saitama.lg.jp/a0703/tekiseika.html">埼玉県 病床数適正化緊急支援事業</a></li>
+<li id="s13"><a href="https://www.pref.saitama.lg.jp/documents/19916/r70801-shitsuryoukoujo-annai.pdf">埼玉県 令和7年8月からの室料相当額控除</a></li>
+<li id="s14"><a href="https://kumanichi.com/articles/2026770">熊本日日新聞（共同通信）自治体病院84%が赤字</a></li>
+<li id="s15"><a href="https://www.mhlw.go.jp/content/001689156.pdf">厚生労働省 地域医療介護総合確保基金（介護施設等整備分）</a></li>
+<li id="s16"><a href="https://www.stat.go.jp/info/guide/asu/pdf/2025asu_3-5.pdf">総務省統計局 統計からみた高齢者のようす</a></li>
+<li id="s17"><a href="https://www.cas.go.jp/jp/seisaku/zensedai_hosyo/dai21/03_siryou3.pdf">厚生労働省 介護提供体制について</a></li>
+<li id="s18"><a href="https://www.pref.chiba.lg.jp/koufuku/kaigorobot/documents/jizensiryou01.pdf">千葉県 介護テクノロジー導入支援</a>／<a href="https://www.pref.tottori.lg.jp/secure/1398773/gaiyou_.pdf">鳥取県 介護テクノロジー定着支援事業</a></li>
+<li id="s19"><a href="https://www.wam.go.jp/content/wamnet/pcpub/top/watch/20260828_004.html">WAM NET 第260回介護給付費分科会（施設系サービス）</a></li>
+<li id="s20"><a href="https://www.wam.go.jp/gyoseiShiryou-files/documents/2010/10355/20100730_1shiryou1-4_1.pdf">特別養護老人ホームの設置主体に係る規定</a></li>
+<li id="s21"><a href="https://www.mhlw.go.jp/content/12000000/001550761.pdf">全国老人福祉施設協議会 高齢者福祉施設における人材確保の現状</a></li>
+<li id="s22"><a href="https://www.wam.go.jp/content/files/pcpub/top/scr/260220_No012.pdf">福祉医療機構 2024年度 特別養護老人ホームの経営状況</a></li>
+<li id="s23"><a href="https://cigs.canon/event/report/uploads/pdf/150902_yamamoto_presentation.pdf">聖隷福祉事業団 講演資料（2015）</a>／<a href="https://www.saiseikai.or.jp/about/">済生会 概要</a>／<a href="https://www.min-iren.gr.jp/wp-content/uploads/2024/02/260602_01.pdf">民医連資料（日赤・厚生連・済生会との比較）</a>／<a href="https://www.pref.saitama.lg.jp/watashigoto/company/interview/02.html">埼玉県 TMG紹介</a>／<a href="https://job.mynavi.jp/28/pc/search/corp89474/outline.html">TMG 事業所一覧</a>／<a href="https://www.mhlw.go.jp/topics/bukyoku/isei/igyou/igyoukeiei/dl/houkokusho_h22_gappei_03-07.pdf">厚生労働省 医療法人の合併事例</a></li>
+<li id="s24"><a href="https://www.mhlw.go.jp/content/12300000/001360851.pdf">厚生労働省 令和6年度補正予算の概要（老健局関係）</a></li>
+<li id="s25"><a href="https://www.mhlw.go.jp/toukei/saikin/hw/kaigo/service24/dl/kekka-gaiyou_1.pdf">令和6年介護サービス施設・事業所調査 結果の概要（定員・利用率・開設主体）</a></li>
+<li id="s26"><a href="https://www.wam.go.jp/hp/wp-content/uploads/260327_No017_rev4.pdf">福祉医療機構 2024年度 介護老人保健施設の経営状況</a></li>
+<li id="s27"><a href="https://www.carenet.com/news/general/carenet/60311">ケアネット：6病院団体 緊急調査（2024年）</a></li>
+<li id="s28"><a href="https://www.phchd.com/jp/medicom/park/idea/medicom-medicalnews/80232">メディコム：医療法人の経常赤字 病院49.4%（MCDB）</a></li>
+<li id="s29"><a href="https://www.phchd.com/jp/medicom/park/idea/medicom-medicalnews/81124">メディコム：全国公私病院連盟調査 83.6%赤字</a></li>
+<li id="s30"><a href="https://www.mhlw.go.jp/content/12300000/000980559.pdf">厚生労働省 介護職員処遇改善支援補助金（令和4年2〜9月）</a></li>
+<li id="s31"><a href="https://www.mhlw.go.jp/shogu-kaizen/download/A5_about.pdf">厚生労働省 令和6年2月からの介護職員処遇改善支援補助金</a></li>
+<li id="s32"><a href="https://www.mhlw.go.jp/content/12600000/001607189.pdf">厚生労働省 一般世帯における世帯構成の推移と見通し（社人研 令和6年推計）</a></li>
+<li id="s33"><a href="https://www.mhlw.go.jp/file/05-Shingikai-12404000-Hokenkyoku-Iryouka/0000099999.pdf">中医協 総-6（平成27年2月18日）最期を迎えたい場所</a></li>
+<li id="s34"><a href="https://www.city.nerima.tokyo.jp/kusei/kaigi/oshirase/20250121zaitaku.files/20250121_siryo4-1.pdf">練馬区 在宅療養推進協議会資料（死亡小票分析）</a></li>
+<li id="s35"><a href="https://www.mhlw.go.jp/toukei/saikin/hw/jinkou/suii09/deth5.html">人口動態統計 死亡の場所別の年次推移</a>／<a href="https://mhlw-grants.niph.go.jp/system/files/2017/171011/201701008B_upload/201701008B0008.pdf">「人口動態統計」からみた自宅における死亡の状況（厚労科研）</a></li>
+</ol>
+</div></section>
+
+<footer class="band"><div class="wrap"><div class="grid2">
+<div>
+<p class="kicker" style="color:var(--mute)">編纂者</p>
+<h3 style="margin:.1em 0 .3em">鷲尾 信宏</h3>
+<p style="margin:0"><a href="https://www.obayashi-mfg.co.jp/">株式会社大林製作所</a>　顧問（<a href="https://www.obayashi-mfg.co.jp/">会社ホームページ</a>）<br>
+TEL 03-3811-2125<br>
+
+📍 <a href="https://maps.google.co.jp/maps?q=%e6%9d%b1%e4%ba%ac%e9%83%bd%e6%96%87%e4%ba%ac%e5%8c%ba%e6%b9%af%e5%b3%b61-7-10">東京都文京区湯島1-7-10</a></p>
+</div>
+<div class="sm mute">
+<p>本レポートは公的統計・審議会資料・報道をもとにした分析で、2026年11月30日時点の情報です。法令・補助金の適用は個別の事情で異なるため、所轄の都道府県・市町村に必ずご確認ください。WAM（福祉医療機構）の数値は融資先が対象で、厚生労働省の調査とは対象が異なります。評価・スコアは本レポートによる見立てです。</p>
+<p>関連リンク：<a href="https://jp.medical.canon/">キヤノンメディカルシステムズ</a>／<a href="https://www.roken.or.jp/">全国老人保健施設協会</a>／<a href="https://www.mhlw.go.jp/">厚生労働省</a></p>
+</div>
+</div></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const css=n=>getComputedStyle(document.body).getPropertyValue(n).trim();
+const gm=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+const fmt=v=>Number(v).toLocaleString('ja-JP');
+const draws=[];
+const watch=(el,fn)=>{if(!el)return;draws.push(fn);const o=new ResizeObserver(()=>fn());o.observe(el)};
+const tx=(x,y,t,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" font-size="${o.s||12}" font-weight="${o.w||400}" fill="${o.c||css('--mute')}">${esc(t)}</text>`;
+
+/* 横棒 */
+const hbars=(el,rows,max)=>{if(!el)return;el.innerHTML=rows.map(r=>`<div class="row${r.hl?' hl':''}"><span>${esc(r.l)}</span><div class="track"><div class="fill" style="width:${Math.max(0,Math.min(1,r.v/max))*100}%;background:var(${r.c||'--teal'})"></div>${r.m!=null?`<div class="mk" style="left:calc(${r.m/max*100}% - 1px)"></div>`:''}</div><span class="v">${esc(r.t??r.v)}</span></div>`).join('')};
+/* 発散棒（−max〜+max） */
+const dbars=(el,rows,max)=>{if(!el)return;el.innerHTML=rows.map(r=>`<div class="row"><span>${esc(r.l)}</span><div class="track"><div class="half l">${r.v<0?`<div style="width:${-r.v/max*100}%;background:var(--red);border-radius:3px 0 0 3px"></div>`:''}</div><div class="half">${r.v>0?`<div style="width:${r.v/max*100}%;background:var(--teal);border-radius:0 3px 3px 0"></div>`:''}</div></div><span class="v">${r.v>0?'+':''}${r.v}</span></div>`).join('')};
+/* 折れ線 */
+const lineChart=(svg,cfg)=>{const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;const narrow=W<520,m={l:50,r:narrow?54:62,t:18,b:28},w=W-m.l-m.r,h=H-m.t-m.b;
+ const [x0,x1]=cfg.xr,[y0,y1]=cfg.yr,x=v=>m.l+(v-x0)/(x1-x0)*w,y=v=>m.t+h-(v-y0)/(y1-y0)*h,yf=cfg.yf||fmt,rule=css('--rule');let g='';
+ if(cfg.gap)g+=`<rect x="${x(cfg.gap[0])}" y="${m.t}" width="${x(cfg.gap[1])-x(cfg.gap[0])}" height="${h}" fill="${rule}" opacity=".45"/>`;
+ cfg.yt.forEach(v=>{g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="${rule}"/>`+tx(m.l-7,y(v)+4,yf(v),{a:'end'})});
+ (narrow&&cfg.xtn?cfg.xtn:cfg.xt).forEach(t=>{g+=tx(x(t),H-6,t)});
+ cfg.s.forEach(s=>{const c=css(s.c),pts=s.d;let path='';
+  pts.forEach((d,i)=>{const gapJump=cfg.gap&&i&&pts[i-1][0]<=cfg.gap[0]&&d[0]>=cfg.gap[1];
+   if(gapJump)g+=`<path d="M${x(pts[i-1][0])},${y(pts[i-1][1])}L${x(d[0])},${y(d[1])}" stroke="${c}" stroke-width="2" stroke-dasharray="5 5" fill="none"/>`;
+   path+=(i===0||gapJump?'M':'L')+x(d[0])+','+y(d[1])});
+  g+=`<path d="${path}" fill="none" stroke="${c}" stroke-width="3" stroke-linejoin="round"/>`+pts.map(d=>`<circle cx="${x(d[0])}" cy="${y(d[1])}" r="3.5" fill="${c}"><title>${d[0]}：${esc(yf(d[1]))}</title></circle>`).join('');
+  const L=pts[pts.length-1];g+=tx(x(L[0])+6,y(L[1])+4+(s.dy||0),yf(L[1]),{a:'start',s:13,w:700,c});
+  (s.ann||[]).forEach(a=>{g+=tx(x(a[0]),y(a[1])-10,a[2],{c})})});
+ svg.innerHTML=g};
+const line=(id,cfg)=>{const s=$(id);watch(s,()=>lineChart(s,cfg))};
+
+/* ===== 市場データ ===== */
+line('#cCount',{xr:[2000,2024],yr:[0,9500],yt:[0,2000,4000,6000,8000],xt:[2000,2005,2008,2015,2019,2024],xtn:[2000,2008,2015,2024],gap:[2008.4,2014.6],s:[
+ {c:'--amb',d:[[2000,4463],[2002,4870],[2005,5535],[2008,6015],[2015,7551],[2017,7891],[2018,8097],[2019,8234],[2020,8306],[2021,8414],[2022,8494],[2023,8548],[2024,8621]]},
+ {c:'--teal',d:[[2000,2667],[2002,2872],[2005,3278],[2008,3500],[2015,4189],[2017,4322],[2018,4335],[2019,4337],[2020,4304],[2021,4279],[2022,4273],[2023,4250],[2024,4214]],ann:[[2019,4337,'ピーク 4,337']]}]});
+line('#cCap',{xr:[2000,2024],yr:[0,700000],yt:[0,200000,400000,600000],yf:v=>v?Math.round(v/10000)+'万':'0',xt:[2000,2005,2008,2021,2024],xtn:[2000,2008,2024],gap:[2008.4,2020.6],s:[
+ {c:'--amb',d:[[2000,298912],[2005,383326],[2008,422703],[2021,586061],[2023,597973],[2024,604469]]},
+ {c:'--teal',d:[[2000,233536],[2005,297769],[2008,319052],[2021,371323],[2023,369365],[2024,365939]]}]});
+line('#cShift',{xr:[2017,2024],yr:[0,1300],yt:[0,400,800,1200],xt:[2017,2018,2019,2020,2021,2022,2023,2024],xtn:[2017,2020,2024],s:[
+ {c:'--sky',d:[[2018,62],[2019,245],[2020,536],[2021,617],[2022,730],[2023,791],[2024,917]]},
+ {c:'--gry',d:[[2017,1196],[2018,1026],[2019,833],[2020,556],[2021,421],[2022,300],[2023,197]]}]});
+const OWN=[['特養',[[96.0,'--amb'],[0,'--teal'],[4.0,'--sky'],[0,'--gry']]],['老健',[[16.1,'--amb'],[75.5,'--teal'],[4.9,'--sky'],[3.5,'--gry']]],['介護医療院',[[1.4,'--amb'],[87.8,'--teal'],[4.9,'--sky'],[6.0,'--gry']]]];
+$('#ownerBars').innerHTML=OWN.map(o=>{const tot=o[1].reduce((a,s)=>a+s[0],0);return `<div class="sm" style="margin-top:10px"><b>${o[0]}</b></div><div class="stk">${o[1].filter(s=>s[0]>0).map(s=>`<div style="width:${s[0]/tot*100}%;background:var(${s[1]})" title="${s[0].toFixed(1)}%">${s[0]>=10?s[0].toFixed(1)+'%':''}</div>`).join('')}</div>`}).join('');
+const SVC=[['定期巡回・随時対応',14.9,13.4],['福祉用具貸与',11.8,5.4],['訪問介護',11.3,9.6],['訪問看護',8.5,10.3],['夜間対応型訪問介護',7.9,12.8],['看護小規模多機能',7.1,6.5],['小規模多機能',7.0,6.0],['地域密着型通所介護',6.8,6.3],['短期入所生活介護',6.4,2.7],['特定施設',6.4,5.3],['訪問リハ',6.1,10.8],['訪問入浴',5.1,5.3],['認知症対応型通所',5.0,5.3],['居宅介護支援',4.6,6.2],['グループホーム',3.8,4.9],['通所リハ',2.3,2.0],['介護医療院',2.3,3.5],['地域密着型特定施設',2.2,0.4],['通所介護',1.4,6.2],['老健',0.8,0.6],['特養',0.7,1.4],['地域密着型特養',0.4,2.2]];
+const svcC=n=>n==='老健'?'--teal':(n==='特養'||n==='地域密着型特養')?'--amb':n==='介護医療院'?'--sky':'--gry';
+hbars($('#svcBars'),SVC.map(s=>({l:s[0],v:s[1],m:s[2],t:s[1].toFixed(1)+'%',c:svcC(s[0]),hl:['老健','特養','介護医療院'].includes(s[0])})),16);
+const RK=[2015,2016,2017,2018,2019,2020,2021,2022,2023,2024];
+line('#cRoken',{xr:[2015,2024],yr:[0,45],yt:[0,10,20,30,40],yf:v=>v+'%',xt:[2015,2018,2020,2022,2024],xtn:[2015,2020,2024],s:[
+ {c:'--red',d:RK.map((y,i)=>[y,[18.6,18.5,20.2,23.0,21.7,28.0,33.8,41.6,30.8,31.3][i]]),ann:[[2022,41.6,'底']]},
+ {c:'--teal',d:RK.map((y,i)=>[y,[7.0,7.8,6.6,5.7,5.8,4.1,2.9,0.8,2.5,2.8][i]])}]});
+const TK=[2019,2020,2021,2022,2023,2024];
+line('#cToku',{xr:[2019,2024],yr:[20,55],yt:[20,30,40,50],yf:v=>v+'%',xt:TK,xtn:[2019,2022,2024],s:[
+ {c:'--amb',d:TK.map((y,i)=>[y,[34.0,35.2,42.0,48.1,42.1,45.2][i]])},{c:'--sky',d:TK.map((y,i)=>[y,[28.2,29.0,30.5,34.5,31.1,31.5][i]])}]});
+hbars($('#hospBars'),[{l:'自治体病院（2025・経常）',v:84,t:'84%',c:'--red'},{l:'公私病院連盟（医業）',v:83.6,t:'83.6%',c:'--red'},{l:'6病院団体（2024・医業）',v:69.0,t:'69.0%',c:'--amb'},{l:'6病院団体（2024・経常）',v:61.2,t:'61.2%',c:'--amb'},{l:'医療法人の病院（2024・経常）',v:49.4,t:'49.4%',c:'--teal'}],100);
+const PAY=[['2022.2〜9','R3補正',9000,0],['2024.2〜5','R5補正',6000,0],['2025.12〜26.5','R7補正',10000,5000],['2026.6〜','期中改定',10000,7000]];
+const pv=$('#cPay');
+watch(pv,()=>{const W=pv.clientWidth,H=pv.clientHeight;if(!W)return;const m={l:52,r:10,b:40,t:22},n=PAY.length,slot=(W-m.l-m.r)/n,bw=Math.min(84,slot*0.6),sc=(H-m.t-m.b)/18000;let g='';
+ [0,5000,10000,15000].forEach(v=>{const y=H-m.b-v*sc;g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y}" y2="${y}" stroke="${css('--rule')}"/>`+tx(m.l-6,y+4,fmt(v),{a:'end'})});
+ PAY.forEach((p,i)=>{const x=m.l+slot*i+(slot-bw)/2,b=H-m.b;g+=`<rect x="${x}" y="${b-p[2]*sc}" width="${bw}" height="${p[2]*sc}" fill="${css('--teal')}"/>`;if(p[3])g+=`<rect x="${x}" y="${b-(p[2]+p[3])*sc}" width="${bw}" height="${p[3]*sc}" fill="${css('--amb')}"/>`;
+  g+=tx(x+bw/2,b-(p[2]+p[3])*sc-6,fmt(p[2]+p[3])+'円',{s:12,w:700,c:css('--ink')})+tx(x+bw/2,b+15,p[0],{s:W<480?10:11})+tx(x+bw/2,b+29,p[1],{s:W<480?10:11})});
+ pv.innerHTML=g});
+const BUD=[['令和6年度補正 1,103億円',[[806,'--teal','人材確保・職場環境'],[200,'--sky','テクノロジー・協働化'],[90,'--amb','訪問介護'],[7,'--gry','その他']]],['令和7年度補正 2,721億円',[[1920,'--teal','賃上げ・職場環境'],[510,'--amb','サービス継続'],[220,'--sky','テクノロジー・協働化'],[71,'--gry','訪問介護・ケアマネ']]]];
+$('#budgetStk').innerHTML=BUD.map(b=>{const t=b[1].reduce((a,s)=>a+s[0],0);return `<div class="sm" style="margin-top:10px"><b>${b[0]}</b></div><div class="stk" style="width:${t/2721*100}%">${b[1].map(s=>`<div style="width:${s[0]/t*100}%;background:var(${s[1]})" title="${s[2]} ${fmt(s[0])}億円">${s[0]>=180?fmt(s[0]):''}</div>`).join('')}</div>`}).join('')+'<div class="legend"><span><i style="background:var(--teal)"></i>賃上げ・人材</span><span><i style="background:var(--amb)"></i>サービス継続・訪問介護</span><span><i style="background:var(--sky)"></i>テクノロジー・協働化</span><span><i style="background:var(--gry)"></i>その他</span></div>';
+
+/* ===== 地図 ===== */
+const P=[["北海道",386,185,125,1677,9.3,9.3,7.2],["青森",99,59,25,416,12.7,13.2,11.9],["岩手",126,66,56,405,10.5,14.6,10.3],["宮城",174,97,85,665,9.8,12.8,9.0],["秋田",124,53,26,354,10.4,21.4,16.6],["山形",105,46,30,360,8.7,15.6,12.8],["福島",170,86,50,587,10.5,14.0,12.3],["茨城",282,141,119,866,9.1,9.5,7.8],["栃木",149,63,52,575,9.1,8.6,7.4],["群馬",184,96,73,588,8.9,6.6,4.7],["埼玉",465,177,137,2018,8.0,6.3,5.2],["千葉",462,163,141,1759,7.4,10.0,9.1],["東京",594,210,170,3215,6.9,9.6,8.2],["神奈川",454,198,167,2400,9.0,9.5,8.0],["新潟",219,100,68,717,9.0,15.7,11.9],["富山",85,46,37,331,8.2,11.3,9.1],["石川",76,44,33,337,7.6,7.5,9.5],["福井",70,35,24,235,8.5,12.4,12.9],["山梨",59,32,21,253,9.7,26.7,21.3],["長野",169,97,49,654,8.7,12.6,11.1],["岐阜",145,77,60,602,9.2,14.6,10.7],["静岡",257,125,108,1101,8.4,8.0,6.8],["愛知",301,188,171,1928,8.7,6.4,4.4],["三重",165,76,48,529,8.7,11.7,9.5],["滋賀",100,33,18,382,9.4,22.7,8.4],["京都",169,72,49,752,8.7,16.6,13.3],["大阪",449,226,165,2418,9.0,5.8,5.0],["兵庫",373,173,136,1611,9.3,11.4,9.9],["奈良",116,58,42,423,10.4,8.5,8.8],["和歌山",94,44,36,303,9.2,7.7,4.5],["鳥取",44,50,30,179,7.2,14.5,11.9],["島根",92,33,20,226,4.5,22.2,18.2],["岡山",155,84,53,571,6.6,14.2,11.3],["広島",198,108,76,824,7.0,18.1,13.6],["山口",106,60,48,455,6.8,15.9,13.5],["徳島",66,51,44,245,9.1,7.2,6.0],["香川",90,50,31,301,6.9,14.2,10.9],["愛媛",110,68,47,440,8.5,14.1,11.2],["高知",60,30,24,240,9.0,9.8,7.0],["福岡",347,174,130,1456,6.5,7.6,6.2],["佐賀",58,41,34,252,7.3,10.2,6.8],["長崎",122,61,41,434,8.7,12.0,12.4],["熊本",140,95,77,553,6.2,8.4,5.6],["大分",85,70,58,374,6.1,8.3,7.2],["宮崎",95,43,36,351,6.9,11.1,9.0],["鹿児島",170,87,75,524,7.0,11.0,6.8],["沖縄",62,43,35,355,9.4,10.6,10.5]];
+const FULL=n=>n==='北海道'?'北海道':n==='東京'?'東京都':(n==='大阪'||n==='京都')?n+'府':n+'県';
+const D=P.map((p,i)=>({code:i+1,n:p[0],tk:p[1],rk:p[2],md:p[3],o:p[4],ag:p[5],w4:p[6],wt:p[7],wd:Math.round((p[7]-p[6])*10)/10,tkd:p[1]/p[4]*100,rkd:p[2]/p[4]*100,med:p[3]/p[2]*100}));
+const POS={"北海道":[12,0],"青森":[12,2],"秋田":[11,3],"岩手":[12,3],"山形":[11,4],"宮城":[12,4],"石川":[7,5],"富山":[8,5],"新潟":[10,5],"福島":[11,5],"福井":[7,6],"岐阜":[8,6],"長野":[9,6],"群馬":[10,6],"栃木":[11,6],"茨城":[12,6],"島根":[3,7],"鳥取":[4,7],"兵庫":[5,7],"京都":[6,7],"滋賀":[7,7],"愛知":[8,7],"山梨":[9,7],"埼玉":[10,7],"東京":[11,7],"千葉":[12,7],"山口":[2,8],"広島":[3,8],"岡山":[4,8],"大阪":[5,8],"奈良":[6,8],"三重":[7,8],"静岡":[8,8],"神奈川":[10,8],"佐賀":[0,9],"福岡":[1,9],"愛媛":[3,9],"香川":[4,9],"和歌山":[6,9],"長崎":[0,10],"熊本":[1,10],"大分":[2,10],"高知":[3,10],"徳島":[4,10],"鹿児島":[1,11],"宮崎":[2,11],"沖縄":[0,12]};
+const MET={tkd:{l:'特養／65歳以上10万人',u:'',c:'--amb',f:v=>v.toFixed(1),nat:'全国 23.8',lo:'少ない',hi:'多い'},
+ rkd:{l:'老健／65歳以上10万人',u:'',c:'--teal',f:v=>v.toFixed(1),nat:'全国 11.6',lo:'少ない',hi:'多い'},
+ med:{l:'老健のうち医療法人の割合',u:'%',c:'--teal',f:v=>v.toFixed(0),nat:'全国 75.5%',lo:'低い',hi:'高い'},
+ wt:{l:'要介護認定者に占める特養申込者（R7）',u:'%',c:'--amb',f:v=>v.toFixed(1),nat:'全国 8.6%',lo:'低い',hi:'高い'},
+ wd:{l:'申込者割合の変化（R4→R7）',u:'pt',c:'--red',f:v=>(v>0?'+':'')+v.toFixed(1),nat:'全国 −2.1pt',lo:'増加',hi:'大きく減少',inv:true},
+ ag:{l:'高齢化率の伸び（2024→2050）',u:'pt',c:'--red',f:v=>'+'+v.toFixed(1),nat:'',lo:'小さい',hi:'大きい'}};
+let cur='tkd',sel=null;
+const showInfo=d=>{$('#mapInfo').innerHTML=`<h3>${esc(FULL(d.n))}</h3><table><tbody>
+<tr><td>特養</td><td class="n">${d.tk}施設（${d.tkd.toFixed(1)}／10万）</td></tr><tr><td>老健</td><td class="n">${d.rk}施設（${d.rkd.toFixed(1)}／10万）</td></tr>
+<tr><td>老健のうち医療法人</td><td class="n">${d.md}施設（${d.med.toFixed(0)}%）</td></tr><tr><td>65歳以上人口</td><td class="n">${fmt(d.o)}千人</td></tr>
+<tr><td>特養申込者の割合</td><td class="n">${d.wt}%（R4 ${d.w4}%）</td></tr><tr><td>高齢化率の伸び</td><td class="n">+${d.ag}pt</td></tr></tbody></table>
+<div class="links"><a href="${gm('特別養護老人ホーム '+FULL(d.n))}" target="_blank" rel="noopener">📍特養の地図</a><a href="${gm('介護老人保健施設 '+FULL(d.n))}" target="_blank" rel="noopener">📍老健の地図</a><a href="${gm('介護医療院 '+FULL(d.n))}" target="_blank" rel="noopener">📍介護医療院の地図</a><a href="https://www.kaigokensaku.mhlw.go.jp/${d.code}/index.php" target="_blank" rel="noopener">介護事業所検索（${esc(FULL(d.n))}）</a></div>`};
+const drawMap=()=>{const m=MET[cur],vs=D.map(d=>d[cur]),mn=Math.min(...vs),mx=Math.max(...vs),base=css(m.c);
+ const op=v=>{let t=(v-mn)/(mx-mn||1);if(m.inv)t=1-t;return .18+.82*t};
+ $('#jmap').innerHTML=D.map(d=>{const [c,r]=POS[d.n],o=op(d[cur]);return `<button type="button" aria-pressed="${sel===d.n}" style="grid-column:${c+1};grid-row:${r+1}${d.n==='北海道'?' / span 2':''};background:color-mix(in srgb,${base} ${Math.round(o*100)}%,var(--panel));color:${o<.55?'var(--ink)':'#fff'}" data-n="${esc(d.n)}" aria-label="${esc(FULL(d.n))} ${esc(m.l)} ${esc(m.f(d[cur]))}${m.u}">${esc(d.n.slice(0,2))}</button>`}).join('');
+ const lo=m.inv?mx:mn,hi=m.inv?mn:mx;
+ $('#mapLegend').innerHTML=`<span><b>${esc(m.l)}</b></span><span><i style="background:color-mix(in srgb,${base} 18%,var(--panel))"></i>${m.lo} ${esc(m.f(lo))}${m.u}</span><span><i style="background:${base}"></i>${m.hi} ${esc(m.f(hi))}${m.u}</span>${m.nat?`<span>${m.nat}</span>`:''}`;
+ $('#jmap').querySelectorAll('button').forEach(b=>{b.addEventListener('click',()=>{sel=b.dataset.n;showInfo(D.find(x=>x.n===sel));$('#jmap').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});b.addEventListener('mouseenter',()=>{if(!sel)showInfo(D.find(x=>x.n===b.dataset.n))})})};
+document.querySelectorAll('.ctrl button').forEach(b=>b.addEventListener('click',()=>{cur=b.dataset.m;document.querySelectorAll('.ctrl button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawMap()}));
+drawMap();draws.push(drawMap);
+const rk=[...D].sort((a,b)=>b.tkd-a.tkd);
+hbars($('#rankTop'),rk.slice(0,10).map(d=>({l:FULL(d.n),v:d.tkd,t:d.tkd.toFixed(1),c:'--amb'})),45);
+hbars($('#rankLow'),rk.slice(-10).reverse().map(d=>({l:FULL(d.n),v:d.tkd,t:d.tkd.toFixed(1),c:'--gry'})),45);
+let sk=5,sd=-1;
+const drawTab=()=>{const r=D.map(d=>[d.n,d.tk,d.rk,d.md,d.o,d.tkd,d.rkd,d.wt,d.ag,d.code]).sort((a,b)=>sk===0?(a[9]-b[9])*-sd:(a[sk]-b[sk])*sd);
+ $('#ptab tbody').innerHTML=r.map(x=>`<tr><td>${esc(FULL(x[0]))}</td><td class="n">${x[1]}</td><td class="n">${x[2]}</td><td class="n">${x[3]}</td><td class="n">${fmt(x[4])}</td><td class="n">${x[5].toFixed(1)}</td><td class="n">${x[6].toFixed(1)}</td><td class="n">${x[7].toFixed(1)}</td><td class="n">+${x[8].toFixed(1)}</td><td style="white-space:nowrap"><a href="${gm('特別養護老人ホーム '+FULL(x[0]))}" target="_blank" rel="noopener">特養</a>・<a href="${gm('介護老人保健施設 '+FULL(x[0]))}" target="_blank" rel="noopener">老健</a>・<a href="https://www.kaigokensaku.mhlw.go.jp/${x[9]}/index.php" target="_blank" rel="noopener">検索</a></td></tr>`).join('')};
+document.querySelectorAll('#ptab th[data-k]').forEach(th=>{th.style.cursor='pointer';const go=()=>{const k=+th.dataset.k;sd=(sk===k)?-sd:(k===0?1:-1);sk=k;drawTab()};th.addEventListener('click',go);th.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+drawTab();
+
+/* ===== PEST ===== */
+dbars($('#pestBars'),[{l:'P 診療報酬+3.09%（病院）',v:2},{l:'P 介護の期中改定+2.03%',v:1},{l:'P 室料負担・老健の評価見直し',v:-2},{l:'P 病床適正化の支援',v:1},{l:'E 物価・人件費・建設費',v:-3},{l:'E 補助金の拡大',v:1},{l:'S 中重度・医療ニーズの増加',v:2},{l:'S 単身化・在宅志向',v:-1},{l:'S 介護人材の不足',v:-3},{l:'T 介護テクノロジー補助',v:2}],3);
+const fig=c=>`<svg viewBox="0 0 18 22" aria-hidden="true"><circle cx="9" cy="5" r="4" fill="${c}"/><path d="M2 21c0-6 3-9 7-9s7 3 7 9z" fill="${c}"/></svg>`;
+const prow=(lab,n,c,val)=>{let s='';for(let i=0;i<Math.floor(n);i++)s+=fig(c);const f=n%1;if(f>.05)s+=`<span style="display:inline-block;width:${16*f}px;overflow:hidden">${fig(c)}</span>`;return `<div class="prow"><span>${lab}</span><div class="picto">${s}</div><b style="text-align:right;white-space:nowrap">${val}</b></div>`};
+$('#pictoStaff').innerHTML=prow('2022年',21.5,'var(--gry)','215万人')+prow('2026年',24,'var(--teal)','240万人')+prow('2040年',27.2,'var(--red)','272万人');
+
+/* ===== 3C ===== */
+const c3=$('#c3svg');
+watch(c3,()=>{const W=c3.clientWidth,H=c3.clientHeight;if(!W)return;const r=Math.min(W*0.3,H*0.3),cx=W/2,cy=H/2+10,ink=css('--ink');
+ const pts=[[cx,cy-r*0.72,'Customer','高齢者・家族','--amb'],[cx-r*0.82,cy+r*0.5,'Competitor','特養・在宅・他グループ','--gry'],[cx+r*0.82,cy+r*0.5,'Company','医療×リハ×退院の流れ','--teal']];
+ c3.innerHTML=pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="${r}" fill="${css(p[4])}" fill-opacity=".15" stroke="${css(p[4])}" stroke-width="2"/>`).join('')+pts.map((p,i)=>{const dy=i===0?-r*0.42:r*0.4,dx=i===1?-r*0.28:i===2?r*0.28:0;return tx(p[0]+dx,p[1]+dy,p[2],{s:15,w:700,c:ink})+tx(p[0]+dx,p[1]+dy+18,p[3],{s:12})}).join('')+tx(cx,cy+4,'勝ち筋',{s:13,w:700,c:css('--teal')})+tx(cx,cy+21,'医療を持つ介護',{s:12,c:ink})});
+
+/* ===== STP ポジショニング ===== */
+const pm=$('#posMap');
+watch(pm,()=>{const W=pm.clientWidth,H=pm.clientHeight;if(!W)return;const m={l:30,r:14,t:14,b:30},w=W-m.l-m.r,h=H-m.t-m.b,X=v=>m.l+v*w,Y=v=>m.t+(1-v)*h,ink=css('--ink'),rule=css('--rule'),small=W<480;
+ let g=`<rect x="${m.l}" y="${m.t}" width="${w}" height="${h}" fill="none" stroke="${rule}"/><line x1="${X(.5)}" x2="${X(.5)}" y1="${m.t}" y2="${m.t+h}" stroke="${rule}" stroke-dasharray="4 4"/><line x1="${m.l}" x2="${m.l+w}" y1="${Y(.5)}" y2="${Y(.5)}" stroke="${rule}" stroke-dasharray="4 4"/>`;
+ g+=tx(m.l+w/2,H-8,'医療の濃さ →',{s:12})+`<text x="12" y="${m.t+h/2}" transform="rotate(-90 12 ${m.t+h/2})" text-anchor="middle" font-size="12" fill="${css('--mute')}">滞在期間（長い）→</text>`;
+ const B=[['急性期病院',.92,.1,'--gry'],['回復期リハ病棟',.72,.25,'--gry'],['老健（在宅強化型）',.6,.36,'--teal'],['老健（その他型）',.5,.66,'--teal'],['介護医療院',.8,.85,'--sky'],['特養',.28,.9,'--amb'],['有料老人ホーム・サ高住',.15,.74,'--gry'],['在宅医療・訪問看護',.42,.79,'--red']];
+ g+=`<defs><marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="${css('--teal')}"/></marker></defs><path d="M${X(.5)},${Y(.66)-14} Q${X(.62)},${Y(.52)} ${X(.6)},${Y(.36)+16}" fill="none" stroke="${css('--teal')}" stroke-width="2.5" marker-end="url(#arw)"/>`;
+ B.forEach(b=>{const c=css(b[3]),x=X(b[1]),y=Y(b[2]),rr=b[0].startsWith('老健（在宅')?14:10;g+=`<circle cx="${x}" cy="${y}" r="${rr}" fill="${c}" fill-opacity=".85"/>`;const right=b[1]<.86;g+=tx(x+(right?rr+5:-(rr+5)),y+4,b[0],{a:right?'start':'end',s:small?10.5:12,w:b[0].startsWith('老健')?700:400,c:ink})});
+ g+=tx(X(.62)+6,Y(.51),'目指す移動',{a:'start',s:11,c:css('--teal')});
+ pm.innerHTML=g});
+
+/* ===== 4P・4C ===== */
+const TY=[['基本型',13669],['加算型',14545],['在宅強化型',15536],['超強化型',16266]];
+hbars($('#typePrice'),TY.map((t,i)=>({l:t[0],v:t[1]-12000,t:fmt(t[1]),c:['--gry','--sky','--teal','--teal'][i]})),4500);
+hbars($('#mitoriBars'),[{l:'従来型・体制あり',v:98.6,t:'98.6人',c:'--amb'},{l:'従来型・体制なし',v:72.6,t:'72.6人',c:'--gry'},{l:'ユニット型・体制あり',v:51.9,t:'51.9人',c:'--sky'},{l:'ユニット型・体制なし',v:30.9,t:'30.9人',c:'--gry'}],110);
+
+/* ===== VRIO ===== */
+hbars($('#vrioBars'),[{l:'病院からの患者の流れ',v:7,t:'7/8',c:'--teal'},{l:'医師・看護・リハ職',v:6,t:'6/8',c:'--teal'},{l:'在宅復帰・通所・訪問',v:5,t:'5/8',c:'--sky'},{l:'介護人材',v:3,t:'3/8',c:'--gry'},{l:'特養ノウハウ・社福',v:2,t:'2/8',c:'--red'},{l:'建物（8㎡・多床室）',v:0,t:'0/8',c:'--red'}],8);
+const DB=[['基本型',91.3,86.2,56.8,65.1],['加算型',91.4,88.4,58.5,66.4],['在宅強化型',91.4,86.6,59.5,67.1],['超強化型',93.0,88.7,60.5,67.2]];
+const dsv=$('#cDot');
+watch(dsv,()=>{const W=dsv.clientWidth,H=dsv.clientHeight;if(!W)return;const half=W<520,lab=half?50:80,gapX=24,pw=(W-lab-gapX-16)/2,m={t:26,b:8},rh=(H-m.t-m.b)/DB.length,ink=css('--ink');
+ const sx=(v,a,b,o)=>o+8+(v-a)/(b-a)*(pw-16);let g=tx(lab+pw/2,14,'入所利用率（%）',{s:12,w:700,c:ink})+tx(lab+pw+gapX+pw/2,14,'人件費率（%）',{s:12,w:700,c:ink});
+ DB.forEach((d,i)=>{const y=m.t+rh*i+rh/2,o1=lab,o2=lab+pw+gapX;g+=tx(lab-6,y+4,half?d[0].replace('型',''):d[0],{a:'end',c:ink});
+  [[o1,84,95,d[1],d[2]],[o2,54,70,d[3],d[4]]].forEach(([o,a,b,v1,v2])=>{g+=`<line x1="${o}" x2="${o+pw}" y1="${y}" y2="${y}" stroke="${css('--rule')}"/><line x1="${sx(v1,a,b,o)}" x2="${sx(v2,a,b,o)}" y1="${y}" y2="${y}" stroke="${css('--gry')}" stroke-width="3"/><circle cx="${sx(v1,a,b,o)}" cy="${y}" r="6" fill="${css('--teal')}"/><circle cx="${sx(v2,a,b,o)}" cy="${y}" r="6" fill="${css('--red')}"/>`+tx(sx(v1,a,b,o),y-10,v1,{s:11,c:css('--teal')})+tx(sx(v2,a,b,o),y+20,v2,{s:11,c:css('--red')})})});
+ dsv.innerHTML=g});
+
+/* ===== 5F ===== */
+const f5=$('#f5svg');
+watch(f5,()=>{const W=f5.clientWidth,H=f5.clientHeight;if(!W)return;const cx=W/2,cy=H/2,bw=Math.min(160,W*0.31),bh=84,fs=W<480?11:13,ink=css('--ink');
+ const B=[[cx,cy,['業界内の競争','老健・特養・介護医療院'],'中〜強','--amb'],[cx,cy-H*0.37,['新規参入','グループ病院'],'強','--red'],[cx,cy+H*0.37,['代替品','在宅医療・在宅介護','在宅看取り'],'強','--red'],[cx-W*0.34,cy,['売り手','人材・建設'],'強','--red'],[cx+W*0.34,cy,['買い手','高齢者・家族'],'中〜強','--amb']];
+ const box=(b,i)=>{const n=b[2].length,top=b[1]-bh/2;return `<rect x="${b[0]-bw/2}" y="${top}" width="${bw}" height="${bh}" rx="8" fill="${css('--bg')}" stroke="${css(b[4])}" stroke-width="${i===0?3:2}"/>`+b[2].map((t,k)=>tx(b[0],top+20+k*16,t,{s:k?fs-2:fs,w:k?400:700,c:ink})).join('')+tx(b[0],top+bh-10,b[3],{s:12,w:700,c:css(b[4])})};
+ const ar=a=>{const dx=cx-a[0],dy=cy-a[1],horiz=Math.abs(dx)>1,ux=Math.sign(dx),uy=Math.sign(dy);const x1=horiz?a[0]+ux*(bw/2+3):a[0],y1=horiz?a[1]:a[1]+uy*(bh/2+3),x2=horiz?cx-ux*(bw/2+8):cx,y2=horiz?cy:cy-uy*(bh/2+8);return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${css('--gry')}" stroke-width="2" marker-end="url(#ah)"/>`};
+ f5.innerHTML=`<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="${css('--gry')}"/></marker></defs>`+B.slice(1).map(ar).join('')+B.map(box).join('')});
+line('#cHomeNurse',{xr:[2017,2024],yr:[0,20000],yt:[0,5000,10000,15000,20000],xt:[2017,2018,2019,2020,2023,2024],xtn:[2017,2020,2024],s:[{c:'--red',d:[[2017,10305],[2018,10884],[2019,11580],[2020,12393],[2023,16423],[2024,18042]]}]});
+const NY=[2014,2015,2016,2017,2018,2019,2020,2021,2022,2023];
+line('#cDeath',{xr:[2014,2023],yr:[0,90],yt:[0,20,40,60,80],yf:v=>v+'%',xt:[2014,2017,2020,2023],xtn:[2014,2023],s:[
+ {c:'--gry',d:NY.map((y,i)=>[y,[79,78,76,76,74,71,67,64,60,59][i]])},{c:'--teal',d:NY.map((y,i)=>[y,[9,10,11,11,12,13,16,19,19,18][i]]),dy:-8},{c:'--amb',d:NY.map((y,i)=>[y,[8,8,10,9,10,12,13,13,18,18][i]]),dy:8}]});
+hbars($('#singleBars'),[{l:'2020年',v:35.2,t:'35.2%',c:'--gry'},{l:'2050年（推計）',v:45.1,t:'45.1%',c:'--red'}],50);
+
+/* ===== KSF ===== */
+hbars($('#ksfBars'),[{l:'類型アップ（基本型→超強化型）',v:8531,t:'8,531',c:'--teal'},{l:'人件費率 7pt 改善',v:3345,t:'3,345',c:'--teal'},{l:'稼働率 +4pt',v:2124,t:'2,124',c:'--teal'},{l:'参考：サービス継続＋食材料費支援（R7補正）',v:240,t:'240',c:'--gry'}],9000);
+
+/* ===== 判断 ===== */
+$('#beds').innerHTML=Array.from({length:100},(_,i)=>`<span style="background:${i<75?'var(--amb)':'var(--rule)'}"></span>`).join('');
+hbars($('#pcBars'),[{l:'Pros（5項目）',v:10,t:'10点',c:'--grn'},{l:'Cons（6項目）',v:15,t:'15点',c:'--red'}],18);
+
+/* ===== グループ・病院 ===== */
+const G=[
+ {n:'社会福祉法人 聖隷福祉事業団',s:'聖隷',t:'社福が病院も運営',u:'https://www.seirei.or.jp/',q:'聖隷福祉事業団 静岡県浜松市中央区元城町218-26',d:'医療・保健・福祉・介護の4領域。2015年時点で病院7・特養18を含む全140施設287事業。社会福祉法人のまま病院を持ち、病院と特養を一体運営。',h:7,f:[['聖隷浜松病院','病院','静岡県浜松市','https://www.seirei.or.jp/hamamatsu/'],['聖隷三方原病院','病院','静岡県浜松市','https://www.seirei.or.jp/mikatahara/']]},
+ {n:'社会福祉法人 恩賜財団 済生会',s:'済生会',t:'社福が病院も運営',u:'https://www.saiseikai.or.jp/',q:'社会福祉法人恩賜財団済生会 本部',d:'406施設・435事業、職員約67,000人。病院83（2025年）。全国で病院と福祉施設を同じ法人で運営。',h:83,f:[['済生会熊本病院','病院','熊本県熊本市','https://sk-kumamoto.jp/']]},
+ {n:'戸田中央メディカルケアグループ（TMG）',s:'TMG',t:'医療法人群＋社福',u:'https://www.tmg.or.jp/',q:'TMG本部 埼玉県戸田市',d:'1都4県に29病院・6老健など120か所以上（2021年）。グループの社会福祉法人 優美会が特養を運営。',h:29,f:[['戸田中央総合病院','病院','埼玉県戸田市','https://www.chuobyoin.or.jp/'],['介護老人保健施設 グリーンビレッジ安行','老健','埼玉県川口市',''],['介護老人保健施設 グリーンビレッジ朝霞台','老健','埼玉県朝霞市',''],['介護老人保健施設 グリーンビレッジ蕨','老健','埼玉県蕨市',''],['特別養護老人ホーム とだ優和の杜','特養','埼玉県戸田市','']]},
+ {n:'平成医療福祉グループ',s:'平成医療福祉',t:'医療法人群＋社福',u:'https://www.hmw.gr.jp/',q:'社会福祉法人平成記念会 徳島県徳島市勝占町松成46',d:'病院・介護施設など全国100以上。社会福祉法人 平成記念会・兵庫福祉会を併設し、急性期後の医療と介護をつなぐ。',f:[]},
+ {n:'社会福祉法人 こうほうえん',s:'こうほうえん',t:'社福＋病院（鳥取）',u:'https://www.kohoen.jp/',q:'社会福祉法人こうほうえん',d:'介護・保育・障がい福祉に加え、リハビリ病院などの医療事業を持つ地方型の複合モデル。',f:[['錦海リハビリテーション病院','病院','鳥取県米子市','https://www.kohoen.jp/']]},
+ {n:'日本赤十字社',s:'日赤',t:'特養を設置できる主体',u:'https://www.jrc.or.jp/',q:'日本赤十字社 本社',d:'病院90（2025年）。老人福祉法上、特養の設置主体として認められている。',h:90,f:[['日本赤十字社医療センター','病院','東京都渋谷区','https://www.med.jrc.or.jp/']]},
+ {n:'JA厚生連（全国厚生農業協同組合連合会）',s:'JA厚生連',t:'特養を設置できる主体',u:'https://www.ja-zenkouren.or.jp/',q:'全国厚生農業協同組合連合会',d:'病院100（2025年）。農村部の医療を担い、特養の設置主体にもなれる。',h:100,f:[['佐久総合病院（JA長野厚生連）','病院','長野県佐久市','https://www.sakuhp.or.jp/'],['老人保健施設こうみ','老健','長野県南佐久郡小海町','https://www.sakuhp.or.jp/'],['佐久老人保健施設','老健','長野県佐久市','https://www.sakuhp.or.jp/']]},
+ {n:'全日本民主医療機関連合会（民医連）',s:'民医連',t:'医療法人等＋社福',u:'https://www.min-iren.gr.jp/',q:'全日本民主医療機関連合会 東京都文京区湯島2-4-4',d:'病院140（2025年）。加盟法人が老健・特養・グループホームなどを地域で一体運営。',h:140,f:[]},
+ {n:'医療法人 タナカメディカル（札幌）',s:'タナカメディカル',t:'老健転換と合併の事例',u:'https://www.mhlw.go.jp/topics/bukyoku/isei/igyou/igyoukeiei/dl/houkokusho_h22_gappei_03-07.pdf',q:'札幌田中病院',d:'病院の老健転換に合わせて法人を合併し機能を再編（2008年）。同一グループの社会福祉法人と老健・特養などを運営（リンクは厚労省の事例報告書）。',f:[['札幌田中病院','病院','北海道札幌市','']]}];
+hbars($('#grpBars'),G.filter(g=>g.h).sort((a,b)=>b.h-a.h).map(g=>({l:g.s,v:g.h,t:g.h,c:'--teal'})),150);
+const tagc=t=>t==='病院'?'hi':t==='特養'?'md':'lo';
+$('#groupCards').innerHTML=G.map(g=>`<div class="card"><span class="tag lo">${esc(g.t)}</span><h3 style="margin-top:6px"><a href="${esc(g.u)}" target="_blank" rel="noopener">${esc(g.n)}</a></h3><p class="sm" style="margin:.3em 0">${esc(g.d)}</p><p class="sm" style="margin:0">📍 <a href="${gm(g.q)}" target="_blank" rel="noopener">本部の地図</a></p>${g.f.length?`<ul class="fac">${g.f.map(f=>`<li><b>${esc(f[0])}</b><span class="tag ${tagc(f[1])}">${esc(f[1])}</span>${f[3]?`<a href="${esc(f[3])}" target="_blank" rel="noopener">公式サイト</a>`:''}<a href="${gm(f[0]+' '+f[2])}" target="_blank" rel="noopener">📍地図</a></li>`).join('')}</ul>`:''}</div>`).join('');
+
+/* ===== 行動 ===== */
+dbars($('#demandBars'),[{l:'特養化',v:-2},{l:'類型アップ（在宅強化型）',v:1},{l:'介護医療院化',v:2},{l:'病床削減＋検査集約（病院）',v:2},{l:'多機能化（通所・訪問）',v:1}],2);
+
+/* テーマ変更・印刷前に再描画 */
+new MutationObserver(()=>{draws.forEach(f=>f())}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+}
+</script>
+</body>
+</html>
