@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>電子カルテ選定ナビ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a buyer's procurement score sheet, neutral and exact
+   IDEA a medicine-box label: product facts in ruled blocks, one emerald field for the verdict
+   PICTURE the live ranking itself, bars redrawing as points are picked
+   COLOUR white, black ink, emerald #00a86b field, pale pink #ffd6e0 control panel; night #04140d
+   TYPE Schibsted Grotesk 800 numerals + Noto Sans JP text
+   LAYOUT emerald band with title and current #1; controls left (pink), ranking right; phone: band, ranking, controls */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#04140d);--ink:light-dark(#0b0b0b,#e9f5ee);--sub:light-dark(#4a5550,#9fb5aa);--em:light-dark(#00a86b,#0b7a50);--emk:light-dark(#007a4d,#43d398);--pk:light-dark(#ffd6e0,#2a1a20);--rule:light-dark(#0b0b0b,#2f4a3d);--soft:light-dark(#eef7f2,#0b2219);--warn:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,3vw,40px);padding-inline:max(4vw,16px)}
+.top{background:var(--em);color:#fff}
+.top .in{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:end}
+h1{font:800 clamp(30px,4vw,46px)/1.08 "Schibsted Grotesk","Noto Sans JP",sans-serif;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+.top p{margin:0;max-width:60ch;opacity:.95}
+.lead{background:#fff;color:#0b0b0b;border:2px solid #0b0b0b;padding:14px 16px}
+.lead small{display:block;font-size:13px;color:#333}
+.lead b{display:block;font:800 22px/1.2 "Schibsted Grotesk","Noto Sans JP",sans-serif}
+.lead .n{font:800 clamp(40px,6vw,64px)/1 "Schibsted Grotesk",sans-serif;color:#007a4d;font-variant-numeric:tabular-nums}
+main{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:28px;padding:28px max(4vw,16px)}
+.panel{background:var(--pk);padding:18px;border:2px solid var(--rule);align-self:start}
+@media(min-width:900px){.panel{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}}
+.panel h2,.rank h2,.sec h2{font:700 18px/1.3 "Noto Sans JP",sans-serif;margin:0 0 10px}
+fieldset{border:0;padding:0;margin:0 0 18px}
+legend{font-weight:700;font-size:15px;margin-bottom:6px}
+select{width:100%;font:16px "Noto Sans JP",sans-serif;padding:10px;border:2px solid var(--rule);background:var(--bg);color:var(--ink);min-height:44px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:500 14px/1.3 "Noto Sans JP",sans-serif;min-height:44px;padding:8px 12px;border:2px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer;text-align:left}
+.chip[data-w="1"]{background:var(--soft);border-color:var(--emk)}
+.chip[data-w="2"]{background:var(--em);color:#fff;border-color:var(--em)}
+.chip i{font-style:normal;font-size:12px;display:block;opacity:.85}
+.chip:disabled{opacity:.4;cursor:not-allowed}
+.chip:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #0b0b0b;outline-offset:2px}
+.pre{background:transparent}
+.hint{font-size:13px;color:var(--sub);margin:4px 0 0}
+.row2{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btn{font:700 14px "Noto Sans JP",sans-serif;min-height:44px;padding:8px 14px;border:2px solid var(--rule);background:var(--ink);color:var(--bg);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+.rank ol{list-style:none;margin:0;padding:0;border-top:3px solid var(--rule)}
+.it{border-bottom:1px solid var(--rule);padding:12px 0;display:grid;grid-template-columns:2.4em minmax(0,1fr) 4.2em;gap:4px 12px;align-items:start}
+.no{font:800 26px/1 "Schibsted Grotesk",sans-serif;font-variant-numeric:tabular-nums}
+.it:first-child .no{color:var(--emk)}
+.nm{font-weight:700;font-size:17px;line-height:1.35}
+.vd{font-size:13px;color:var(--sub)}
+.sc{font:800 28px/1 "Schibsted Grotesk",sans-serif;text-align:right;font-variant-numeric:tabular-nums}
+.sc small{display:block;font:400 12px "Noto Sans JP";color:var(--sub)}
+.bar{grid-column:2/4;height:10px;background:var(--soft);position:relative}
+.bar span{position:absolute;inset:0 auto 0 0;background:var(--em);transition:width .35s ease}
+.tags{grid-column:2/4;display:flex;flex-wrap:wrap;gap:6px;font-size:13px}
+.tg{padding:2px 8px;border:1px solid var(--rule)}
+.tg.g{background:var(--soft)}
+.tg.w{color:var(--warn);border-color:var(--warn)}
+details.more{grid-column:2/4;font-size:14px}
+details.more summary{cursor:pointer;color:var(--emk);font-weight:500;min-height:32px}
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:4px 12px;margin:6px 0}
+.mini div{display:flex;justify-content:space-between;border-bottom:1px dotted var(--rule);gap:8px}
+.mini b{font-variant-numeric:tabular-nums}
+.out{margin-top:18px;font-size:14px;color:var(--sub)}
+.out ul{margin:6px 0 0;padding-left:1.2em}
+.sec{max-width:1240px;margin:auto;padding:8px max(4vw,16px) 40px}
+.scroll{overflow-x:auto;border:2px solid var(--rule)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--bg)}
+thead th{background:var(--pk);font-weight:700;font-size:13px;white-space:normal;vertical-align:bottom;min-width:4.5em}
+td.hi{background:var(--soft);font-weight:700}
+.note{font-size:14px;color:var(--sub);max-width:80ch}
+.note li{margin-bottom:4px}
+.empty{padding:20px 0;color:var(--sub)}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}.rank{order:-1}.top .in{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.it{grid-template-columns:2em minmax(0,1fr) 3.6em}.sc{font-size:24px}table{font-size:13px}th,td{padding:6px 4px}}
+@media(prefers-reduced-motion:reduce){.bar span{transition:none}}
+.grp{font-size:12px;font-weight:700;color:var(--sub);margin:12px 0 4px;letter-spacing:.04em}
+.grp:first-child{margin-top:0}
+.cmpwrap{overflow-x:auto;border:2px solid var(--rule)}
+#cmp{border-collapse:collapse;width:100%;min-width:860px;font-size:14px}
+#cmp th,#cmp td{white-space:normal;text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--rule);border-left:1px solid var(--rule)}
+#cmp thead th{background:var(--em);color:#fff;font-size:15px;min-width:12em}
+#cmp thead th small{display:block;font-weight:400;opacity:.9}
+#cmp th[scope=row]{background:var(--pk);font-weight:700;font-size:13px;width:9.5em;position:sticky;left:0;z-index:1}
+#cmp td.num{text-align:center;font-variant-numeric:tabular-nums;font-weight:500}
+#cmp td.best{background:var(--soft);font-weight:800}
+#cmp tr.sum td{font:800 24px/1 "Schibsted Grotesk",sans-serif;text-align:center}
+#cmp tr.gh th{background:var(--ink);color:var(--bg);font-size:13px}
+.wtag{font-size:11px;color:var(--emk);font-weight:700}
+.print-only{display:none}
+@media print{
+ .panel,.rank,.top .lead,#mxsec,.noprint{display:none!important}
+ main{display:block;padding:0}
+ .top{background:#fff;color:#000;border-bottom:3px solid #000}
+ .print-only{display:block}
+ body{font-size:11px}
+ .cmpwrap{overflow:visible;border:0}
+ #cmp{min-width:0;font-size:10px}
+ #cmp thead th{background:#ddd;color:#000}
+ #cmp th[scope=row]{position:static}
+ .sec{padding:0}
+}
+</style>
+</head>
+<body><div style="padding:12px 16px;background:#fff;color:#0b3954;font:700 15px Meiryo,sans-serif"><a href="index.html">← ハンドブック本編</a>　<a href="research.html#navigator">詳細選定ナビ・実機採点</a><p style="font-size:13px;font-weight:400;margin:6px 0">添付の22項目・34製品の参考採点です。点数は実機性能を実測したものではなく、契約や適合性を保証しません。最終判断には詳細版で実機・見積・保守条件を確認してください。</p></div>
+<header class="band top"><div class="in">
+<div><h1>電子カルテ選定ナビ</h1>
+<p>購入する医療機関の立場で、電子カルテ27製品と健診システム7製品（健診システムは「健診施設」を選んだときに表示）を22項目の同じ物差しで採点しています。施設の種類と重視する項目を選ぶと順位が入れ替わり、上位5製品の比較資料がその場でできます。</p>
+<p class="print-only" id="pcond"></p></div>
+<div class="lead" aria-live="polite"><small>参考評価：いまの条件での1位</small><b id="l1">—</b><span class="n" id="l1n">—</span> <small id="l1v"></small></div>
+</div></header>
+
+<main>
+<aside class="panel" aria-label="条件">
+<h2>条件を選ぶ</h2>
+<fieldset><legend>業態（施設の種類）</legend>
+<select id="fac">
+<option value="U">大学病院・特定機能病院</option>
+<option value="4">病院 400床以上</option>
+<option value="2">病院 200〜399床</option>
+<option value="M">病院 100〜199床</option>
+<option value="S">病院 100床未満（20〜99床）</option>
+<option value="Y">有床診療所</option>
+<option value="C" selected>無床クリニック（既存）</option>
+<option value="N">新規開業クリニック</option>
+<option value="K">健診施設・健診センター</option>
+</select></fieldset>
+<fieldset><legend>診療科（特化型を含めるか）</legend>
+<select id="spec">
+<option value="">指定なし（一般診療）</option>
+<option value="eye">眼科</option>
+<option value="obgyn">産婦人科</option>
+<option value="ent">耳鼻咽喉科</option>
+<option value="psych">精神科</option>
+<option value="home">在宅医療（専門）</option>
+</select></fieldset>
+<fieldset><legend>提供形態</legend>
+<select id="form">
+<option value="">すべて</option>
+<option value="cloud">クラウドのみ</option>
+<option value="local">オンプレ・ハイブリッドのみ</option>
+</select></fieldset>
+<fieldset><legend>よくある選び方（ひな形）</legend>
+<div class="chips" id="presets"></div></fieldset>
+<fieldset><legend>重視する項目（22項目）</legend>
+<div id="crit"></div>
+<p class="hint">押すたびに「重視（×1）」→「最重視（×2）」→「外す」と切り替わります。</p></fieldset>
+<div class="row2"><button class="btn" id="copy" type="button">上位5件の比較表をコピー</button><button class="btn ghost" id="print" type="button">比較資料を印刷・PDF</button><button class="btn ghost" id="reset" type="button">初期状態に戻す</button></div>
+<p class="hint" id="msg" aria-live="polite"></p>
+</aside>
+
+<section class="rank" aria-label="順位">
+<h2 id="rh">順位</h2>
+<ol id="list"></ol>
+<div class="out" id="out"></div>
+</section>
+</main>
+
+<section class="sec" id="cmpsec">
+<h2 id="cmph">上位5製品の徹底比較</h2>
+<p class="note noprint">同じ条件での上位5製品を、点数・価格・会社の体力・連携・サポートまで横に並べています。各行で最も良い値に色を付けています。「コピー」でExcelやスライドにそのまま貼れます。</p>
+<div class="cmpwrap"><table id="cmp"></table></div>
+</section>
+
+<section class="sec" id="mxsec">
+<h2>採点表（いまの条件に合う全製品）</h2>
+<div class="scroll"><table id="mx"></table></div>
+</section>
+
+<section class="sec">
+<h2>採点の考え方と注意点</h2>
+<ul class="note">
+<li>各項目を1〜5点で採点し、選んだ重みで加重平均して100点満点に換算しています。重みが同じなら、どの会社にも同じ計算をしています。</li>
+<li>点数は2026年12月時点の公表情報（決算資料、会社概要、公表価格、業界誌、比較サイト）をもとにした採点者の評価です。病院向けと健診システムの価格はほぼ非公開のため、推定を含みます。</li>
+<li>「根拠」A＝公表値が中心、B＝一部を推定、C＝推定が中心。Cの製品は、点数より個別見積りと現地確認を優先してください。</li>
+<li>「病診連携」は紹介状・地域連携ネットワーク・情報共有サービスへの対応、「診診連携・薬局連携」は診療所間や薬局との連携、「画像ファイリング連携」は検査画像・スキャン文書の取り込みと参照、「DICOM連携・画像管理」はPACS・ビューアとの接続を見ています。</li>
+<li>「診療科特化」は診療科を選んだときだけ使えます。特化機能を持たない汎用製品は1点で計算しています。</li>
+<li>会社の取引銀行は多くの会社が開示しておらず、判明した分だけを載せています。</li>
+<li>特定メーカーの販売・提携関係は点数に入れていません。最終判断は、デモ、既存の検査機器・PACSとの接続確認、5年総額の見積り比較で行ってください。</li>
+</ul>
+</section>
+
+<script>
+{
+const C=[
+['k0','初期費用の安さ','','費用'],['k1','5年総額の安さ','月額・保守込み','費用'],
+['k2','事業の継続性','会社規模・財務','会社・将来性'],['k3','導入実績・シェア','','会社・将来性'],['k4','将来性','クラウド・標準仕様認証','会社・将来性'],
+['k5','対面サポート・フォロー体制','地方含む','サポート'],['k6','VerUp・アフターフォロー','無停止・費用込み','サポート'],
+['k7','UI・操作性','','使いやすさ'],['k8','AI・入力支援','','使いやすさ'],
+['k9','病診連携','紹介状・地域連携','連携・画像'],['k10','診診連携・薬局連携','','連携・画像'],['k11','HL7 FHIR・標準規格','SS-MIX2含む','連携・画像'],['k12','画像ファイリング連携','','連携・画像'],['k13','DICOM連携・画像管理','PACS・ビューア','連携・画像'],['k14','検査・部門システム連携','','連携・画像'],
+['k15','大規模運用・カスタマイズ','','運用・安全'],['k16','データ移行のしやすさ','','運用・安全'],['k17','セキュリティ・BCP','','運用・安全'],
+['k18','予約・問診・オンライン診療','','機能'],['k19','在宅・訪問','','機能'],['k20','診療科特化','','機能'],['k21','健診機能','','機能']];
+const CO={
+fj:['富士通Japan','前身1947年／2020年10月発足','富士通の100%子会社（富士通は東証プライム）','連結4,610億円・6,700名','未開示（参考：古河グループ＝みずほ系）','A','全国の拠点と販売パートナー。大規模はSE常駐型'],
+nec:['NEC','1899年','独立（東証プライム、住友グループ）','医療事業は非開示','未開示（参考：住友グループ＝三井住友系）','A','全国の拠点と販売パートナー'],
+cits:['キヤノンITSメディカル','1972年','キヤノンMJ傘下','168億円・352名','未確認','B','東京・大阪のサポートセンター'],
+ssi:['ソフトウェア・サービス','1969年4月','独立（東証スタンダード）','423億円・1,900名、自己資本比率約80%','未確認','A','大阪・東京・札幌・九州・沖縄。自社開発・自社保守'],
+csi:['シーエスアイ','1996年3月','CEホールディングス（東証スタンダード・札証）100%子会社','CEHD 158億円・CSI 237名','親会社が北洋銀行株を取引目的で保有','B','北海道本社。NEC・キヤノンITS・ウィーメックス経由でも販売'],
+phc:['ウィーメックス','2023年4月（前身メディコム1972年）','PHCホールディングス（東証プライム、KKR系）','PHC連結3,616億円・1,151名','未確認','A','全国157〜174拠点で対面サポート'],
+sbs:['SBS情報システム','未確認','静岡新聞・静岡放送グループ（要確認）','95億円・275名','未確認','B','静岡中心'],
+henry:['ヘンリー','2018年5月','独立系スタートアップ（未上場）','150名・累計調達約57億円','未確認','B','導入支援＋オンライン中心'],
+m3:['エムスリーデジカル','2015年','エムスリー（東証プライム、ソニーG約34.5%）','非開示','未確認','A','オンライン中心'],
+medley:['メドレー','2009年6月','独立（東証プライム）','連結368億円・1,815名','未確認','B','オンライン中心'],
+donuts:['DONUTS','2007年2月','独立（未上場）','176億円・893名','未確認','B','オンライン。訪問付きは東京から片道2時間以内'],
+ems:['EMシステムズ','1980年1月','独立（東証プライム）','237億円（医科29億円）・858名','未確認','B','全国の拠点・オンライン'],
+bml:['ビー・エム・エル','1955年7月','独立（東証プライム）','1,432億円・4,558名','未確認','B','全国103サポートセンター'],
+yuyama:['湯山製作所（ユヤマ）','1964年11月','独立（未上場）','583億円・1,600名','未確認','B','全国200以上のサービス拠点'],
+dyn:['ダイナミクス','2001年','JMDCグループ（JMDCはオムロンが54.19%保有）','26名','未確認','B','ユーザー会・リモート'],
+ntt:['NTTプレシジョンメディシン','2019年7月','NTTグループ','非開示','未確認','B','オンライン中心'],
+clipla:['クリプラ','2013年10月','MTIの子会社。メディパルHDと資本提携','非開示','みずほ銀行・楽天銀行','B','メディパル系の販路を活用'],
+tac:['タック','1976年3月','イビデングループ','433名','未確認','B','リモート保守、全国対応'],
+topcon:['トプコン','1932年','2025年9月にMBOで非公開化（KKR過半・JICキャピタル）','2,160億円・5,327名','未確認','B','眼科機器の販売・保守網'],
+mi:['メディカルインフォマティクス','2002年10月','未確認','85〜90名','未確認','C','オンライン中心'],
+mom:['エム・オー・エム・テクノロジー','2001年3月','独立系（三菱商事・富士通と協業）','非開示','未確認','C','富士通経由の販売も'],
+ff:['富士フイルム','1934年','富士フイルムホールディングス（東証プライム）','医療ITは非開示（HD連結は3兆円規模）','未確認','A','全国の医療機器販売・保守網'],
+technoa:['テクノア','未確認','未確認','非開示','未確認','C','要確認'],
+altura:['ALTURA X','未確認','未確認','非開示','未確認','C','要確認'],
+prism:['プリズム・メディカル','未確認','未確認','非開示','未確認','C','要確認'],
+jaswill:['ジャスウィル','未確認','未確認','非開示','未確認','C','要確認']};
+const P=[
+{n:'HOPE LifeMark-HX',v:'富士通Japan',t:'onprem',f:'U42',s:[1,1,5,5,5,3,4,5,0,5,3,2],p:'最小構成4,325万円〜（2015年発売時）',x:'500床以上で約56%のシェア（同社説明）。二系統化でバージョンアップ中も稼働',co:'fj',a:[4, 3, 5, 3, 4, 5, 5, 4, 4, 4],pr:"500床以上で約56%のシェア。二系統化でバージョンアップ中も止まらない。部門連携の実績が最多",cn:"初期・更新費が高い。カスタマイズが多いと更新が重くなる",r:'A'},
+{n:'HOPE LifeMark-HX Cloud',v:'富士通Japan',t:'cloud',f:'U42M',s:[2,2,5,5,3,4,4,5,0,5,3,2],p:'非公開（従量課金）',x:'2022年提供開始。2027年度末までに200施設が目標。SS-MIX2・HL7 FHIR対応',co:'fj',a:[5, 3, 5, 3, 5, 5, 4, 4, 5, 3],pr:"大規模向けのクラウドで従量課金。SS-MIX2とHL7 FHIRに対応",cn:"2022年開始で実績はまだ少ない。回線障害の影響を受ける",r:'B'},
+{n:'MegaOak/iS',v:'NEC',t:'onprem',f:'U42M',s:[1,1,5,5,4,3,5,5,0,5,3,2],p:'300床で2.1億円〜（2013年）、パッケージ7,200万円〜（2024年）',x:'生成AI「AIメディカルアシスト」は他社カルテとも併用可。病院経営DXサービスも提供',co:'nec',a:[4, 3, 5, 3, 4, 5, 5, 4, 4, 4],pr:"大規模の実績。生成AI。他社製品とのつなぎ込みに強い",cn:"高額。NECは診療所向け製品がない",r:'B'},
+{n:'HAPPY ACTIS',v:'キヤノンITSメディカル',t:'onprem',f:'42M',s:[1,1,3,4,2,2,2,4,0,4,2,1],sp:{},p:'非公開',x:'急性期・小児総合医療施設向け。経過表、累積投与量チェック。販売会社の従業員は352名',co:'cits',a:[3, 3, 3, 2, 3, 4, 4, 3, 3, 2],pr:"急性期・小児向けの経過表、累積投与量チェック",cn:"公開情報が少なく、クラウド版の情報がない",r:'C'},
+{n:'新版e-カルテ＋NEWTONS2',v:'ソフトウェア・サービス',t:'onprem',f:'42MS',s:[3,3,4,5,5,2,2,4,0,4,2,2],p:'オーダ＋医事で200床5,000万円〜（2020年）',x:'導入1,000施設。施設単位ライセンスで端末追加は無料。自社開発・自社保守',co:'ssi',a:[4, 3, 4, 3, 3, 4, 4, 4, 4, 3],pr:"施設単位ライセンスで端末追加は無料。自社開発・自社保守。財務が健全",cn:"クラウドネイティブ製品はこれから。大学病院の実績は少ない",r:'A'},
+{n:'MI・RA・Is V',v:'シーエスアイ（NEC・キヤノンITSメディカル・ウィーメックスも販売）',t:'hybrid',f:'2MS',s:[3,3,4,4,4,3,3,4,0,3,2,2],sp:{psych:5},p:'非公開',x:'955ユーザー。マルチベンダー接続、V for Cloud、オンプレ型生成AI。精神科単科向けMXあり',co:'csi',a:[3, 3, 4, 3, 3, 4, 4, 4, 3, 2],pr:"他社機器とつなぎやすい。NEC・キヤノンITS・ウィーメックスも販売。精神科版あり",cn:"開発元は237名と小さい",r:'B'},
+{n:'Medicom-CKⅡ',v:'ウィーメックス',t:'hybrid',f:'MS',s:[3,3,5,4,3,3,2,3,0,2,2,2],sp:{psych:3},p:'非公開',x:'一般・療養型の中小病院向け。医療区分・ADLの入力に対応',co:'phc',a:[3, 3, 3, 3, 3, 3, 3, 3, 3, 2],pr:"療養病棟の医療区分・ADL入力。全国拠点",cn:"急性期・大規模には向かない",r:'C'},
+{n:'MegaOakSR for SaaS',v:'NEC',t:'cloud',f:'S',s:[4,3,5,5,2,4,3,3,0,2,2,2],p:'非公開',x:'20〜100床未満向けのSaaS。医事はオプション',co:'nec',a:[5, 3, 3, 2, 4, 3, 3, 3, 4, 1],pr:"NECのSaaSで初期費用を抑えられる",cn:"医事はオプション。実績はこれから",r:'C'},
+{n:'HOPE Smart Cloud Karte',v:'富士通Japan',t:'cloud',f:'SM',s:[4,3,5,5,2,4,3,3,0,2,2,2],p:'非公開（「お手頃価格」と説明）',x:'2025年9月発売。初めて電子カルテを入れる中小病院向け。2027年4月に認証対応版を予定',co:'fj',a:[5, 3, 3, 3, 4, 3, 3, 3, 4, 1],pr:"初めて入れる中小病院向けクラウド。2027年4月に認証対応版を予定",cn:"2025年9月発売で実績はこれから",r:'B'},
+{n:'Henry',v:'ヘンリー',t:'cloud',f:'SM',s:[4,4,3,3,2,5,4,3,0,2,2,1],p:'非公開（既存の半分以下と説明、2022年）',x:'カルテ・オーダ・レセコン一体のクラウドネイティブ。医事BPOも。未上場（累計調達約57億円）',co:'henry',a:[5, 4, 3, 3, 4, 3, 3, 3, 4, 1],pr:"カルテ・オーダ・レセコン一体のクラウドネイティブ。医事の外部委託も可",cn:"未上場で資金調達に依存。対面サポートと部門連携の実績は大手より少ない",r:'B'},
+{n:'PrimeKarte',v:'SBS情報システム',t:'onprem',f:'MS',s:[4,4,3,4,2,2,2,3,0,2,1,1],p:'パッケージ1,000万円〜、保守月10万円〜（2022年）',x:'オーダから段階導入できる。静岡拠点、従業員275名',co:'sbs',a:[3, 3, 3, 2, 2, 3, 3, 3, 3, 1],pr:"1,000万円〜と安価。オーダから段階導入",cn:"静岡中心で全国のサポートは限定的",r:'B'},
+{n:'M3 DigiKar',v:'エムスリーデジカル',t:'cloud',f:'CN',s:[5,5,4,5,5,5,5,3,0,2,5,4],sp:{home:3},p:'初期0円、月11,800円（ORCA連動）／24,800円（一体型）',x:'導入7,000件超、年約1,500件。AI自動学習。予約〜会計はデジスマ診療と連携',co:'m3',a:[5, 4, 2, 3, 3, 3, 2, 3, 4, 1],pr:"初期0円・月11,800円〜。7,000件超。AIが入力を学習",cn:"サポートはオンライン中心。ORCA連動版は医事が別",r:'A'},
+{n:'Medicom クラウドカルテ',v:'ウィーメックス',t:'cloud',f:'CN',s:[5,4,5,5,4,5,4,3,0,2,3,3],p:'初期0円、月24,800円（Basic）',x:'AI自動算定で算定漏れを防ぐ。全国157〜174のサポート拠点',co:'phc',a:[5, 4, 3, 3, 3, 3, 3, 4, 4, 2],pr:"レセコン老舗のAI算定。全国157〜174拠点で対面サポート",cn:"月24,800円〜とやや高め",r:'A'},
+{n:'Medicom-HRf Hybrid Cloud',v:'ウィーメックス',t:'hybrid',f:'CYN',s:[2,2,5,5,5,3,3,5,0,3,3,4],sp:{home:3},p:'非公開（同社営業の平均価格帯は200〜300万円）',x:'約170社の機器と連携。医師ごとに画面を設定でき、訪問先でも入力可',co:'phc',a:[3, 4, 3, 3, 3, 4, 4, 4, 3, 3],pr:"約170社の機器と連携。医師ごとの画面設定。訪問先で入力可",cn:"導入費が200〜300万円台",r:'B'},
+{n:'CLIUS',v:'DONUTS',t:'cloud',f:'CN',s:[4,5,2,3,3,5,3,3,0,1,4,3],sp:{eye:3},p:'初期20万円〜・月1.2万円〜／Direct 初期0円・月1.98万円',x:'眼科向けCLIUS-Crossあり。現地支援付きのProは東京から片道2時間以内',co:'donuts',a:[5, 5, 2, 3, 3, 3, 2, 3, 4, 1],pr:"安価で画面が分かりやすい。眼科版あり",cn:"現地支援付きプランは東京から片道2時間以内",r:'A'},
+{n:'CLINICSカルテ',v:'メドレー',t:'cloud',f:'CN',s:[5,3,3,3,4,5,4,3,0,1,5,3],p:'初期0円、月額は要問合せ',x:'予約・問診・オンライン診療・決済が一体。医療事業は2025年に営業赤字',co:'medley',a:[5, 4, 2, 3, 3, 2, 2, 3, 4, 1],pr:"予約・問診・オンライン診療・決済が一体",cn:"医療事業は2025年に営業赤字。対面サポートは少ない",r:'B'},
+{n:'MAPs for CLINIC',v:'EMシステムズ',t:'cloud',f:'CN',s:[5,4,4,4,3,5,3,3,0,2,4,2],p:'初期0円、月20,000円＋追加1接続5,000円',x:'薬局システム最大手の医科版。時間帯予約・順番予約に対応',co:'ems',a:[5, 4, 2, 5, 3, 3, 2, 3, 4, 1],pr:"初期0円・月2万円。薬局システム最大手で薬局連携に強い",cn:"医科の実績は約3,000件",r:'A'},
+{n:'Qualis Cloud',v:'ビー・エム・エル（BML）',t:'cloud',f:'CN',s:[3,3,5,5,3,4,3,5,0,2,3,2],p:'要問合せ',x:'外注検査のオーダーから結果取込まで一体。200種以上の機器連携。サポートセンター全国103カ所',co:'bml',a:[5, 3, 3, 3, 3, 4, 3, 4, 4, 3],pr:"外注検査のオーダーから結果取込まで一体。200種以上の機器連携。103拠点",cn:"BML以外に検査を出す施設はメリットが小さい",r:'B'},
+{n:'BrainBox Cloud',v:'ユヤマ',t:'cloud',f:'CN',s:[2,2,5,4,3,4,3,3,0,2,2,2],sp:{eye:1},p:'参考：Cloud 初期150万円〜・月3.5万円〜（比較サイト）',x:'調剤機器メーカー系で院内処方に強い。アフターサービス拠点は全国200カ所以上。眼科・歯科は非対応',co:'yuyama',a:[4, 3, 2, 3, 2, 3, 3, 3, 3, 2],pr:"院内処方と調剤機器の連携。200拠点以上",cn:"初期費用が高め。眼科・歯科は非対応",r:'B'},
+{n:'Dynamics',v:'ダイナミクス（JMDCグループ）',t:'onprem',f:'CYN',s:[4,5,2,3,4,1,2,4,0,3,2,2],p:'初期222,000円・月11,000円（税込、ハード別）',x:'医師ユーザーの集まりで機能を拡張。ITに強い医師向け',co:'dyn',a:[3, 3, 2, 2, 2, 3, 2, 3, 2, 2],pr:"最安クラス。利用者の要望で機能が増える",cn:"会社は26名と小さい。ITに慣れた医師向け",r:'A'},
+{n:'HOPE LifeMark-SX／TX',v:'富士通Japan（キヤノンITSメディカルも販売）',t:'hybrid',f:'CYNS',s:[2,3,5,5,4,3,3,4,0,3,3,4],sp:{home:3},p:'非公開',x:'在宅・介護連携のクラウドと融合。有床診療所・小規模病院版あり',co:'fj',a:[4, 3, 4, 4, 3, 4, 3, 3, 4, 2],pr:"在宅・介護連携のクラウド。有床・小規模病院版",cn:"価格や機能の公開情報が少ない",r:'C'},
+{n:'CLIPLA Eye／Luna／ENT',v:'クリプラ',t:'cloud',f:'CYN',s:[2,2,2,2,3,4,3,4,0,1,3,2],sp:{eye:5,obgyn:5,ent:4},only:['eye','obgyn','ent'],p:'Eye発売時 初期138万円・月49,800円（2017年）',x:'眼科200施設超。ルナルナ連携（産婦人科）、EZCap連携（耳鼻科）。入院機能なし',co:'clipla',a:[5, 4, 2, 2, 2, 5, 4, 3, 4, 1],pr:"眼科・産婦人科・耳鼻科に特化。検査機器・画像との連携。メディパルHDと資本提携",cn:"入院機能なし。会社規模は小さい",r:'B'},
+{n:'IMAGEnet eカルテV5',v:'トプコン',t:'hybrid',f:'U42MSCN',s:[2,2,4,5,3,3,2,5,0,4,2,1],sp:{eye:5},only:['eye'],p:'非公開',x:'眼科機器メーカー製。大学病院・総合病院の眼科にも導入。オンプレ／クラウドを選べる',co:'topcon',a:[3, 3, 3, 2, 2, 5, 5, 3, 3, 1],pr:"眼科機器と一体。大学・総合病院の眼科にも導入",cn:"眼科のみ。親会社がファンド傘下に",r:'C'},
+{n:'Dr.F',v:'タック',t:'onprem',f:'YCN',s:[2,2,3,3,3,2,2,5,0,2,2,1],sp:{obgyn:5},only:['obgyn'],p:'非公開',x:'産婦人科特化。131施設（2023年9月）。超音波・分娩監視装置と連携',co:'tac',a:[3, 3, 2, 2, 2, 4, 4, 3, 3, 1],pr:"産婦人科特化。超音波・分娩監視装置と連携",cn:"131施設（2023年9月）。オンプレ中心",r:'C'},
+{n:'MOMACE',v:'エム・オー・エム・テクノロジー（富士通も販売）',t:'onprem',f:'MS',s:[3,3,4,3,3,3,2,3,0,3,2,1],sp:{psych:5},only:['psych'],p:'非公開',x:'精神科特化。行動制限・隔離の記録、申し送り',co:'mom',a:[3, 3, 3, 2, 2, 2, 2, 3, 3, 1],pr:"行動制限・隔離の記録など精神科特有の機能",cn:"公開情報が少ない",r:'C'},
+{n:'homis',v:'メディカルインフォマティクス',t:'cloud',f:'CN',s:[3,3,3,3,2,4,2,2,0,1,2,5],sp:{home:5},only:['home'],p:'初期20万円＋ORCA10万円、月2万円＋ORCA1.5万円＋患者数従量',x:'在宅専門。200超の医療機関',co:'mi',a:[5, 3, 3, 4, 2, 2, 1, 3, 4, 1],pr:"在宅専門で200超の医療機関",cn:"ORCAが別料金。会社規模は小さい",r:'A'},
+{n:'movacal.net',v:'NTTプレシジョンメディシン',t:'cloud',f:'CN',s:[4,2,3,5,5,4,2,3,0,1,2,5],sp:{home:5},only:['home'],p:'初期20万円・月5万円',x:'約2,200施設、在宅患者38万人（全国の43%）と説明。地図・訪問ルート機能。NTTグループ',co:'ntt',a:[5, 4, 3, 4, 3, 2, 1, 3, 4, 1],pr:"約2,200施設、在宅患者の43%と説明。訪問ルート機能。NTTグループ",cn:"外来中心の診療所には機能が合わない",r:'B'},
+{n:"タック総合健診システム",v:"タック",t:'onprem',f:'K',s:[2, 2, 4, 4, 5, 3, 2, 5, 0, 5, 4, 1],p:"要問合せ（比較サイトでは高価格帯の評価）",x:"見積から請求まで一体。導入958施設（2023年9月末）、巡回健診にも対応",co:'tac',a:[3, 3, 2, 2, 3, 4, 4, 4, 4, 5],pr:"健診システムで最大級の実績。計測器・周辺システムとの連携が豊富",cn:"オンプレ中心で費用は高め",r:'B'},
+{n:"タック クラウド型健診",v:"タック",t:'cloud',f:'K',s:[4, 4, 3, 4, 3, 4, 2, 3, 0, 1, 3, 1],p:"要問合せ",x:"総合健診システムの経験をもとにしたクラウド版。パソコン1台から",co:'tac',a:[5, 4, 2, 2, 3, 3, 2, 3, 4, 5],pr:"手軽に始められ、制度改正は自動更新",cn:"大規模・巡回健診向けの機能は総合版に劣る",r:'C'},
+{n:"ヘルゼア ネクスト",v:"富士フイルム",t:'onprem',f:'K',s:[2, 2, 4, 5, 4, 3, 3, 5, 0, 5, 4, 1],p:"要問合せ",x:"施設運営から健診データ処理、営業支援まで。画像システムSYNAPSEや検診車の画像転送と組み合わせられる",co:'ff',a:[3, 3, 3, 2, 3, 5, 5, 4, 4, 5],pr:"画像・読影との一体提案ができる",cn:"価格は非公開。画像まで同じメーカーに寄りやすい",r:'C'},
+{n:"iD-Heart",v:"テクノア",t:'hybrid',f:'K',s:[3, 3, 3, 3, 3, 3, 2, 4, 0, 4, 3, 1],p:"要問合せ",x:"クラウド／オンプレを選べ、小規模から大規模まで対応（比較サイト）",co:'technoa',a:[4, 3, 2, 2, 3, 3, 3, 3, 3, 5],pr:"形態を選べ、規模の幅が広い",cn:"公開情報が少ない",r:'C'},
+{n:"ALTURA CHECKUP",v:"ALTURA X",t:'cloud',f:'K',s:[4, 4, 2, 2, 2, 4, 3, 3, 0, 3, 4, 1],p:"要問合せ",x:"クラウド型で小規模から大規模まで対応（比較サイト）",co:'altura',a:[5, 4, 2, 2, 3, 3, 2, 3, 4, 5],pr:"クラウドで更新の手間が少ない",cn:"会社の情報が少ない",r:'C'},
+{n:"PRISM CHECKUP",v:"プリズム・メディカル",t:'onprem',f:'K',s:[3, 3, 3, 2, 2, 2, 2, 4, 0, 2, 3, 1],p:"要問合せ",x:"電子カルテ・検査センター・PACSと連携。PACSから画像所見を登録できる",co:'prism',a:[3, 4, 2, 2, 2, 4, 3, 3, 3, 5],pr:"画面が整理されている。PACS連携",cn:"小中規模向け。会社の情報が少ない",r:'C'},
+{n:"メディクラ健診",v:"ジャスウィル",t:'cloud',f:'K',s:[5, 5, 2, 2, 2, 4, 2, 3, 0, 1, 3, 1],p:"要問合せ",x:"小規模施設向けのクラウド健診（比較サイト）",co:'jaswill',a:[5, 4, 2, 2, 2, 2, 1, 3, 4, 5],pr:"安価に始めやすい",cn:"大規模・画像連携には不向き",r:'C'}];
+
+const PRE=[
+['バランス',{k0:1,k1:1,k2:1,k3:1,k4:1,k5:1,k6:1,k7:1}],
+['新規開業・低コスト',{k0:2,k1:2,k4:1,k7:1,k18:1,k5:1}],
+['地方で手厚いサポート',{k5:2,k2:2,k6:1,k3:1}],
+['大病院の基幹更新',{k15:2,k14:2,k13:1,k9:1,k2:1,k16:1,k17:1}],
+['画像・DICOM重視',{k12:2,k13:2,k14:1,k9:1}],
+['地域連携（病診・診診）',{k9:2,k10:2,k11:2,k4:1}],
+['将来の制度対応',{k4:2,k11:2,k17:1,k2:1}],
+['医師の負担軽減',{k8:2,k7:2,k18:1}],
+['健診施設',{k21:2,k14:1,k13:1,k5:1,k1:1}]];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const FN={U:'大学病院・特定機能病院','4':'病院400床以上','2':'病院200〜399床',M:'病院100〜199床',S:'病院100床未満',Y:'有床診療所',C:'無床クリニック',N:'新規開業クリニック',K:'健診施設'};
+const TN={cloud:'クラウド',onprem:'オンプレ',hybrid:'ハイブリッド'};
+const SPI=C.findIndex(c=>c[0]==='k20');
+let W={};
+const DEF={fac:'C',spec:'',form:'',w:{k0:1,k1:2,k2:1,k3:1,k4:1,k5:2,k6:1,k7:1}};
+function load(){try{const d=JSON.parse(localStorage.getItem('emrnav2')||'null');if(d&&d.w&&FN[d.fac])return d}catch(e){}return null}
+function save(){try{localStorage.setItem('emrnav2',JSON.stringify({fac:$('fac').value,spec:$('spec').value,form:$('form').value,w:W}))}catch(e){}}
+function apply(st){$('fac').value=st.fac;$('spec').value=st.spec;$('form').value=st.form;W={...st.w}}
+function score(p,spec){const o=p.s,a=p.a;return [o[0],o[1],o[3],o[4],o[5],o[2],a[0],a[1],o[6],a[2],a[3],a[4],a[5],a[6],o[7],o[9],a[7],a[8],o[10],o[11],spec?((p.sp&&p.sp[spec])||1):0,a[9]]}
+const wOf=(k,spec)=>(k==='k20'&&!spec)?0:(W[k]||0);
+function paintChips(){
+ const spec=$('spec').value;let g='',h='';
+ C.forEach(([k,l,sub,grp])=>{if(grp!==g){if(g)h+='</div>';h+=`<p class="grp">${esc(grp)}</p><div class="chips">`;g=grp}
+  const off=k==='k20'&&!spec;const w=off?0:(W[k]||0);
+  h+=`<button type="button" class="chip" data-k="${k}" data-w="${w}" aria-pressed="${w>0}" ${off?'disabled title="診療科を選ぶと使えます"':''}>${esc(l)}<i>${w===2?'最重視 ×2':w===1?'重視 ×1':(sub?esc(sub)+'・':'')+'外している'}</i></button>`});
+ $('crit').innerHTML=h+'</div>';
+}
+function rank(){
+ const fac=$('fac').value,spec=$('spec').value,form=$('form').value;
+ const tw=C.reduce((a,c)=>a+wOf(c[0],spec),0);
+ const ok=[],out=[];
+ for(const p of P){
+  if(p.only&&!p.only.includes(spec))continue;
+  let why='';if(!p.f.includes(fac))why=FN[fac]+'は主な対象外';
+  else if(form==='cloud'&&p.t!=='cloud')why='クラウド以外';
+  else if(form==='local'&&p.t==='cloud')why='クラウド型';
+  const s=score(p,spec);
+  const contrib=C.map((c,i)=>({k:c[0],i,w:wOf(c[0],spec),v:s[i]}));
+  const tot=tw?contrib.reduce((a,c)=>a+c.w*c.v,0)/(tw*5)*100:0;
+  (why?out:ok).push({p,s,tot:Math.round(tot),contrib,why});
+ }
+ ok.sort((a,b)=>b.tot-a.tot||b.s[2]-a.s[2]);
+ return {ok,out,tw,spec,fac};
+}
+function condText(R){const sel=C.filter(c=>wOf(c[0],R.spec)).map(c=>c[1]+(W[c[0]]===2?'（最重視）':'')).join('、');
+ return `${FN[R.fac]}${R.spec?'・'+$('spec').selectedOptions[0].text:''}${$('form').value?'・'+$('form').selectedOptions[0].text:''}／重視：${sel}`}
+function fhirText(v){return v>=5?'対応を公表':v===4?'対応予定・認証取得見込み（要確認）':v===3?'情報共有サービス対応は要確認':'対応情報が少ない（要確認）'}
+function cmpRows(R){
+ const T=R.ok.slice(0,5);const rows=[];
+ const co=o=>CO[o.p.co]||['—','—','—','—','—','—','—'];
+ rows.push(['合計点（100点満点）',T.map(o=>o.tot),'sum']);
+ rows.push(['会社',T.map(o=>o.p.v)]);
+ rows.push(['提供形態',T.map(o=>TN[o.p.t])]);
+ rows.push(['価格の手がかり',T.map(o=>o.p.p)]);
+ rows.push(['特徴',T.map(o=>o.p.x)]);
+ rows.push(['強み',T.map(o=>o.p.pr||'—')]);
+ rows.push(['弱み・注意点',T.map(o=>o.p.cn||'—')]);
+ rows.push(['会社の情報','','g']);
+ rows.push(['創業・設立',T.map(o=>co(o)[1])]);
+ rows.push(['グループ・親会社',T.map(o=>co(o)[2])]);
+ rows.push(['会社規模',T.map(o=>co(o)[3])]);
+ rows.push(['取引銀行',T.map(o=>co(o)[4])]);
+ rows.push(['会社の将来性（A〜C）',T.map(o=>co(o)[5])]);
+ rows.push(['サポート体制',T.map(o=>co(o)[6])]);
+ rows.push(['連携と標準','','g']);
+ rows.push(['HL7 FHIR・標準',T.map(o=>fhirText(o.s[11]))]);
+ rows.push(['画像ファイリング／DICOM',T.map(o=>`ファイリング ${o.s[12]}点／DICOM ${o.s[13]}点`)]);
+ rows.push(['根拠のランク',T.map(o=>o.p.r)]);
+ rows.push(['項目別の点数（5点満点）','','g']);
+ C.forEach((c,i)=>{if(c[0]==='k20'&&!R.spec)return;const w=wOf(c[0],R.spec);rows.push([c[1]+(w?`（×${w}）`:''),T.map(o=>o.s[i]),'n',w])});
+ return {T,rows};
+}
+function drawCmp(R){
+ const {T,rows}=cmpRows(R);
+ $('cmph').textContent=`上位${T.length}製品の徹底比較（${FN[R.fac]}${R.spec?'・'+$('spec').selectedOptions[0].text:''}）`;
+ $('pcond').textContent='条件：'+condText(R);
+ if(!T.length){$('cmp').innerHTML='<tbody><tr><td>条件に合う製品がありません。</td></tr></tbody>';return}
+ let h=`<thead><tr><th scope="col">項目</th>${T.map((o,i)=>`<th scope="col">${i+1}位 ${esc(o.p.n)}<small>${esc(o.p.v)}</small></th>`).join('')}</tr></thead><tbody>`;
+ for(const [lab,vals,kind,w] of rows){
+  if(kind==='g'){h+=`<tr class="gh"><th scope="row" colspan="${T.length+1}">${esc(lab)}</th></tr>`;continue}
+  if(kind==='sum'||kind==='n'){const mx=Math.max(...vals);h+=`<tr class="${kind==='sum'?'sum':''}"><th scope="row">${esc(lab)}${w?'':''}</th>${vals.map(v=>`<td class="num ${v===mx&&(kind==='sum'||w)?'best':''}">${v}</td>`).join('')}</tr>`;continue}
+  h+=`<tr><th scope="row">${esc(lab)}</th>${vals.map(v=>`<td>${esc(v)}</td>`).join('')}</tr>`;
+ }
+ $('cmp').innerHTML=h+'</tbody>';
+}
+function draw(){
+ const R=rank();const L=$('list');
+ $('rh').textContent=`順位（${FN[R.fac]}${R.spec?'・'+$('spec').selectedOptions[0].text:''}、${R.ok.length}製品）`;
+ if(!R.tw){L.innerHTML='<li class="empty">重視する項目を1つ以上選ぶと順位が出ます。</li>';$('l1').textContent='—';$('l1n').textContent='—';$('l1v').textContent='';$('mx').innerHTML='';$('out').innerHTML='';$('cmp').innerHTML='';save();return}
+ if(!R.ok.length){L.innerHTML='<li class="empty">この条件に合う製品がありません。提供形態を「すべて」にしてみてください。</li>'}
+ else L.innerHTML=R.ok.map((o,i)=>{
+  const st=o.contrib.filter(c=>c.w&&c.v>=4).sort((a,b)=>b.w*b.v-a.w*a.v).slice(0,3);
+  const wk=o.contrib.filter(c=>c.w&&c.v<=2).sort((a,b)=>b.w-a.w||a.v-b.v).slice(0,2);
+  return `<li class="it"><span class="no">${i+1}</span><div><div class="nm">${esc(o.p.n)}</div><div class="vd">${esc(o.p.v)}・${TN[o.p.t]}・根拠${o.p.r}</div></div><div class="sc">${o.tot}<small>点</small></div>
+  <div class="bar"><span style="width:${o.tot}%"></span></div>
+  <div class="tags">${st.map(c=>`<span class="tg g">強み：${esc(C[c.i][1])} ${c.v}</span>`).join('')}${wk.map(c=>`<span class="tg w">弱み：${esc(C[c.i][1])} ${c.v}</span>`).join('')}</div>
+  <details class="more"><summary>価格・特徴・全項目の点数</summary><p><b>価格の手がかり：</b>${esc(o.p.p)}<br>${esc(o.p.x)}</p>
+  <div class="mini">${C.map(([k,l],j)=>(k==='k20'&&!R.spec)?'':`<div><span>${esc(l)}</span><b>${o.s[j]}</b></div>`).join('')}</div></details></li>`}).join('');
+ const t=R.ok[0];$('l1').textContent=t?t.p.n:'—';$('l1n').textContent=t?t.tot+'点':'—';$('l1v').textContent=t?t.p.v+(R.ok[1]?`　2位 ${R.ok[1].p.n}（${R.ok[1].tot}点）`:''):'';
+ const few=R.ok.length&&R.ok.length<5?`<p><b>この業態で比較できるのは${R.ok.length}製品です。</b>${R.fac==='U'?'大学病院・特定機能病院の電子カルテは富士通とNECの寡占で、実際の選択肢も限られます。':R.fac==='K'?'':'条件を緩めると比較対象が増えます。'}</p>`:'';
+ $('out').innerHTML=few+(R.out.length?`<b>条件外として除いた製品（${R.out.length}）</b><ul>${R.out.map(o=>`<li>${esc(o.p.n)}（${esc(o.p.v)}）：${esc(o.why)}</li>`).join('')}</ul>`:'');
+ const cols=C.map((c,i)=>({c,i})).filter(x=>!(x.c[0]==='k20'&&!R.spec));
+ $('mx').innerHTML=`<thead><tr><th>製品</th><th>合計</th>${cols.map(x=>`<th>${esc(x.c[1])}${W[x.c[0]]?'（×'+W[x.c[0]]+'）':''}</th>`).join('')}</tr></thead><tbody>${R.ok.map(o=>`<tr><td>${esc(o.p.n)}</td><td><b>${o.tot}</b></td>${cols.map(x=>`<td class="${W[x.c[0]]&&o.s[x.i]>=4?'hi':''}">${o.s[x.i]}</td>`).join('')}</tr>`).join('')}</tbody>`;
+ drawCmp(R);
+ save();
+}
+$('presets').innerHTML=PRE.map((p,i)=>`<button type="button" class="chip pre" data-p="${i}">${esc(p[0])}</button>`).join('');
+$('presets').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;W={...PRE[b.dataset.p][1]};if($('spec').value)W.k20=2;paintChips();draw()});
+$('crit').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b||b.disabled)return;const k=b.dataset.k;W[k]=((W[k]||0)+1)%3;if(!W[k])delete W[k];paintChips();draw()});
+$('spec').addEventListener('change',()=>{if($('spec').value&&!W.k20)W.k20=2;if(!$('spec').value)delete W.k20;paintChips();draw()});
+$('fac').addEventListener('change',()=>{if($('fac').value==='K'&&!W.k21){W.k21=2;paintChips()}draw()});
+$('form').addEventListener('change',draw);
+$('reset').addEventListener('click',()=>{apply(DEF);paintChips();draw();$('msg').textContent='初期状態に戻しました。'});
+$('print').addEventListener('click',()=>{try{window.print()}catch(e){$('msg').textContent='印刷できませんでした。ブラウザの印刷機能をお使いください。'}});
+$('copy').addEventListener('click',async()=>{const R=rank();const {T,rows}=cmpRows(R);
+ const tsv=[`電子カルテ選定ナビ 比較表\t${condText(R)}`,['項目',...T.map((o,i)=>`${i+1}位 ${o.p.n}`)].join('\t'),...rows.filter(r=>r[2]!=='g').map(([lab,vals])=>[lab,...vals].map(v=>String(v).replace(/\t|\n/g,' ')).join('\t'))].join('\n');
+ try{await navigator.clipboard.writeText(tsv);$('msg').textContent='上位5件の比較表をコピーしました。Excelやスライドに貼り付けられます。'}catch(e){$('msg').textContent='コピーできませんでした。表を選択してコピーしてください。'}});
+apply(load()||DEF);paintChips();draw();
+}
+</script>
+</body>
+</html>
