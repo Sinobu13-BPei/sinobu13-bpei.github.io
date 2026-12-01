@@ -760,6 +760,38 @@ main section{padding-top:16px}
  .calendar-datanote{font-size:10px;line-height:1.5}
  .callegend{gap:5px 9px;font-size:10px}
 }
+
+/* Rugby-first three-line match cards inside seven-column calendar */
+.calendar-rugby-match{display:flex;flex-direction:column;align-items:stretch;gap:3px;min-width:0;text-align:left;padding:6px 5px;border-radius:7px;line-height:1.23;overflow:hidden}
+.calendar-rugby-match>a,.calendar-rugby-match>span,.calendar-rugby-match>strong{display:block;min-width:0;max-width:100%;overflow-wrap:anywhere}
+.calendar-rugby-match a{color:inherit;text-decoration:none}
+.calendar-rugby-match .calendar-rugby-opponent{font-weight:900;border-bottom:1px solid #ffffff48;padding-bottom:3px}
+.calendar-rugby-match .calendar-rugby-venue{font-size:10px;line-height:1.25;min-height:20px;text-decoration:underline;text-underline-offset:2px}
+.calendar-rugby-match .calendar-rugby-ko{font-size:11px;font-weight:900;letter-spacing:0;white-space:normal}
+.calendar-rugby-match .calendar-rugby-result{font-size:11px;font-weight:900}
+.calendar-rugby-match .calendar-rugby-score{font-size:15px;font-weight:950;font-variant-numeric:tabular-nums;letter-spacing:-.03em;white-space:nowrap}
+.calendar-rugby-match.is-finished.won{background:#c10d20;color:#fff}
+.calendar-rugby-match.is-finished.lost{background:#565c67;color:#fff}
+.calendar-rugby-match.is-finished.drawn{background:#876b26;color:#fff}
+.calendar-rugby-match.pre.is-finished.won{background:#f7d16f;color:#4b3100}
+.calendar-rugby-match.pre.is-finished.lost{background:#d9d9dd;color:#4d2b2b}
+.calendar-rugby-match.pre.is-finished .calendar-rugby-opponent{border-bottom-color:#75591c50}
+.calendar-rugby-match .calendar-rugby-venue:focus-visible,.calendar-rugby-match .calendar-rugby-opponent:focus-visible{outline:2px solid currentColor;outline-offset:1px}
+@media(max-width:720px){
+ .calday{padding:3px 2px;gap:3px}
+ .calendar-rugby-match{padding:4px 2px;gap:3px;font-size:clamp(9px,2.6vw,11px);line-height:1.24;min-height:74px}
+ .calendar-rugby-match .calendar-rugby-opponent{padding-bottom:2px}
+ .calendar-rugby-match .calendar-rugby-venue{font-size:clamp(8px,2.1vw,10px);min-height:17px}
+ .calendar-rugby-match .calendar-rugby-ko{font-size:clamp(9px,2.4vw,11px)}
+ .calendar-rugby-match .calendar-rugby-result{font-size:10px}
+ .calendar-rugby-match .calendar-rugby-score{font-size:clamp(10px,2.8vw,13px)}
+}
+@media(max-width:380px){
+ .calendar-rugby-match{font-size:9px;padding:3px 1px}
+ .calendar-rugby-match .calendar-rugby-venue{font-size:8px}
+ .calendar-rugby-match .calendar-rugby-ko{font-size:9px}
+ .calendar-rugby-match .calendar-rugby-score{font-size:11px}
+}
 </style></head><body>
 <header><div class="wrap top"><small>GO! GO! EAGLES! ♥ RUGBY</small>松尾武範と行く　イーグルス応援ツアー</div></header>
 <div class="hero"><div class="wrap"><div class="hero-layout"><div class="hero-copy"><div class="eyebrow">2026–2027 SEASON · GO! GO! EAGLES!</div><h1><span class="hero-headline-line">私、松尾と一緒に！</span><span class="hero-headline-line hero-headline-accent">イーグルス応援！！</span></h1><p class="hero-intro"><span>仲間が好き！ラグビーが好き！イーグルスが大好き！</span><span>笑って、拍手して、最高の80分を楽しもう。</span><strong>ラグビー初めて観る方大歓迎！！</strong></p><div class="buttons"><a href="#practice">練習試合・結果</a><a href="#schedule">日程カレンダー</a><a href="#matsuo">松尾団長のひとこと</a><a href="#visuals">グラフで見る</a><a href="#stars">星取表・順位</a><a href="#guide">観戦ガイド</a><a class="ghost" href="https://www.canon-eagles.jp/" target="_blank" rel="noopener">イーグルス公式</a><a class="ghost" href="https://rugbyfreaks.com/products/list?category_id=1000019" target="_blank" rel="noopener">応援グッズ</a></div><div class="stats"><div class="stat"><b>18</b><small>レギュラーシーズン</small></div><div class="stat"><b>9</b><small>ホストゲーム</small></div><div class="stat"><b id="winCount">—</b><small>今季の勝利</small></div><div class="stat"><b id="rankCount">—</b><small>リーグ順位</small></div></div></div><figure class="hero-photo"><a class="art-open" href="./assets/matsuo-pop.webp?v=20261114-hd2" target="_blank" rel="noopener" aria-label="松尾団長のイラストを高精細で開く"><img src="./assets/matsuo-pop.webp?v=20261114-hd2" alt="イーグルスのユニフォーム姿でガッツポーズする松尾団長のポップアート" width="1254" height="1254" decoding="async"></a><figcaption>応援団長 松尾 武範<br><small>GO! GO! EAGLES!</small></figcaption></figure></div></div></div>
@@ -1290,6 +1322,38 @@ function renderAcademicMeeting(m,iso){
  const topic=t.length?'<span class="academic-specialty">'+esc(t.map(x=>x==="US"?"超音波":x).join("・"))+'</span>':"";
  return '<a class="calendar-medical academic-cat-'+category+' span-'+type+'" href="'+m.url+'" target="_blank" rel="noopener noreferrer" title="'+attr+'" aria-label="'+attr+'"><span class="medical-name">'+esc(m.name)+'</span><span class="medical-state">'+state+topic+'</span></a>';
 }
+// Score-confirmed results take priority over the date; future/unconfirmed games never show a guessed result.
+const calendarOpponentShort={
+"三菱重工相模原ダイナボアーズ":"相模原DB","東京サントリーサンゴリアス":"東京SG","栃木ホンダヒート":"栃木H","静岡ブルーレヴズ":"静岡BR",
+"コベルコ神戸スティーラーズ":"神戸S","トヨタヴェルブリッツ":"トヨタV","クボタスピアーズ船橋・東京ベイ":"クボタ","リコーブラックラムズ東京":"BR東京",
+"埼玉パナソニックワイルドナイツ":"埼玉WK","東芝ブレイブルーパス東京":"東芝BL","浦安D-Rocks":"浦安DR","九州電力キューデンヴォルテクス":"九州電力"
+};
+const calendarVenueShort={
+"相模原ギオンスタジアム":"相模原ギオン","日産スタジアム":"日産","ホンダヒート・グリーンスタジアム":"ホンダG",
+"ニッパツ三ツ沢球技場":"三ツ沢","ノエビアスタジアム神戸":"ノエビア神戸","スピアーズえどりくフィールド":"えどりく",
+"秩父宮ラグビー場":"秩父宮","熊谷スポーツ文化公園ラグビー場":"熊谷","クラサスドーム大分":"大分ドーム",
+"ヤマハスタジアム":"ヤマハ","東京都内・詳細未定":"会場未定","キヤノン スポーツパーク":"キヤノンSP","浦安Dパーク":"浦安Dパーク",
+"リコー総合グラウンド":"リコーG","クボタ船橋グラウンド":"クボタG","キヤノンスポーツパーク":"キヤノンSP"
+};
+function calendarMatchCard(g,isPractice=false){
+ const p=isPractice?(Number.isFinite(g.a)&&Number.isFinite(g.b)?{a:g.a,b:g.b}:null):result(g);
+ const opponent=calendarOpponentShort[g.opp]||g.opp,venue=calendarVenueShort[g.venue]||g.venue;
+ const matchHref=isPractice?"#practice":"#round-"+g.round;
+ const outcome=p?(p.a>p.b?"勝利":p.a<p.b?"敗戦":"引き分け"):null;
+ const outcomeClass=outcome==="勝利"?"won":outcome==="敗戦"?"lost":"drawn";
+ const cls="calfixture calendar-rugby-match"+(isPractice?" pre":g.kind==="A"?" away":"")+(p?" is-finished "+outcomeClass:" is-upcoming");
+ const fullName=esc(g.opp),short=esc(opponent);
+ const fixtureName='<a class="calendar-rugby-opponent" href="'+matchHref+'" title="'+fullName+'">'+short+'</a>';
+ if(p){
+  const label=esc(g.opp+" "+outcome+" "+p.a+"対"+p.b+"（横浜イーグルス－対戦相手）");
+  return '<div class="'+cls+'" role="group" aria-label="'+label+'">'+fixtureName+
+  '<span class="calendar-rugby-result">'+outcome+'</span><strong class="calendar-rugby-score">'+p.a+'–'+p.b+'</strong></div>';
+ }
+ const ko=g.time&&g.time!=="未定"?"KO "+esc(g.time):"KO 未定";
+ const venueLink='<a class="calendar-rugby-venue" href="'+map(g.venue)+'" target="_blank" rel="noopener noreferrer" title="'+esc(g.venue)+'のGoogleマップを開く">📍'+esc(venue)+'</a>';
+ return '<div class="'+cls+'" role="group" aria-label="'+esc(g.opp+"、会場 "+g.venue+"、キックオフ "+(g.time||"未定"))+'">'+fixtureName+
+ venueLink+'<span class="calendar-rugby-ko">'+ko+'</span></div>';
+}
 function calendar(){
  let start=new Date(shownYear,shownMonth-1,1), days=new Date(shownYear,shownMonth,0).getDate();
  $("monthTitle").textContent=shownYear+"年"+shownMonth+"月";
@@ -1309,8 +1373,8 @@ function calendar(){
  const items=[
  ...(seasonPictogram?['<div class="calendar-season-picture" title="'+esc(seasonPictogram.name)+'"><img src="'+seasonPictogram.image+'" loading="lazy" width="68" height="68" alt="'+esc(seasonPictogram.alt)+'"><strong>'+esc(seasonPictogram.name)+'</strong></div>']:[]),
  ...(holiday?['<a class="calendar-holiday" href="https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html" target="_blank" rel="noopener" title="内閣府：'+esc(holiday)+'">㊗ '+esc(holiday)+'</a>']:[]),
- ...official.map(g=>'<a class="calfixture '+(g.kind==="A"?"away":"")+'" href="#round-'+g.round+'" title="'+esc(g.opp)+'">'+(g.kind==="H"?"🏟":"✈")+' '+esc(g.opp.replace(/(東京|横浜|船橋・東京ベイ|パナソニック|三菱重工|相模原)/g,"").slice(0,6))+'</a>'),
- ...practice.map(g=>'<a class="calfixture pre" href="#practice" title="'+esc(g.opp)+'">🏉 '+(Number.isFinite(g.a)&&Number.isFinite(g.b)?g.a+"–"+g.b+" 終了":"練習試合 "+esc(g.time||""))+'</a>'),
+ ...official.map(g=>calendarMatchCard(g)),
+ ...practice.map(g=>calendarMatchCard(g,true)),
  ...historic.map(g=>'<a class="calfixture pre" href="#visuals">🏉 '+g.a+'–'+g.b+'</a>'),
  visibleMeetings,
  restMeetings
@@ -1450,5 +1514,5 @@ fetch("./data/history5.json?v="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok
  if(data&&Array.isArray(data.seasons)&&data.seasons.length===5){historyFiveData=data;refreshHistory5();}
 }).catch(()=>{$("history5Status").textContent="シーズン別の公式集計のみ表示しています。試合別データを取得できなかったため、月別等は未表示です。";});
 
-fetch("./data/season.json?v="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("HTTP"+r.status);return r.json()}).then(d=>{if(d&&typeof d==="object"&&d.scores){live=d;draw();renderLivePanel()}}).catch(()=>{$("dataStatus").textContent="順位・星取表は公式サイトで最新情報をご確認ください（自動更新データ未接続）"});
+fetch("./data/season.json?v="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("HTTP"+r.status);return r.json()}).then(d=>{if(d&&typeof d==="object"&&d.scores){live=d;draw();renderLivePanel();calendar()}}).catch(()=>{$("dataStatus").textContent="順位・星取表は公式サイトで最新情報をご確認ください（自動更新データ未接続）"});
 </script></body></html>
