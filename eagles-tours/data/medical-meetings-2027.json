@@ -31,6 +31,17 @@
     },
     {
       "date": "2026/12/05",
+      "end_date": "2026/12/06",
+      "name": "日臨技中部圏支部 輸血研修会",
+      "category": "lab",
+      "topics": [],
+      "url": "https://www.samt.or.jp/events/",
+      "city": "金沢大学病院",
+      "kind": "研修会",
+      "sourceStatus": "公式情報に基づき登録"
+    },
+    {
+      "date": "2026/12/05",
       "end_date": "2026/12/05",
       "name": "第9回NHO中国四国放射線技師合同モダリティ勉強会",
       "category": "radiology",
@@ -54,6 +65,28 @@
       "url": "https://www.jss.org/events/",
       "city": "近森病院・高知",
       "kind": "地方会",
+      "sourceStatus": "公式情報に基づき登録"
+    },
+    {
+      "date": "2026/12/06",
+      "end_date": "2026/12/06",
+      "name": "福島県臨床検査精度管理調査報告会・学術講演会",
+      "category": "lab",
+      "topics": [],
+      "url": "https://fukushima-amt.or.jp/schedule/",
+      "city": "福島県立医科大学",
+      "kind": "研究会",
+      "sourceStatus": "公式情報に基づき登録"
+    },
+    {
+      "date": "2026/12/06",
+      "end_date": "2026/12/06",
+      "name": "第21回東京都医学検査学会",
+      "category": "lab",
+      "topics": [],
+      "url": "https://pub.confit.atlas.jp/ja/event/tmamt21",
+      "city": "秋葉原UDX",
+      "kind": "地方学会",
       "sourceStatus": "公式情報に基づき登録"
     },
     {
@@ -107,6 +140,17 @@
       "sourceStatus": "公式情報に基づき登録"
     },
     {
+      "date": "2026/12/12",
+      "end_date": "2026/12/12",
+      "name": "静岡県臨床一般部門Web型研修会",
+      "category": "lab",
+      "topics": [],
+      "url": "https://www.samt.or.jp/events/",
+      "city": "オンライン",
+      "kind": "研修会",
+      "sourceStatus": "公式情報に基づき登録"
+    },
+    {
       "date": "2026/12/13",
       "end_date": "2026/12/13",
       "name": "日本超音波検査学会 東北第40回地方会",
@@ -133,6 +177,17 @@
       "sourceStatus": "公式情報に基づき登録"
     },
     {
+      "date": "2026/12/17",
+      "end_date": "2026/12/20",
+      "name": "第73回日本臨床検査医学会学術集会",
+      "category": "lab",
+      "topics": [],
+      "url": "https://square.umin.ac.jp/jslm73/guide.html",
+      "city": "幕張メッセ",
+      "kind": "学術集会",
+      "sourceStatus": "公式情報に基づき登録"
+    },
+    {
       "date": "2026/12/18",
       "end_date": "2026/12/18",
       "name": "神奈川CT研究会×神奈川CT愉しむ会",
@@ -143,6 +198,28 @@
       "url": "https://www.ct-ninteikikou.jp/nintei/tani_nintei_list/",
       "city": "神奈川",
       "kind": "研究会",
+      "sourceStatus": "公式情報に基づき登録"
+    },
+    {
+      "date": "2026/12/19",
+      "end_date": "2026/12/19",
+      "name": "千葉県臨床検査情報システム研究班研修会",
+      "category": "lab",
+      "topics": [],
+      "url": "https://www.chiringi.or.jp/?event=event-13415",
+      "city": "千葉",
+      "kind": "研究会",
+      "sourceStatus": "公式情報に基づき登録"
+    },
+    {
+      "date": "2026/12/19",
+      "end_date": "2026/12/20",
+      "name": "第15回日本公衆衛生看護学会学術集会",
+      "category": "nursing",
+      "topics": [],
+      "url": "https://japhn.jp/meetings",
+      "city": "神戸国際会議場",
+      "kind": "学術集会",
       "sourceStatus": "公式情報に基づき登録"
     },
     {
@@ -159,14 +236,25 @@
       "sourceStatus": "公式情報に基づき登録"
     },
     {
-      "date": "2026/12/19",
-      "end_date": "2026/12/20",
-      "name": "第15回日本公衆衛生看護学会学術集会",
-      "category": "nursing",
+      "date": "2026/12/26",
+      "end_date": "2026/12/26",
+      "name": "静岡県臨床検査精度管理調査報告会",
+      "category": "lab",
       "topics": [],
-      "url": "https://japhn.jp/meetings",
-      "city": "神戸国際会議場",
-      "kind": "学術集会",
+      "url": "https://www.samt.or.jp/events/",
+      "city": "静岡",
+      "kind": "報告会",
+      "sourceStatus": "公式情報に基づき登録"
+    },
+    {
+      "date": "2027/01/09",
+      "end_date": "2027/01/09",
+      "name": "JSRT関東 第3回Angio研究会",
+      "category": "radiology",
+      "topics": [],
+      "url": "https://jsrt-kanto.jp/branch-schedule.html",
+      "city": "オンライン",
+      "kind": "研究会",
       "sourceStatus": "公式情報に基づき登録"
     },
     {
@@ -183,17 +271,6 @@
       "sourceStatus": "公式情報に基づき登録"
     },
     {
-      "date": "2027/01/09",
-      "end_date": "2027/01/09",
-      "name": "JSRT関東 第3回Angio研究会",
-      "category": "radiology",
-      "topics": [],
-      "url": "https://jsrt-kanto.jp/branch-schedule.html",
-      "city": "オンライン",
-      "kind": "研究会",
-      "sourceStatus": "公式情報に基づき登録"
-    },
-    {
       "date": "2027/01/16",
       "end_date": "2027/01/16",
       "name": "第61回放射線技師のためのセミナー",
@@ -205,6 +282,17 @@
       "sourceStatus": "公式情報に基づき登録"
     },
     {
+      "date": "2027/01/19",
+      "end_date": "2027/01/19",
+      "name": "静岡県臨床生理部門Web型研修会",
+      "category": "lab",
+      "topics": [],
+      "url": "https://www.samt.or.jp/events/",
+      "city": "オンライン",
+      "kind": "研修会",
+      "sourceStatus": "公式情報に基づき登録"
+    },
+    {
       "date": "2027/01/22",
       "end_date": "2027/01/22",
       "name": "次世代PET研究会2027",
@@ -213,6 +301,17 @@
       "url": "https://www.qst.go.jp/site/iqms/event270122.html",
       "city": "QST千葉",
       "kind": "研究会",
+      "sourceStatus": "公式情報に基づき登録"
+    },
+    {
+      "date": "2027/01/23",
+      "end_date": "2027/01/24",
+      "name": "日臨技中部圏支部 病理細胞部門研修会",
+      "category": "lab",
+      "topics": [],
+      "url": "https://www.samt.or.jp/events/",
+      "city": "聖隷浜松病院",
+      "kind": "研修会",
       "sourceStatus": "公式情報に基づき登録"
     },
     {
@@ -258,6 +357,28 @@
       "sourceStatus": "公式情報に基づき登録"
     },
     {
+      "date": "2027/02/13",
+      "end_date": "2027/02/13",
+      "name": "日臨技関甲信・首都圏 免疫血清検査研修会",
+      "category": "lab",
+      "topics": [],
+      "url": "https://toringi.sakura.ne.jp/info/workshop.php",
+      "city": "大宮ソニックシティ",
+      "kind": "研修会",
+      "sourceStatus": "公式情報に基づき登録"
+    },
+    {
+      "date": "2027/02/13",
+      "end_date": "2027/02/14",
+      "name": "第25回日本検査血液学会冬季セミナー",
+      "category": "lab",
+      "topics": [],
+      "url": "https://jslh.com/academy/",
+      "city": "京都",
+      "kind": "セミナー",
+      "sourceStatus": "公式情報に基づき登録"
+    },
+    {
       "date": "2027/02/20",
       "end_date": "2027/02/20",
       "name": "日本IVR学会 中部・関西地方会",
@@ -294,6 +415,17 @@
       "sourceStatus": "公式情報に基づき登録"
     },
     {
+      "date": "2027/02/28",
+      "end_date": "2027/02/28",
+      "name": "第9回大臨技医学検査学会",
+      "category": "lab",
+      "topics": [],
+      "url": "https://osaka-amt.or.jp/taikai/taikai09/gaiyou09/",
+      "city": "オービックホール・大阪",
+      "kind": "地方学会",
+      "sourceStatus": "公式情報に基づき登録"
+    },
+    {
       "date": "2027/03/06",
       "end_date": "2027/03/06",
       "name": "日本超音波医学会 消化器診断講習会",
@@ -317,6 +449,19 @@
       "url": "https://www.jsum.or.jp/members/calendar/2027/",
       "city": "仙台",
       "kind": "地方会・講習会",
+      "sourceStatus": "公式情報に基づき登録"
+    },
+    {
+      "date": "2027/03/07",
+      "end_date": "2027/03/07",
+      "name": "第84回東海エコーカンファレンス",
+      "category": "ultrasound",
+      "topics": [
+        "US"
+      ],
+      "url": "https://www.samt.or.jp/events/",
+      "city": "浜松市地域情報センター",
+      "kind": "研究会",
       "sourceStatus": "公式情報に基づき登録"
     },
     {
@@ -348,13 +493,10 @@
     {
       "date": "2027/04/15",
       "end_date": "2027/04/18",
-      "name": "第83回日本放射線技術学会総会学術大会",
+      "name": "第133回日本医学物理学会学術大会",
       "category": "radiology",
-      "topics": [
-        "CT",
-        "MRI"
-      ],
-      "url": "https://www.jsrt.or.jp/gmeeting/soukai83/",
+      "topics": [],
+      "url": "https://www.jsmp.org/conf/133/",
       "city": "パシフィコ横浜",
       "kind": "学術大会",
       "sourceStatus": "公式情報に基づき登録"
@@ -362,10 +504,13 @@
     {
       "date": "2027/04/15",
       "end_date": "2027/04/18",
-      "name": "第133回日本医学物理学会学術大会",
+      "name": "第83回日本放射線技術学会総会学術大会",
       "category": "radiology",
-      "topics": [],
-      "url": "https://www.jsmp.org/conf/133/",
+      "topics": [
+        "CT",
+        "MRI"
+      ],
+      "url": "https://www.jsrt.or.jp/gmeeting/soukai83/",
       "city": "パシフィコ横浜",
       "kind": "学術大会",
       "sourceStatus": "公式情報に基づき登録"
