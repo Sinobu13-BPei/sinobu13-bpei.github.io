@@ -1478,20 +1478,20 @@ fetch("./data/medical-meetings-2027.json?v=20261201",{cache:"no-store"}).then(r=
  let added=0;
  data.events.forEach(m=>{const key=m.date+"|"+m.name;if(!keys.has(key)&&m.date<=m.end_date){medicalMeetings.push(m);keys.add(key);added++;}});
  if(added){medicalMeetings.sort((a,b)=>a.date.localeCompare(b.date)||a.name.localeCompare(b.name));calendar();}
-}).catch(()=>{$("academicCount").textContent="追加学会データの読み込みを確認中・既存の学会は表示中";});
+}).catch(()=>{ /* 追加学会データ未取得時も、既存の学会と試合カレンダーを表示します。 */ });
 $("messages").addEventListener("click",event=>{if(event.target.closest("a.message-map"))event.stopPropagation()});
-$("calendarGrid").addEventListener("click",event=>{
- const link=event.target.closest("a.calfixture");
- if(!link)return;
- if(link.hash.startsWith("#round-")){
-   event.preventDefault();
-   mode="all";
-   document.querySelectorAll("[data-f]").forEach(x=>x.classList.toggle("on",x.dataset.f==="all"));
-   draw();
-   toggleView("table");
-   requestAnimationFrame(()=>document.getElementById(link.hash.slice(1))?.scrollIntoView({behavior:"smooth",block:"center"}));
- }
-});
+function handleCalendarFixtureClick(event){
+ const link=event.target.closest("a.calendar-rugby-opponent, a.calfixture");
+ if(!link||!link.hash||!link.hash.startsWith("#round-"))return;
+ event.preventDefault();
+ mode="all";
+ document.querySelectorAll("[data-f]").forEach(x=>x.classList.toggle("on",x.dataset.f==="all"));
+ draw();
+ toggleView("table");
+ requestAnimationFrame(()=>document.getElementById(link.hash.slice(1))?.scrollIntoView({behavior:"smooth",block:"center"}));
+}
+$("calendarGrid").addEventListener("click",handleCalendarFixtureClick);
+$("calendarMobileAgenda").addEventListener("click",handleCalendarFixtureClick);
 
 
 document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{mode=b.dataset.f;document.querySelectorAll("[data-f]").forEach(x=>x.classList.toggle("on",x===b));draw()});draw();
