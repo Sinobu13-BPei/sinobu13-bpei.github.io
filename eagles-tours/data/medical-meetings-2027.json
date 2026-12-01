@@ -1,0 +1,424 @@
+{
+  "schema_version": 1,
+  "updated": "2026-12-01",
+  "description": "2026年12月～2027年5月の追加学会・地方会・研究会。既存イベントはindex.html内に保持。",
+  "events": [
+    {
+      "date": "2026/12/03",
+      "end_date": "2026/12/03",
+      "name": "第50回CT研究会",
+      "category": "image",
+      "topics": [
+        "CT"
+      ],
+      "url": "https://www.ct-ninteikikou.jp/nintei/tani_nintei_list/",
+      "city": "技師認定機構掲載",
+      "kind": "研究会",
+      "sourceStatus": "公式情報に基づき登録"
+    },
+    {
+      "date": "2026/12/05",
+      "end_date": "2026/12/05",
+      "name": "日本超音波検査学会 北海道第50回地方会",
+      "category": "ultrasound",
+      "topics": [
+        "US"
+      ],
+      "url": "https://www.jss.org/events/",
+      "city": "札幌医科大学",
+      "kind": "地方会",
+      "sourceStatus": "公式情報に基づき登録"
+    },
+    {
+      "date": "2026/12/05",
+      "end_date": "2026/12/05",
+      "name": "第9回NHO中国四国放射線技師合同モダリティ勉強会",
+      "category": "radiology",
+      "topics": [
+        "CT",
+        "MRI"
+      ],
+      "url": "https://www.ct-ninteikikou.jp/nintei/tani_nintei_list/",
+      "city": "中国四国",
+      "kind": "研究会",
+      "sourceStatus": "公式情報に基づき登録"
+    },
+    {
+      "date": "2026/12/06",
+      "end_date": "2026/12/06",
+      "name": "日本超音波検査学会 四国第51回地方会",
+      "category": "ultrasound",
+      "topics": [
+        "US"
+      ],
+      "url": "https://www.jss.org/events/",
+      "city": "近森病院・高知",
+      "kind": "地方会",
+      "sourceStatus": "公式情報に基づき登録"
+    },
+    {
+      "date": "2026/12/10",
+      "end_date": "2026/12/10",
+      "name": "日本放射線技術学会 第2回関東核医学研究会",
+      "category": "radiology",
+      "topics": [],
+      "url": "https://jsrt-kanto.jp/branch-schedule.html",
+      "city": "関東・開催案内参照",
+      "kind": "研究会",
+      "sourceStatus": "公式情報に基づき登録"
+    },
+    {
+      "date": "2026/12/12",
+      "end_date": "2026/12/12",
+      "name": "日本医学放射線学会 第466回関東地方会",
+      "category": "radiology",
+      "topics": [
+        "CT",
+        "MRI"
+      ],
+      "url": "https://www.radiology.jp/meeting/meeting.html",
+      "city": "東京医科大学病院",
+      "kind": "地方会",
+      "sourceStatus": "公式情報に基づき登録"
+    },
+    {
+      "date": "2026/12/12",
+      "end_date": "2026/12/13",
+      "name": "第46回日本看護科学学会学術集会",
+      "category": "nursing",
+      "topics": [],
+      "url": "https://convention.jtbcom.co.jp/jans46/",
+      "city": "東京国際フォーラム",
+      "kind": "学術集会",
+      "sourceStatus": "公式情報に基づき登録"
+    },
+    {
+      "date": "2026/12/12",
+      "end_date": "2026/12/12",
+      "name": "第69回和歌山イメージングセミナー",
+      "category": "image",
+      "topics": [
+        "CT",
+        "MRI"
+      ],
+      "url": "https://www.ct-ninteikikou.jp/nintei/tani_nintei_list/",
+      "city": "和歌山",
+      "kind": "研究会",
+      "sourceStatus": "公式情報に基づき登録"
+    },
+    {
+      "date": "2026/12/13",
+      "end_date": "2026/12/13",
+      "name": "日本超音波検査学会 東北第40回地方会",
+      "category": "ultrasound",
+      "topics": [
+        "US"
+      ],
+      "url": "https://www.jss.org/events/",
+      "city": "仙台AER",
+      "kind": "地方会",
+      "sourceStatus": "公式情報に基づき登録"
+    },
+    {
+      "date": "2026/12/13",
+      "end_date": "2026/12/13",
+      "name": "第153回医用超音波講義講習会",
+      "category": "ultrasound",
+      "topics": [
+        "US"
+      ],
+      "url": "https://www.jss.org/events/",
+      "city": "御茶ノ水ソラシティ",
+      "kind": "講習会",
+      "sourceStatus": "公式情報に基づき登録"
+    },
+    {
+      "date": "2026/12/18",
+      "end_date": "2026/12/18",
+      "name": "神奈川CT研究会×神奈川CT愉しむ会",
+      "category": "image",
+      "topics": [
+        "CT"
+      ],
+      "url": "https://www.ct-ninteikikou.jp/nintei/tani_nintei_list/",
+      "city": "神奈川",
+      "kind": "研究会",
+      "sourceStatus": "公式情報に基づき登録"
+    },
+    {
+      "date": "2026/12/19",
+      "end_date": "2026/12/19",
+      "name": "第34回福岡CTコア研究会",
+      "category": "image",
+      "topics": [
+        "CT"
+      ],
+      "url": "https://www.ct-ninteikikou.jp/nintei/tani_nintei_list/",
+      "city": "福岡",
+      "kind": "研究会",
+      "sourceStatus": "公式情報に基づき登録"
+    },
+    {
+      "date": "2026/12/19",
+      "end_date": "2026/12/20",
+      "name": "第15回日本公衆衛生看護学会学術集会",
+      "category": "nursing",
+      "topics": [],
+      "url": "https://japhn.jp/meetings",
+      "city": "神戸国際会議場",
+      "kind": "学術集会",
+      "sourceStatus": "公式情報に基づき登録"
+    },
+    {
+      "date": "2027/01/09",
+      "end_date": "2027/01/09",
+      "name": "第1回医療放射線技術研究会（検出器・PCCT）",
+      "category": "radiology",
+      "topics": [
+        "CT"
+      ],
+      "url": "https://radiation.jsap.or.jp/",
+      "city": "東京都立大学荒川",
+      "kind": "研究会",
+      "sourceStatus": "公式情報に基づき登録"
+    },
+    {
+      "date": "2027/01/09",
+      "end_date": "2027/01/09",
+      "name": "JSRT関東 第3回Angio研究会",
+      "category": "radiology",
+      "topics": [],
+      "url": "https://jsrt-kanto.jp/branch-schedule.html",
+      "city": "オンライン",
+      "kind": "研究会",
+      "sourceStatus": "公式情報に基づき登録"
+    },
+    {
+      "date": "2027/01/16",
+      "end_date": "2027/01/16",
+      "name": "第61回放射線技師のためのセミナー",
+      "category": "radiology",
+      "topics": [],
+      "url": "https://www.ct-ninteikikou.jp/nintei/tani_nintei_list/",
+      "city": "技師認定機構掲載",
+      "kind": "セミナー",
+      "sourceStatus": "公式情報に基づき登録"
+    },
+    {
+      "date": "2027/01/22",
+      "end_date": "2027/01/22",
+      "name": "次世代PET研究会2027",
+      "category": "image",
+      "topics": [],
+      "url": "https://www.qst.go.jp/site/iqms/event270122.html",
+      "city": "QST千葉",
+      "kind": "研究会",
+      "sourceStatus": "公式情報に基づき登録"
+    },
+    {
+      "date": "2027/02/07",
+      "end_date": "2027/02/07",
+      "name": "第12回日本胎児MRI研究会学術集会",
+      "category": "image",
+      "topics": [
+        "MRI"
+      ],
+      "url": "https://m-mirai.com/jsfmri12/outline/",
+      "city": "東京慈恵会医科大学",
+      "kind": "研究会",
+      "sourceStatus": "公式情報に基づき登録"
+    },
+    {
+      "date": "2027/02/11",
+      "end_date": "2027/02/14",
+      "name": "ACTI2027・呼吸機能イメージング・CT検診学会合同大会",
+      "category": "image",
+      "topics": [
+        "CT",
+        "MRI"
+      ],
+      "url": "https://www.acti2027.com/overview.html",
+      "city": "ウインクあいち・名古屋",
+      "kind": "合同大会",
+      "sourceStatus": "公式情報に基づき登録"
+    },
+    {
+      "date": "2027/02/12",
+      "end_date": "2027/02/13",
+      "name": "第46回日本画像医学会学術集会",
+      "category": "image",
+      "topics": [
+        "CT",
+        "MRI",
+        "US"
+      ],
+      "url": "https://www.gazoigaku.gr.jp/46mtg/",
+      "city": "コモレ四谷・東京",
+      "kind": "学術集会",
+      "sourceStatus": "公式情報に基づき登録"
+    },
+    {
+      "date": "2027/02/20",
+      "end_date": "2027/02/20",
+      "name": "日本IVR学会 中部・関西地方会",
+      "category": "radiology",
+      "topics": [],
+      "url": "https://diag-rad.kuhp.kyoto-u.ac.jp/meeting/",
+      "city": "名古屋大学",
+      "kind": "地方会",
+      "sourceStatus": "公式情報に基づき登録"
+    },
+    {
+      "date": "2027/02/21",
+      "end_date": "2027/02/21",
+      "name": "大阪府診療放射線技師会 第36回学術大会",
+      "category": "radiology",
+      "topics": [
+        "CT",
+        "MRI"
+      ],
+      "url": "https://www.daihougi.ne.jp/event-details/kosha-osakafushinryohoshasengishikai-dai36kaigakujutsutaikai",
+      "city": "アートホテル大阪ベイタワー",
+      "kind": "学術大会",
+      "sourceStatus": "公式情報に基づき登録"
+    },
+    {
+      "date": "2027/02/27",
+      "end_date": "2027/02/28",
+      "name": "第41回日本がん看護学会学術集会",
+      "category": "nursing",
+      "topics": [],
+      "url": "https://www.jscn.or.jp/conference/index.html",
+      "city": "開催地は大会公式参照",
+      "kind": "学術集会",
+      "sourceStatus": "公式情報に基づき登録"
+    },
+    {
+      "date": "2027/03/06",
+      "end_date": "2027/03/06",
+      "name": "日本超音波医学会 消化器診断講習会",
+      "category": "ultrasound",
+      "topics": [
+        "US"
+      ],
+      "url": "https://www.jsum.or.jp/members/calendar/2027/",
+      "city": "沖縄・会場詳細未定",
+      "kind": "講習会",
+      "sourceStatus": "公式情報に基づき登録"
+    },
+    {
+      "date": "2027/03/07",
+      "end_date": "2027/03/07",
+      "name": "日本超音波医学会 第51回東北地方会講習会",
+      "category": "ultrasound",
+      "topics": [
+        "US"
+      ],
+      "url": "https://www.jsum.or.jp/members/calendar/2027/",
+      "city": "仙台",
+      "kind": "地方会・講習会",
+      "sourceStatus": "公式情報に基づき登録"
+    },
+    {
+      "date": "2027/03/13",
+      "end_date": "2027/03/13",
+      "name": "日本看護研究学会 第31回東海地方会",
+      "category": "nursing",
+      "topics": [],
+      "url": "https://www.jsnr.or.jp/district/tokai/",
+      "city": "東海",
+      "kind": "地方会",
+      "sourceStatus": "公式情報に基づき登録"
+    },
+    {
+      "date": "2027/04/15",
+      "end_date": "2027/04/18",
+      "name": "JRC2027・画像診断合同学会",
+      "category": "radiology",
+      "topics": [
+        "CT",
+        "MRI",
+        "US"
+      ],
+      "url": "https://www.j-rc.org/jrc/2027/outline.html",
+      "city": "パシフィコ横浜",
+      "kind": "合同大会",
+      "sourceStatus": "公式情報に基づき登録"
+    },
+    {
+      "date": "2027/04/15",
+      "end_date": "2027/04/18",
+      "name": "第83回日本放射線技術学会総会学術大会",
+      "category": "radiology",
+      "topics": [
+        "CT",
+        "MRI"
+      ],
+      "url": "https://www.jsrt.or.jp/gmeeting/soukai83/",
+      "city": "パシフィコ横浜",
+      "kind": "学術大会",
+      "sourceStatus": "公式情報に基づき登録"
+    },
+    {
+      "date": "2027/04/15",
+      "end_date": "2027/04/18",
+      "name": "第133回日本医学物理学会学術大会",
+      "category": "radiology",
+      "topics": [],
+      "url": "https://www.jsmp.org/conf/133/",
+      "city": "パシフィコ横浜",
+      "kind": "学術大会",
+      "sourceStatus": "公式情報に基づき登録"
+    },
+    {
+      "date": "2027/04/16",
+      "end_date": "2027/04/18",
+      "name": "ITEM2027 国際医用画像総合展",
+      "category": "image",
+      "topics": [
+        "CT",
+        "MRI",
+        "US"
+      ],
+      "url": "https://www.j-rc.org/jrc/2027/outline.html",
+      "city": "パシフィコ横浜",
+      "kind": "展示会",
+      "sourceStatus": "公式情報に基づき登録"
+    },
+    {
+      "date": "2027/04/17",
+      "end_date": "2027/04/18",
+      "name": "日本医療検査科学会 第41回春季セミナー",
+      "category": "lab",
+      "topics": [],
+      "url": "https://jcls.or.jp/taikai_index/yotei/",
+      "city": "アクトシティ浜松",
+      "kind": "セミナー",
+      "sourceStatus": "公式情報に基づき登録"
+    },
+    {
+      "date": "2027/05/22",
+      "end_date": "2027/05/23",
+      "name": "第76回日本医学検査学会",
+      "category": "lab",
+      "topics": [
+        "US"
+      ],
+      "url": "https://www.76jamt.jp/",
+      "city": "出島メッセ長崎",
+      "kind": "学術集会",
+      "sourceStatus": "公式情報に基づき登録"
+    },
+    {
+      "date": "2027/05/29",
+      "end_date": "2027/05/30",
+      "name": "日本精神保健看護学会 第37回学術集会",
+      "category": "nursing",
+      "topics": [],
+      "url": "https://med-gakkai.jp/japmhn37th/gaiyo/",
+      "city": "帝京大学板橋",
+      "kind": "学術集会",
+      "sourceStatus": "公式情報に基づき登録"
+    }
+  ]
+}
