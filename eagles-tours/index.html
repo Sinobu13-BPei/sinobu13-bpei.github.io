@@ -711,21 +711,6 @@ main section{padding-top:16px}
 
 /* Calendar academic categories: nursing/shocking pink, imaging/pale blue,
    radiology/purple, laboratory/pale orange, ultrasound/mint, CT/cyan, MRI/lavender */
-.academic-filter-panel{margin:8px 0 10px;padding:10px;border:1px solid #e7d6d3;border-radius:12px;background:#fff}
-.academic-filter-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;margin-bottom:7px}
-.academic-filter-head b{color:#7f1b1b}
-.academic-filter-head span{font-size:11px;color:#776d6d;font-variant-numeric:tabular-nums}
-.academic-filter-buttons{display:flex;flex-wrap:wrap;gap:6px}
-.academic-filter-buttons button{font:inherit;font-weight:850;font-size:12px;min-height:38px;padding:6px 11px;border:1px solid #ddd;border-radius:20px;background:#fff;cursor:pointer;color:#383232}
-.academic-filter-buttons button[data-academic="nursing"]{background:#ffd8f0;border-color:#ff1493;color:#93004e}
-.academic-filter-buttons button[data-academic="image"]{background:#d8f2ff;border-color:#82c8ec;color:#16556e}
-.academic-filter-buttons button[data-academic="radiology"]{background:#e6d8ff;border-color:#ab8cd8;color:#4f3184}
-.academic-filter-buttons button[data-academic="lab"]{background:#fff0d6;border-color:#efbf7b;color:#794413}
-.academic-filter-buttons button[data-academic="ultrasound"]{background:#e0f8ed;border-color:#94cfb5;color:#215f4e}
-.academic-filter-buttons button[data-academic="CT"]{background:#d8f4ff;border-color:#53afdb;color:#145b7c}
-.academic-filter-buttons button[data-academic="MRI"]{background:#e2e4ff;border-color:#9396e2;color:#3c4083}
-.academic-filter-buttons button[aria-pressed="true"]{outline:3px solid #a40000;outline-offset:1px;box-shadow:0 0 0 1px white inset}
-.academic-filter-note{margin:8px 0 0;font-size:11px;line-height:1.5;color:#746868}
 .calendar-medical.academic-cat-nursing{background:#ff1493!important;color:#fff!important;border-color:#d10077!important}
 .calendar-medical.academic-cat-nursing .medical-state{color:#fff!important}
 .calendar-medical.academic-cat-image{background:#d6f1ff!important;color:#114b69!important;border-color:#9ccee6!important}
@@ -792,6 +777,50 @@ main section{padding-top:16px}
  .calendar-rugby-match .calendar-rugby-ko{font-size:9px}
  .calendar-rugby-match .calendar-rugby-score{font-size:11px}
 }
+
+/* December 2026: readable iPhone-first month agenda without sacrificing the full calendar */
+.mobile-cal-controls,.calendar-mobile-agenda{display:none}
+.calday.has-rugby{background:#fff5f2;border-color:#dca5a0}
+.calday.is-today{outline:2px solid #c80000;outline-offset:-2px;background:#fff7e7}
+.cal-today-word{font-size:9px;margin-left:5px;color:#a00000;font-weight:850}
+@media(max-width:620px){
+ .monthnav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:6px}
+ .monthnav button{min-height:44px;font-size:12px;min-width:64px;padding:7px 8px}
+ .monthnav strong{text-align:center;font-size:clamp(14px,4vw,17px);line-height:1.25;white-space:normal}
+ .mobile-cal-controls{display:flex;align-items:center;justify-content:space-between;gap:7px;padding:6px 0 8px;flex-wrap:wrap}
+ .mobile-cal-controls button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1px solid #dba4a0;border-radius:9px;background:#fff;color:#a10000;font:inherit;font-size:12px;font-weight:900;padding:7px 10px;cursor:pointer}
+ .mobile-cal-controls span{font-size:10px;color:#786a68;line-height:1.3}
+ #calendarPanel>.calgrid{display:none}
+ #calendarPanel>.calendar-mobile-agenda{display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
+ #calendarPanel.mobile-show-grid>.calgrid{display:grid}
+ #calendarPanel.mobile-show-grid>.calendar-mobile-agenda{display:none}
+ .calendar-mobile-agenda{min-width:0}
+ .mobile-agenda-event{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:5px;background:white;border:1px solid #e9cbc7;border-radius:12px;padding:11px}
+ .mobile-agenda-date{display:flex;justify-content:space-between;align-items:center;gap:9px;color:#8c1010;line-height:1.3}
+ .mobile-agenda-date time{font-size:15px;font-weight:900}
+ .mobile-agenda-date small{font-size:11px;font-weight:800;color:#706060}
+ .mobile-agenda-event>.calendar-rugby-match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5px 10px;min-height:0;padding:9px 12px;border-radius:8px}
+ .mobile-agenda-event .calendar-rugby-opponent{grid-column:1/-1;font-size:16px;line-height:1.4;padding-bottom:6px}
+ .mobile-agenda-event .calendar-rugby-venue{grid-column:1/-1;font-size:13px;min-height:36px;display:flex;align-items:center;line-height:1.4;padding:4px 0}
+ .mobile-agenda-event .calendar-rugby-ko{grid-column:1/-1;font-size:15px;line-height:1.4;padding:4px 0}
+ .mobile-agenda-event .calendar-rugby-result{grid-column:1;font-size:15px}
+ .mobile-agenda-event .calendar-rugby-score{grid-column:2;text-align:right;font-size:18px}
+ .mobile-agenda-event .mobile-agenda-status{color:#756b69;font-size:10px}
+ .mobile-agenda-empty{padding:14px 10px;border-radius:10px;background:#fff;color:#665b5b;font-size:13px;line-height:1.6}
+ #schedule .callegend{gap:6px 10px;margin-top:9px}
+ #schedule .calendar-datanote{font-size:10px;line-height:1.45;margin:5px 0 0}
+ .modebar button{min-height:44px}
+ .hero .buttons{gap:6px;margin:12px 0}
+ .hero .buttons a{min-height:44px;font-size:12px;padding:8px}
+ section{scroll-margin-top:65px}
+}
+@media(max-width:380px){
+ .mobile-cal-controls{align-items:flex-start}
+ .mobile-cal-controls span{flex-basis:100%}
+ .mobile-agenda-event{padding:8px}
+ .mobile-agenda-event>.calendar-rugby-match{padding:8px}
+ .mobile-agenda-date time{font-size:14px}
+}
 </style></head><body>
 <header><div class="wrap top"><small>GO! GO! EAGLES! ♥ RUGBY</small>松尾武範と行く　イーグルス応援ツアー</div></header>
 <div class="hero"><div class="wrap"><div class="hero-layout"><div class="hero-copy"><div class="eyebrow">2026–2027 SEASON · GO! GO! EAGLES!</div><h1><span class="hero-headline-line">私、松尾と一緒に！</span><span class="hero-headline-line hero-headline-accent">イーグルス応援！！</span></h1><p class="hero-intro"><span>仲間が好き！ラグビーが好き！イーグルスが大好き！</span><span>笑って、拍手して、最高の80分を楽しもう。</span><strong>ラグビー初めて観る方大歓迎！！</strong></p><div class="buttons"><a href="#practice">練習試合・結果</a><a href="#schedule">日程カレンダー</a><a href="#matsuo">松尾団長のひとこと</a><a href="#visuals">グラフで見る</a><a href="#stars">星取表・順位</a><a href="#guide">観戦ガイド</a><a class="ghost" href="https://www.canon-eagles.jp/" target="_blank" rel="noopener">イーグルス公式</a><a class="ghost" href="https://rugbyfreaks.com/products/list?category_id=1000019" target="_blank" rel="noopener">応援グッズ</a></div><div class="stats"><div class="stat"><b>18</b><small>レギュラーシーズン</small></div><div class="stat"><b>9</b><small>ホストゲーム</small></div><div class="stat"><b id="winCount">—</b><small>今季の勝利</small></div><div class="stat"><b id="rankCount">—</b><small>リーグ順位</small></div></div></div><figure class="hero-photo"><a class="art-open" href="./assets/matsuo-pop.webp?v=20261114-hd2" target="_blank" rel="noopener" aria-label="松尾団長のイラストを高精細で開く"><img src="./assets/matsuo-pop.webp?v=20261114-hd2" alt="イーグルスのユニフォーム姿でガッツポーズする松尾団長のポップアート" width="1254" height="1254" decoding="async"></a><figcaption>応援団長 松尾 武範<br><small>GO! GO! EAGLES!</small></figcaption></figure></div></div></div>
@@ -808,7 +837,7 @@ main section{padding-top:16px}
 <div><time>10/10</time><span>埼玉パナソニックワイルドナイツ</span><b>42–29 ○</b><a href="https://www.canon-eagles.jp/gameinfo/2026-2027/" target="_blank" rel="noopener">公式結果 ↗</a></div>
 <div><time>10/17</time><span>栃木ホンダヒート</span><b>21–40 ●</b><a href="https://www.canon-eagles.jp/gameinfo/2026-2027/" target="_blank" rel="noopener">公式結果 ↗</a></div>
 <div><time>10/30</time><span>九州電力キューデンヴォルテクス</span><b>54–7 ○</b><a href="https://www.canon-eagles.jp/gameinfo/2026-2027/" target="_blank" rel="noopener">公式結果 ↗</a></div>
-</div></details></section><section id="schedule"><div class="section-head"><div><h2>試合カレンダー・全18試合</h2><p class="sub">月別カレンダーと一覧表、どちらも見やすく！</p></div><a class="section-art-link" href="./assets/matsuo-pop.webp?v=20261114-hd2" target="_blank" rel="noopener" title="イラストを拡大表示"><img class="icon-art" src="./assets/matsuo-pop.webp?v=20261114-hd2" alt="松尾団長のカラーイラスト" width="1254" height="1254" loading="lazy"></a></div><div class="modebar"><button type="button" id="showCalendar" aria-pressed="true">📅 月別カレンダー</button><button type="button" id="showTable" aria-pressed="false">📋 全試合一覧</button></div><div class="calendar-panel" id="calendarPanel" role="region" aria-label="試合カレンダー"><div class="monthnav"><button type="button" id="prevMonth" aria-label="前の月">◀ 前月</button><strong id="monthTitle">当月のカレンダーを表示中</strong><button type="button" id="nextMonth" aria-label="次の月">翌月 ▶</button></div><div id="calendarGrid" class="calgrid" aria-label="月曜日始まりの試合・祝日・学会カレンダー"></div><div class="callegend"><span><i class="dot"></i>ホスト</span><span><i class="dot away"></i>ビジター</span><span><i class="dot pre"></i>練習試合</span><span class="cal-legend-holiday">㊗ 国民の祝日・休日</span><span class="cal-legend-medical">学会・研究会（必要な日だけ表示）</span></div><p class="calendar-datanote">祝日・休日：<a href="https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html" target="_blank" rel="noopener">内閣府公式</a>。医学会：会期中に掲載し、複数ある日は折りたたみで表示します。学会名から公式サイトへ移動します。変更がある場合は各学会の最新案内が優先です。</p></div><div id="tablePanel" hidden role="region" aria-label="試合一覧"><p class="sub">2026年12月〜2027年5月。試合会場はタップでGoogleマップへ。日時・会場の最新情報は必ず公式サイトで確認してね。</p><div class="filter"><button class="on" data-f="all">全18試合</button><button data-f="H">ホスト9試合</button><button data-f="A">ビジター9試合</button></div><div id="games" class="tablewrap" aria-label="全18試合・対戦相手の履歴"></div></div><p class="fine">対戦データ：2024–25・2025–26公式リーグ戦（全36試合）／勝率＝横浜Eの勝利数÷その相手との試合数。2025–26順位はプレーオフ終了後の最終順位です。終了した試合は結果だけの1行表示になり、タップで対戦履歴を開けます。日時・会場は公式発表が優先です。</p></section>
+</div></details></section><section id="schedule"><div class="section-head"><div><h2>試合カレンダー・全18試合</h2><p class="sub">月別カレンダーと一覧表、どちらも見やすく！</p></div><a class="section-art-link" href="./assets/matsuo-pop.webp?v=20261114-hd2" target="_blank" rel="noopener" title="イラストを拡大表示"><img class="icon-art" src="./assets/matsuo-pop.webp?v=20261114-hd2" alt="松尾団長のカラーイラスト" width="1254" height="1254" loading="lazy"></a></div><div class="modebar"><button type="button" id="showCalendar" aria-pressed="true">📅 月別カレンダー</button><button type="button" id="showTable" aria-pressed="false">📋 全試合一覧</button></div><div class="calendar-panel" id="calendarPanel" role="region" aria-label="試合カレンダー"><div class="monthnav"><button type="button" id="prevMonth" aria-label="前の月">◀ 前月</button><strong id="monthTitle">当月のカレンダーを表示中</strong><button type="button" id="nextMonth" aria-label="次の月">翌月 ▶</button></div><div class="mobile-cal-controls"><button type="button" id="calendarMobileToggle" aria-controls="calendarGrid calendarMobileAgenda" aria-expanded="false">月間カレンダー・学会も見る ▼</button><span>iPhoneは試合予定を大きく表示しています</span></div><div id="calendarGrid" class="calgrid" aria-label="月曜日始まりの試合・祝日・学会カレンダー"></div><div id="calendarMobileAgenda" class="calendar-mobile-agenda" aria-label="今月のラグビー試合予定と結果"></div><div class="callegend"><span><i class="dot"></i>ホスト</span><span><i class="dot away"></i>ビジター</span><span><i class="dot pre"></i>練習試合</span><span class="cal-legend-holiday">㊗ 国民の祝日・休日</span><span class="cal-legend-medical">学会・研究会（必要な日だけ表示）</span></div><p class="calendar-datanote">祝日・休日：<a href="https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html" target="_blank" rel="noopener">内閣府公式</a>。医学会：会期中に掲載し、複数ある日は折りたたみで表示します。学会名から公式サイトへ移動します。変更がある場合は各学会の最新案内が優先です。</p></div><div id="tablePanel" hidden role="region" aria-label="試合一覧"><p class="sub">2026年12月〜2027年5月。試合会場はタップでGoogleマップへ。日時・会場の最新情報は必ず公式サイトで確認してね。</p><div class="filter"><button class="on" data-f="all">全18試合</button><button data-f="H">ホスト9試合</button><button data-f="A">ビジター9試合</button></div><div id="games" class="tablewrap" aria-label="全18試合・対戦相手の履歴"></div></div><p class="fine">対戦データ：2024–25・2025–26公式リーグ戦（全36試合）／勝率＝横浜Eの勝利数÷その相手との試合数。2025–26順位はプレーオフ終了後の最終順位です。終了した試合は結果だけの1行表示になり、タップで対戦履歴を開けます。日時・会場は公式発表が優先です。</p></section>
 <section id="matsuo"><div class="section-head"><h2>松尾団長の熱烈応援メッセージ</h2><a class="section-art-link" href="./assets/matsuo-message.webp?v=20261114-hd2" target="_blank" rel="noopener" title="イラストを拡大表示"><img class="icon-art" src="./assets/matsuo-message.webp?v=20261114-hd2" alt="松尾団長の応援メッセージ付きイラスト" width="1254" height="1254" loading="lazy"></a></div><p class="sub">どんな結果の日も、全選手にリスペクトと拍手！イーグルス愛を込めて毎試合の見どころをお届け。</p><div class="card matsuo"><p style="margin-top:0">毎試合へのひとことはタップして開けます。<b>選手にも相手チームにも感謝と拍手を！</b></p><div id="messages"></div></div><p class="fine">※応援メッセージは松尾団長の雰囲気を表現した編集文であり、ご本人の逐語的な発言ではありません。</p></section>
 <section id="stars"><h2>星取表・最新順位</h2><div class="result-stats"><div class="mini"><strong id="finishedCount">0</strong>公式戦・結果確認済</div><div class="mini"><strong id="homeCount">9</strong>ホストゲーム</div><div class="mini"><strong id="remainingCount">18</strong>残り／未確認</div></div><p class="sub" id="dataStatus">開幕前の初期データを表示中。結果・順位の更新状況は下記をご確認ください。</p><div class="card"><div class="stars" id="starGrid"></div><p id="record" style="font-weight:800"></p><div class="links"><a href="https://league-one.jp/standings/?t1=1&year=2026" target="_blank" rel="noopener">リーグワン公式順位を見る</a><a href="https://www.canon-eagles.jp/gameinfo/2026-2027/" target="_blank" rel="noopener">公式試合結果を見る</a></div></div><div class="card" style="margin-top:12px"><div class="tablewrap"><table class="table"><thead><tr><th>順位</th><th>チーム</th><th>試合</th><th>勝点</th><th>勝</th><th>分</th><th>敗</th></tr></thead><tbody id="standings"><tr><td colspan="7">公式順位表の更新待ち</td></tr></tbody></table></div></div></section>
 <section id="venues"><h2>会場まで迷わずGO!</h2><div class="grid" id="venuesGrid"></div></section>
@@ -1354,6 +1383,29 @@ function calendarMatchCard(g,isPractice=false){
  return '<div class="'+cls+'" role="group" aria-label="'+esc(g.opp+"、会場 "+g.venue+"、キックオフ "+(g.time||"未定"))+'">'+fixtureName+
  venueLink+'<span class="calendar-rugby-ko">'+ko+'</span></div>';
 }
+function calendarMonthlyAgenda(){
+ const monthKey=shownYear+"/"+String(shownMonth).padStart(2,"0")+"/";
+ const officialGames=F.filter(g=>g.date.startsWith(monthKey)).map(g=>({...g,isPractice:false}));
+ const practiceGames=morePre.filter(g=>g.date.startsWith(monthKey)).map(g=>({...g,isPractice:true}));
+ const oldPractice=preMatches.filter(g=>g.date.startsWith(monthKey)).map(g=>({...g,isPractice:true,opp:g.opp||"練習試合",venue:g.venue||"会場は公式案内を確認",time:g.time||"未定"}));
+ const games=[...officialGames,...practiceGames,...oldPractice].sort((a,b)=>a.date.localeCompare(b.date)||(a.isPractice?1:-1));
+ const html=games.map(g=>{
+  const card=calendarMatchCard(g,g.isPractice);
+  const date=new Date(+g.date.slice(0,4),Number(g.date.slice(5,7))-1,Number(g.date.slice(8,10)));
+  const dayNames=["日","月","火","水","木","金","土"];
+  const dt=Number(g.date.slice(8,10))+"日（"+dayNames[date.getDay()]+"）";
+  const label=g.isPractice?"練習試合":"リーグ戦 第"+g.round+"節";
+  const fixtureResult=g.isPractice?(Number.isFinite(g.a)&&Number.isFinite(g.b)?true:false):!!result(g);
+  return '<div class="mobile-agenda-event"><div class="mobile-agenda-date"><time datetime="'+g.date.replaceAll("/","-")+'">'+dt+'</time><small>'+label+'</small></div>'+card+'<span class="mobile-agenda-status">'+(fixtureResult?"結果確定":"日程・会場は公式発表を確認")+'</span></div>';
+ }).join("");
+ $("calendarMobileAgenda").innerHTML=html||'<p class="mobile-agenda-empty">この月のラグビー試合は登録されていません。<br>祝日・医学会は「月間カレンダー・学会も見る」で確認できます。</p>';
+}
+$("calendarMobileToggle").addEventListener("click",()=>{
+ const container=$("calendarPanel"),show=!container.classList.contains("mobile-show-grid");
+ container.classList.toggle("mobile-show-grid",show);
+ $("calendarMobileToggle").setAttribute("aria-expanded",String(show));
+ $("calendarMobileToggle").textContent=show?"試合の見やすい一覧に戻る ▲":"月間カレンダー・学会も見る ▼";
+});
 function calendar(){
  let start=new Date(shownYear,shownMonth-1,1), days=new Date(shownYear,shownMonth,0).getDate();
  $("monthTitle").textContent=shownYear+"年"+shownMonth+"月";
@@ -1364,6 +1416,7 @@ function calendar(){
  for(let day=1;day<=days;day++){
  const iso=shownYear+"/"+String(shownMonth).padStart(2,"0")+"/"+String(day).padStart(2,"0");
  const dow=new Date(shownYear,shownMonth-1,day).getDay();
+ const isTodayTokyo=shownYear===tokyoNum("year")&&shownMonth===tokyoNum("month")&&day===tokyoNum("day");
  const official=F.filter(g=>g.date===iso),practice=morePre.filter(g=>g.date===iso);
  const historic=preMatches.filter(g=>g.date===iso);
  const holiday=holidays2026to27[iso],seasonPictogram=yearEndPictograms[iso];
@@ -1379,9 +1432,10 @@ function calendar(){
  visibleMeetings,
  restMeetings
  ].join("");
- html+='<div class="calday '+(dow===0?"sun":dow===6?"sat":"")+'"><div class="daynum">'+day+'</div>'+items+'</div>';
+ html+='<div class="calday '+(dow===0?"sun":dow===6?"sat":"")+(official.length||practice.length||historic.length?" has-rugby":"")+(isTodayTokyo?" is-today":"")+'" aria-label="'+shownMonth+"月"+day+"日"+(official.length||practice.length?" ラグビーの試合あり":"")+'"><div class="daynum">'+day+(isTodayTokyo?'<span class="cal-today-word">今日</span>':"")+'</div>'+items+'</div>';
  }
   $("calendarGrid").innerHTML=html;
+ calendarMonthlyAgenda();
 }
 function chart(){
  const w=520,h=255,baseline=210,max=60;
