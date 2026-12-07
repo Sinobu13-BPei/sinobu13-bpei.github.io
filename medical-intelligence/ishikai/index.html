@@ -286,4 +286,4 @@ function drawCities(){
 $("c-sort").onchange=drawCities;$("c-q").oninput=drawCities;
 $("e-body").innerHTML=DATA.events.map(o=>'<tr><td>'+safe(o.p)+'</td><td>'+safe(o.society)+'</td><td>'+safe(o.date)+'</td><td>'+safe(o.theme)+'</td><td>'+safe(o.topic)+'</td><td>'+safe(o.cooperate)+'</td><td>'+mapLink({n:o.society,p:o.p})+'</td></tr>').join("");
 orgFilter();drawSpec();drawPref();drawCities();
-</script></body></html>
+</script><script id="official-source-shortcut-script">(function(){const a=document.getElementById('source-shortcut');if(!a)return;a.addEventListener('click',function(e){const b=document.querySelector('.tabs button[data-view="source"]');if(!b)return;e.preventDefault();b.click();document.querySelector('.tabs')?.scrollIntoView({behavior:'smooth',block:'start'});});})();</script></body></html>
