@@ -1,0 +1,521 @@
+{
+  "updated": "2026-12-09",
+  "scope": "一般公開・中立",
+  "baseYear": "2022年度病床機能報告",
+  "fields": [
+    "ct64",
+    "ct16",
+    "ctLow",
+    "ctOther",
+    "mri3",
+    "mri15",
+    "mriLow",
+    "angio",
+    "spect",
+    "petct",
+    "imrt"
+  ],
+  "regions": [
+    {
+      "name": "名古屋・尾張中部",
+      "pop2020": 2501526,
+      "lat": 35.17,
+      "lon": 136.91,
+      "ct64": 80,
+      "ct16": 60,
+      "ctLow": 9,
+      "ctOther": 7,
+      "mri3": 29,
+      "mri15": 59,
+      "mriLow": 3,
+      "angio": 64,
+      "spect": 28,
+      "petct": 10,
+      "imrt": 20,
+      "clinicCT": 16,
+      "clinicMRI": 13
+    },
+    {
+      "name": "海部",
+      "pop2020": 325234,
+      "lat": 35.11,
+      "lon": 136.74,
+      "ct64": 5,
+      "ct16": 6,
+      "ctLow": 1,
+      "ctOther": 0,
+      "mri3": 1,
+      "mri15": 7,
+      "mriLow": 0,
+      "angio": 5,
+      "spect": 2,
+      "petct": 0,
+      "imrt": 1,
+      "clinicCT": 4,
+      "clinicMRI": 2
+    },
+    {
+      "name": "尾張西部",
+      "pop2020": 514824,
+      "lat": 35.3,
+      "lon": 136.8,
+      "ct64": 18,
+      "ct16": 8,
+      "ctLow": 0,
+      "ctOther": 0,
+      "mri3": 3,
+      "mri15": 13,
+      "mriLow": 1,
+      "angio": 17,
+      "spect": 4,
+      "petct": 1,
+      "imrt": 4,
+      "clinicCT": 5,
+      "clinicMRI": 3
+    },
+    {
+      "name": "尾張北部",
+      "pop2020": 735278,
+      "lat": 35.29,
+      "lon": 136.92,
+      "ct64": 18,
+      "ct16": 12,
+      "ctLow": 1,
+      "ctOther": 0,
+      "mri3": 5,
+      "mri15": 18,
+      "mriLow": 2,
+      "angio": 16,
+      "spect": 6,
+      "petct": 2,
+      "imrt": 4,
+      "clinicCT": 9,
+      "clinicMRI": 5
+    },
+    {
+      "name": "尾張東部",
+      "pop2020": 475816,
+      "lat": 35.16,
+      "lon": 137.05,
+      "ct64": 22,
+      "ct16": 7,
+      "ctLow": 2,
+      "ctOther": 2,
+      "mri3": 7,
+      "mri15": 10,
+      "mriLow": 1,
+      "angio": 15,
+      "spect": 9,
+      "petct": 3,
+      "imrt": 5,
+      "clinicCT": 3,
+      "clinicMRI": 6
+    },
+    {
+      "name": "知多半島",
+      "pop2020": 628495,
+      "lat": 34.89,
+      "lon": 136.94,
+      "ct64": 10,
+      "ct16": 10,
+      "ctLow": 1,
+      "ctOther": 0,
+      "mri3": 4,
+      "mri15": 9,
+      "mriLow": 0,
+      "angio": 8,
+      "spect": 6,
+      "petct": 1,
+      "imrt": 1,
+      "clinicCT": 6,
+      "clinicMRI": 5
+    },
+    {
+      "name": "西三河北部",
+      "pop2020": 484282,
+      "lat": 35.08,
+      "lon": 137.16,
+      "ct64": 11,
+      "ct16": 6,
+      "ctLow": 0,
+      "ctOther": 2,
+      "mri3": 3,
+      "mri15": 9,
+      "mriLow": 2,
+      "angio": 7,
+      "spect": 2,
+      "petct": 2,
+      "imrt": 1,
+      "clinicCT": 0,
+      "clinicMRI": 1
+    },
+    {
+      "name": "西三河南部西",
+      "pop2020": 701627,
+      "lat": 34.96,
+      "lon": 137.08,
+      "ct64": 17,
+      "ct16": 14,
+      "ctLow": 2,
+      "ctOther": 0,
+      "mri3": 4,
+      "mri15": 19,
+      "mriLow": 1,
+      "angio": 10,
+      "spect": 3,
+      "petct": 2,
+      "imrt": 4,
+      "clinicCT": 7,
+      "clinicMRI": 1
+    },
+    {
+      "name": "西三河南部東",
+      "pop2020": 427103,
+      "lat": 34.96,
+      "lon": 137.16,
+      "ct64": 9,
+      "ct16": 8,
+      "ctLow": 0,
+      "ctOther": 0,
+      "mri3": 2,
+      "mri15": 6,
+      "mriLow": 1,
+      "angio": 6,
+      "spect": 2,
+      "petct": 2,
+      "imrt": 3,
+      "clinicCT": 4,
+      "clinicMRI": 0
+    },
+    {
+      "name": "東三河北部",
+      "pop2020": 52751,
+      "lat": 35.04,
+      "lon": 137.52,
+      "ct64": 1,
+      "ct16": 2,
+      "ctLow": 0,
+      "ctOther": 0,
+      "mri3": 0,
+      "mri15": 1,
+      "mriLow": 0,
+      "angio": 1,
+      "spect": 1,
+      "petct": 0,
+      "imrt": 0,
+      "clinicCT": 0,
+      "clinicMRI": 0
+    },
+    {
+      "name": "東三河南部",
+      "pop2020": 695479,
+      "lat": 34.77,
+      "lon": 137.39,
+      "ct64": 17,
+      "ct16": 19,
+      "ctLow": 2,
+      "ctOther": 3,
+      "mri3": 6,
+      "mri15": 11,
+      "mriLow": 2,
+      "angio": 18,
+      "spect": 7,
+      "petct": 3,
+      "imrt": 4,
+      "clinicCT": 3,
+      "clinicMRI": 3
+    }
+  ],
+  "hospitals": [
+    {
+      "n": "名古屋大学医学部附属病院",
+      "region": "名古屋・尾張中部",
+      "address": "愛知県名古屋市昭和区鶴舞町65",
+      "lat": 35.156,
+      "lon": 136.935,
+      "tag": "大学・高度急性期",
+      "url": "https://www.med.nagoya-u.ac.jp/hospital/"
+    },
+    {
+      "n": "名古屋市立大学病院",
+      "region": "名古屋・尾張中部",
+      "address": "愛知県名古屋市瑞穂区瑞穂町字川澄1",
+      "lat": 35.132,
+      "lon": 136.929,
+      "tag": "2026救急災害医療センター",
+      "url": "https://w3hosp.med.nagoya-cu.ac.jp/about/kyusaitou/"
+    },
+    {
+      "n": "愛知県がんセンター",
+      "region": "名古屋・尾張中部",
+      "address": "愛知県名古屋市千種区鹿子殿1-1",
+      "lat": 35.181,
+      "lon": 136.963,
+      "tag": "2025リニアックOXRAY導入",
+      "url": "https://cancer-c.pref.aichi.jp/news_hospital/21201/"
+    },
+    {
+      "n": "藤田医科大学病院",
+      "region": "尾張東部",
+      "address": "愛知県豊明市沓掛町田楽ケ窪1番地98",
+      "lat": 35.065,
+      "lon": 137.005,
+      "tag": "大学・高度急性期",
+      "url": "https://hospital.fujita-hu.ac.jp/"
+    },
+    {
+      "n": "愛知医科大学病院",
+      "region": "尾張東部",
+      "address": "愛知県長久手市岩作雁又1-1",
+      "lat": 35.183,
+      "lon": 137.06,
+      "tag": "大学・高度急性期",
+      "url": "https://www.aichi-med-u.ac.jp/hospital/"
+    },
+    {
+      "n": "名古屋市立大学医学部附属西部医療センター",
+      "region": "名古屋・尾張中部",
+      "address": "愛知県名古屋市北区平手町1-1-1",
+      "lat": 35.207,
+      "lon": 136.887,
+      "tag": "CT・3T MRI・PET/CT・IVR-CT",
+      "url": "https://w3hosp.med.nagoya-cu.ac.jp/seibu/medical/medical-departments/radiation/"
+    },
+    {
+      "n": "知多半島総合医療センター",
+      "region": "知多半島",
+      "address": "愛知県半田市横山町192",
+      "lat": 34.91,
+      "lon": 136.93,
+      "tag": "2025開院 3T MRI×2/1.5T MRI×1",
+      "url": "https://www.chitahantogmo.or.jp/cmc/department/iryougijyutukyoku/radiation-technology/mri/"
+    },
+    {
+      "n": "安城更生病院",
+      "region": "西三河南部西",
+      "address": "愛知県安城市安城町東広畔28",
+      "lat": 34.948,
+      "lon": 137.083,
+      "tag": "西三河南部西・急性期中核",
+      "url": "https://anjokosei.jp/"
+    },
+    {
+      "n": "岡崎市民病院",
+      "region": "西三河南部東",
+      "address": "愛知県岡崎市高隆寺町字五所合3-1",
+      "lat": 34.944,
+      "lon": 137.2,
+      "tag": "西三河南部東・急性期中核",
+      "url": "https://www.okazakihospital.jp/"
+    },
+    {
+      "n": "豊田厚生病院",
+      "region": "西三河北部",
+      "address": "愛知県豊田市浄水町伊保原500-1",
+      "lat": 35.115,
+      "lon": 137.145,
+      "tag": "西三河北部・急性期中核",
+      "url": "https://www.jaaikosei.or.jp/"
+    },
+    {
+      "n": "刈谷豊田総合病院",
+      "region": "西三河南部西",
+      "address": "愛知県刈谷市住吉町5-15",
+      "lat": 34.993,
+      "lon": 137.007,
+      "tag": "西三河・急性期",
+      "url": "https://www.toyota-kai.or.jp/"
+    },
+    {
+      "n": "小牧市民病院",
+      "region": "尾張北部",
+      "address": "愛知県小牧市常普請1-20",
+      "lat": 35.285,
+      "lon": 136.917,
+      "tag": "尾張北部・急性期",
+      "url": "https://www.komakihp.gr.jp/"
+    },
+    {
+      "n": "江南厚生病院",
+      "region": "尾張北部",
+      "address": "愛知県江南市高屋町大松原137",
+      "lat": 35.344,
+      "lon": 136.871,
+      "tag": "尾張北部・がん／地域中核",
+      "url": "https://konankosei.jp/"
+    },
+    {
+      "n": "一宮西病院",
+      "region": "尾張西部",
+      "address": "愛知県一宮市開明字平1",
+      "lat": 35.305,
+      "lon": 136.774,
+      "tag": "尾張西部・急性期",
+      "url": "https://www.anzu.or.jp/ichinomiyanishi/"
+    },
+    {
+      "n": "海南病院",
+      "region": "海部",
+      "address": "愛知県弥富市前ケ須町南本田396",
+      "lat": 35.11,
+      "lon": 136.728,
+      "tag": "海部・がん拠点",
+      "url": "https://www.kainan.jaaikosei.or.jp/"
+    },
+    {
+      "n": "豊橋市民病院",
+      "region": "東三河南部",
+      "address": "愛知県豊橋市青竹町字八間西50",
+      "lat": 34.782,
+      "lon": 137.335,
+      "tag": "東三河南部・中核病院",
+      "url": "https://www.municipal-hospital.toyohashi.aichi.jp/"
+    },
+    {
+      "n": "豊川市民病院",
+      "region": "東三河南部",
+      "address": "愛知県豊川市八幡町野路23",
+      "lat": 34.846,
+      "lon": 137.344,
+      "tag": "2023マンモグラフィ更新記録",
+      "url": "https://www.toyokawa-ch-aichi.jp/"
+    },
+    {
+      "n": "蒲郡市民病院",
+      "region": "東三河南部",
+      "address": "愛知県蒲郡市平田町向田1-1",
+      "lat": 34.835,
+      "lon": 137.236,
+      "tag": "2024 3T MRI設置の報告",
+      "url": "https://www.city.gamagori.lg.jp/site/hospital/"
+    },
+    {
+      "n": "新城市民病院",
+      "region": "東三河北部",
+      "address": "愛知県新城市字北畑32-1",
+      "lat": 34.899,
+      "lon": 137.496,
+      "tag": "東三河北部・へき地アクセス",
+      "url": "https://www.city.shinshiro.lg.jp/shinoshiminbyoin/"
+    }
+  ],
+  "events": [
+    {
+      "date": "2025-04",
+      "title": "知多半島総合医療センター開院",
+      "kind": "再編",
+      "area": "知多半島",
+      "facts": "半田・常滑の経営統合。416床の中核病院。1.5T MRI×1、3.0T MRI×2を公式に公表。",
+      "url": "https://www.chitahantogmo.or.jp/cmc/department/iryougijyutukyoku/radiation-technology/mri/"
+    },
+    {
+      "date": "2025-11-11",
+      "title": "愛知県がんセンター 新型リニアック導入",
+      "kind": "導入確認",
+      "area": "名古屋・尾張中部",
+      "facts": "Oリング型OXRAYの導入を公表。既導入事例であり将来の新規受注予測ではない。",
+      "url": "https://cancer-c.pref.aichi.jp/news_hospital/21201/"
+    },
+    {
+      "date": "2026-04",
+      "title": "名市大東部医療センター 県がん診療拠点指定",
+      "kind": "機能強化",
+      "area": "名古屋・尾張中部",
+      "facts": "県のがん診療拠点病院に指定。診療科・放射線治療と地域連携の変化を確認。",
+      "url": "https://www.nagoya-cu.ac.jp/press-news/202603251400/"
+    },
+    {
+      "date": "2026-06-01",
+      "title": "名古屋市立大学病院 救急災害医療センター開棟",
+      "kind": "施設整備",
+      "area": "名古屋・尾張中部",
+      "facts": "高度急性期・救急・災害医療機能の強化。装置別の追加導入数は未確認。",
+      "url": "https://w3hosp.med.nagoya-cu.ac.jp/about/kyusaitou/"
+    },
+    {
+      "date": "2026-07",
+      "title": "愛知県 がん拠点病院一覧更新",
+      "kind": "政策",
+      "area": "全県",
+      "facts": "国・県の指定病院と診療機能、2027年度指定へ向けた体制確認。",
+      "url": "https://www.pref.aichi.jp/soshiki/kenkotaisaku/0000039438.html"
+    }
+  ],
+  "sources": [
+    {
+      "year": "2022年度（病床機能報告）",
+      "title": "愛知県 第8次医療計画 医療安全対策 表11-5-1 高度な医療機器の配置状況（病院・診療所）",
+      "url": "https://www.pref.aichi.jp/uploaded/attachment/492919.pdf#page=23"
+    },
+    {
+      "year": "2023年機器/2024年NDB",
+      "title": "愛知県 外来医療計画の推進 資料8-2 医療機器の設置・稼働状況（全国・11医療圏）",
+      "url": "https://www.pref.aichi.jp/uploaded/attachment/632483.pdf#page=12"
+    },
+    {
+      "year": "2024〜2026年度",
+      "title": "愛知県 外来医療計画 CT/MRI/PET/放射線治療/マンモ共同利用",
+      "url": "https://www.pref.aichi.jp/soshiki/iryo-keikaku/gairai-sakutei.html"
+    },
+    {
+      "year": "2026資料",
+      "title": "愛知県 外来医療計画に係る共同利用計画・稼働状況報告",
+      "url": "https://www.pref.aichi.jp/uploaded/attachment/607535.pdf"
+    },
+    {
+      "year": "2025年度",
+      "title": "愛知県 令和7年度病床機能報告",
+      "url": "https://www.pref.aichi.jp/soshiki/iryo-keikaku/byousyoukinouhoukokur7.html"
+    },
+    {
+      "year": "2026-07-10",
+      "title": "愛知県 がん診療拠点病院一覧（国・県指定）",
+      "url": "https://www.pref.aichi.jp/soshiki/kenkotaisaku/0000039438.html"
+    },
+    {
+      "year": "2026-04-01",
+      "title": "厚労省 がん診療連携拠点病院等一覧",
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/gan/gan_byoin.html"
+    },
+    {
+      "year": "2026-03-31",
+      "title": "愛知県診療放射線技師会 会員数・概要",
+      "url": "https://www.aart.or.jp/profile/aboutus.html"
+    },
+    {
+      "year": "2025-11-11",
+      "title": "愛知県がんセンター OXRAY 新規リニアック導入",
+      "url": "https://cancer-c.pref.aichi.jp/news_hospital/21201/"
+    },
+    {
+      "year": "2025〜2026",
+      "title": "知多半島総合医療センター 画像診断・MRI装置",
+      "url": "https://www.chitahantogmo.or.jp/cmc/department/iryougijyutukyoku/radiation-technology/mri/"
+    },
+    {
+      "year": "2026-06-01",
+      "title": "名市大病院 救急災害医療センター",
+      "url": "https://w3hosp.med.nagoya-cu.ac.jp/about/kyusaitou/"
+    },
+    {
+      "year": "2026-04-01",
+      "title": "名市大東部医療センター がん拠点病院指定",
+      "url": "https://www.nagoya-cu.ac.jp/press-news/202603251400/"
+    },
+    {
+      "year": "2026年度",
+      "title": "厚労省 病床機能報告 施設票・機器台数 公開データ",
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/open_data_00020.html"
+    },
+    {
+      "year": "2026年度",
+      "title": "厚生労働省 令和8年度診療報酬改定",
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000188411_00053.html"
+    },
+    {
+      "year": "2026閲覧",
+      "title": "医療機器販売業協会 JAHID 会員",
+      "url": "https://www.jahid.or.jp/about/member-introduction"
+    }
+  ]
+}
