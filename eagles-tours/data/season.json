@@ -1,7 +1,7 @@
 {
   "season": "2026-27",
   "updated_at": "2026-12-14",
-  "status": "第1節の試合結果（横浜E 31–19 相模原DB）を公式確認済み。順位情報は未取得です。",
+  "status": "一部確認待ち。最新情報は公式サイトをご確認ください",
   "source": "https://league-one.jp/match/31138",
   "standings_source": "https://league-one.jp/standings/?t1=1&year=2026",
   "standings": [],
@@ -10,15 +10,12 @@
       "for": 31,
       "against": 19,
       "verified": true,
-      "source": "https://league-one.jp/match/31138",
-      "date": "2026-12-13",
-      "opponent": "三菱重工相模原ダイナボアーズ",
-      "venue": "相模原ギオンスタジアム",
-      "kickoff": "13:40"
+      "source": "https://www.canon-eagles.jp/gameinfo/2026-2027/",
+      "source_status": "FULL TIME"
     }
   },
-  "last_checked_at": "2026-12-14T09:24+09:00",
+  "last_checked_at": "2026-12-14T09:26+09:00",
   "update_warnings": [
-    "順位情報は最新の公式表を未取得のため、順位は未表示です。"
+    "公式順位の表構造が判定できませんでした"
   ]
 }
