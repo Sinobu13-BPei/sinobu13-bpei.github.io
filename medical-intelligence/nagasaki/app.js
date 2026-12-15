@@ -32,6 +32,12 @@
     box.innerHTML = db.sources.map((x, idx) => `<article class="source-entry"><a href="${clean(x.url)}" target="_blank" rel="noopener noreferrer">[S${idx + 1}] ${clean(x.title)}</a><small>公表・参照年：${clean(x.year)} ／ ${clean(x.scope || '関連資料')}</small></article>`).join('');
   }
   sources();
+  const outlookFilter = $('outlookFilter');
+  outlookFilter?.addEventListener('change', () => {
+    document.querySelectorAll('.outlook-table tbody tr').forEach(row => {
+      row.hidden = outlookFilter.value !== 'all' && row.dataset.island !== outlookFilter.value;
+    });
+  });
 
   function areaCards() {
     const box = $('areaCards');
