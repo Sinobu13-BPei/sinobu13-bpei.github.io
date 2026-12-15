@@ -4,3 +4,52 @@
 
 /* PUBLIC FACILITY REGISTER / 2026-10-27 */
 .ndb-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:16px 0}.ndb-kpis>div{border:1px solid #c8e0e6;border-radius:13px;background:#f3fbfd;padding:13px;min-width:0}.ndb-kpis span,.ndb-kpis small{display:block;color:#466879;font-size:.77rem}.ndb-kpis span{font-weight:750}.ndb-kpis strong{display:block;font-weight:850;font-size:clamp(1.5rem,2.9vw,2.3rem);font-variant-numeric:tabular-nums;color:#0c5874}.ndb-illustration svg{width:100%;height:auto;max-height:230px;display:block;margin:12px auto}.ndb-illustration h3{margin:0}.ndb-filters{display:grid;grid-template-columns:minmax(180px,1.7fr) repeat(4,minmax(115px,1fr));gap:10px;margin:14px 0}.ndb-filters label{display:block;font-size:.75rem;font-weight:750;color:#2d5060}.ndb-filters input,.ndb-filters select{display:block;width:100%;box-sizing:border-box;border:1px solid #c9dde2;background:#fff;color:#173c4d;padding:9px;border-radius:9px;font:inherit;margin-top:5px;min-width:0}.ndb-filters input:focus-visible,.ndb-filters select:focus-visible,.ndb-list-head button:focus-visible,.ndb-page button:focus-visible{outline:3px solid #57b1cb;outline-offset:2px}.ndb-list-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:10px 0}.ndb-list-head span{font-weight:750;color:#184a5e}.ndb-list-head button,.ndb-page button{padding:9px 14px;background:#eff8fa;border:1px solid #9bcbd5;border-radius:9px;font-weight:700;color:#184f61;cursor:pointer}.ndb-page{display:flex;align-items:center;justify-content:center;gap:15px;margin:16px 0}.ndb-page button:disabled{opacity:.45;cursor:default}.ndb-result-table{min-width:920px;table-layout:auto}.ndb-result-table td,.ndb-result-table th{vertical-align:top}.ndb-result-table td:first-child{min-width:160px}.ndb-result-table td:nth-child(3){max-width:230px}.ndb-result-table td:nth-child(5){max-width:250px;font-size:.82rem}.ndb-result-table small{display:block;font-size:.7rem;color:#5a7181;margin-top:3px}.ndb-table{min-width:730px}.ndb-download{font-size:.82rem;font-weight:700}.ndb-source-note{max-width:420px;overflow-wrap:anywhere}.ndb-info{display:block;color:#4a6977;font-size:.72rem;line-height:1.5;margin-top:2px}@media(max-width:1020px){.ndb-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.ndb-filters{grid-template-columns:repeat(3,minmax(0,1fr))}.ndb-filters label:first-child{grid-column:span 2}}@media(max-width:600px){.ndb-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.ndb-kpis>div{padding:10px}.ndb-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.ndb-filters label:first-child{grid-column:span 2}.ndb-illustration svg{min-width:550px}.ndb-illustration{overflow:auto}.ndb-page{gap:7px}.ndb-page button{padding:8px}.ndb-list-head{align-items:flex-start}.ndb-kpis strong{font-size:1.5rem}}
+
+/* Compact reading layout and resilient map sizing */
+:root{--shadow:0 3px 12px rgba(13,42,62,.06)}
+html{scroll-padding-top:76px}
+.header-inner{min-height:58px;gap:12px}
+#nav{gap:12px}
+.hero-layout{min-height:0;padding:30px 0 38px;gap:3%;grid-template-columns:1.35fr .65fr}
+.hero-art{max-width:310px;justify-self:center}
+.hero h1{font-size:clamp(29px,3.6vw,49px);margin:8px 0 10px;line-height:1.28}
+.lead{line-height:1.65;margin:8px 0;font-size:15px}
+.hero-tags{margin:12px 0;gap:5px}.hero-links{gap:7px}
+.section{padding:28px 0;scroll-margin-top:68px}
+.section-raise{margin-top:-10px}
+.section-heading{gap:16px;margin-bottom:13px}
+.section-heading h2{font-size:clamp(22px,2.4vw,31px)}
+.metrics,.twocol,.panel.full{margin:10px 0;gap:10px}
+.metric,.panel,.feature{padding:15px}
+.thesis{padding:19px 23px;gap:18px;margin:10px 0}
+.notice{margin:10px 0 0;padding:10px 13px}
+.chartbox,.chartbox.tall{height:clamp(230px,29vw,340px)}
+.table-scroll{overscroll-behavior-x:contain}
+#map{height:340px;overflow:hidden;position:relative;isolation:isolate}
+#map .leaflet-pane,#map .leaflet-tile,#map .leaflet-marker-icon,#map .leaflet-marker-shadow,#map .leaflet-tile-container,#map .leaflet-zoom-box,#map .leaflet-image-layer,#map .leaflet-layer{position:absolute;left:0;top:0}
+#map .leaflet-tile{width:256px!important;height:256px!important;max-width:none!important;max-height:none!important;border:0;padding:0;margin:0}
+#map .leaflet-map-pane{z-index:400}#map .leaflet-tile-pane{z-index:200}#map .leaflet-overlay-pane{z-index:400}#map .leaflet-popup-pane{z-index:700}
+.outlook-kpis,.outlook-notes{display:grid;gap:8px;margin:10px 0}
+.outlook-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+.outlook-kpis>div,.outlook-notes article{padding:12px 14px;border:1px solid var(--border);border-radius:10px;background:#fff}
+.outlook-kpis small,.outlook-kpis span{display:block;color:var(--muted);font-size:12px}
+.outlook-kpis strong{display:block;font-size:clamp(19px,2.3vw,28px);line-height:1.4;color:#125771;font-variant-numeric:tabular-nums}
+.outlook-notes{grid-template-columns:repeat(3,minmax(0,1fr))}
+.outlook-notes b{color:#126c70}.outlook-notes p{margin:4px 0 0;font-size:13px;line-height:1.6}
+.outlook-filter{font-size:12px;font-weight:700;color:var(--muted)}
+.outlook-filter select{font:inherit;padding:6px 9px;border:1px solid var(--border);border-radius:7px;background:white;color:var(--ink)}
+.outlook-table{min-width:680px;font-variant-numeric:tabular-nums}
+.outlook-table td,.outlook-table th{padding:7px 9px;text-align:right}
+.outlook-table th:first-child{text-align:left}
+.outlook-table caption{text-align:left;color:var(--muted);font-size:12px;padding:5px 0}
+.bed-delta{color:#995322;font-weight:700}
+.mini-map{display:block;font-size:10px;font-weight:500}
+.distribution-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #168b96;outline-offset:2px}
+@media(max-width:750px){
+ .hero-layout{grid-template-columns:1fr;padding:20px 0 24px}
+ .hero-art{display:none}.section{padding:20px 0}
+ .section-heading{margin-bottom:10px}.metric,.panel,.feature{padding:12px}
+ .thesis{padding:14px;gap:8px}.outlook-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .outlook-notes{grid-template-columns:1fr}#map{height:280px}
+}
