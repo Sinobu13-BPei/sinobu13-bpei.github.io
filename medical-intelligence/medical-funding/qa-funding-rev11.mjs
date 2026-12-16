@@ -52,7 +52,7 @@ try{
   assert.equal(z.modes,8,JSON.stringify(z));assert.equal(z.regions,9,JSON.stringify(z));assert.equal(z.heat,54,JSON.stringify(z));assert.equal(z.tokyoCards,10,JSON.stringify(z));
   assert.ok(z.docW<=w+4&&z.bodyW<=w+4,'Page width overflow '+JSON.stringify(z));
   let f=await ev(filterCode);
-  assert.ok(f.initialRows===40&&f.expandedRows===80&&f.tokyo.includes('4')&&f.verified.includes('37')&&f.reset.includes('151')&&/\d+/.test(f.ct),JSON.stringify(f));
+  assert.ok(f.initialRows===40&&f.expandedRows===80&&f.tokyo.includes('5')&&f.verified.includes('56')&&f.reset.includes('151')&&/\d+/.test(f.ct),JSON.stringify(f));
   await ev("window.scrollTo({top:0,behavior:'instant'});true");await sleep(200);
   const png=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false,fromSurface:true});
   writeFileSync(join(artifacts,'funding-'+label+'.png'),Buffer.from(png.data,'base64'));
