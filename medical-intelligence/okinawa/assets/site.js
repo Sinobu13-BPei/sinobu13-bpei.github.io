@@ -29,7 +29,7 @@ var hospitals=[
 ["宮古","沖縄県立宮古病院","離島の急性期・地域搬送","A","https://miyakoweb.hosp.pref.okinawa.jp/"],
 ["宮古","宮古島徳洲会病院","急性期・在宅との接続","B","https://www.miyatoku.jp/"],
 ["八重山","沖縄県立八重山病院","離島中核・救急・医師確保","A","https://yaeyamaweb.hosp.pref.okinawa.jp/"],
-["八重山","かりゆし病院","回復期・慢性期と地域連携","B","https://www.kariyushi-hp.com/]
+["八重山","かりゆし病院","回復期・慢性期と地域連携","B","https://www.kariyushi-hp.com/"]
 ];
 $("hospitalRows").innerHTML=hospitals.map(function(x){return '<tr class="facrow" data-region="'+x[0]+'"><th>'+x[0]+'</th><td><a href="'+x[4]+'" target="_blank" rel="noopener">'+x[1]+'</a></td><td>'+x[2]+'</td><td><span class="label">'+x[3]+'</span></td><td><a href="'+gs(x[1])+'" target="_blank" rel="noopener">Googleマップ ↗</a></td></tr>'}).join("");
 document.querySelectorAll("[data-hospital-filter]").forEach(function(b){b.addEventListener("click",function(){var t=this.dataset.hospitalFilter;document.querySelectorAll("[data-hospital-filter]").forEach(function(z){z.setAttribute("aria-pressed",String(z===b))});document.querySelectorAll(".facrow").forEach(function(r){r.classList.toggle("hide",t!=="all"&&r.dataset.region!==t)})})});
@@ -62,7 +62,8 @@ var sources=[
 ["S15 地理院地図","https://maps.gsi.go.jp/"],
 ["S16 厚生労働省 2040年に向けた地域医療構想","https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000080850_00019.html"],
 ["S17 沖縄県 令和7年国勢調査確報値・最新推計人口","https://www.pref.okinawa.lg.jp/toukeika/estimates/estimates_suikei.html"],
-["S18 沖縄県 令和6年医師統計・圏域別主たる診療科","https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/039/874/r6sansi.pdf"]
+["S18 沖縄県 令和6年医師統計・圏域別主たる診療科","https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/039/874/r6sansi.pdf"],
+["S19 沖縄県 令和8年度地区医療提供体制協議会・次回開催予定","https://www.pref.okinawa.lg.jp/iryokenko/iryo/1005280/1026431/1041334.html"]
 ];
 $("sourceLinks").innerHTML=sources.map(function(s){return '<a target="_blank" rel="noopener" href="'+s[1]+'">'+s[0]+' ↗</a>'}).join("");
 })();
