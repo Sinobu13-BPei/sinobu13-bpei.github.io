@@ -29,7 +29,7 @@ var hospitals=[
 ["宮古","沖縄県立宮古病院","離島の急性期・地域搬送","A","https://miyakoweb.hosp.pref.okinawa.jp/"],
 ["宮古","宮古島徳洲会病院","急性期・在宅との接続","B","https://www.miyatoku.jp/"],
 ["八重山","沖縄県立八重山病院","離島中核・救急・医師確保","A","https://yaeyamaweb.hosp.pref.okinawa.jp/"],
-["八重山","かりゆし病院","回復期・慢性期と地域連携","B","https://www.google.com/search?q="+encodeURIComponent("かりゆし病院 石垣 公式")]
+["八重山","かりゆし病院","回復期・慢性期と地域連携","B","https://www.kariyushi-hp.com/]
 ];
 $("hospitalRows").innerHTML=hospitals.map(function(x){return '<tr class="facrow" data-region="'+x[0]+'"><th>'+x[0]+'</th><td><a href="'+x[4]+'" target="_blank" rel="noopener">'+x[1]+'</a></td><td>'+x[2]+'</td><td><span class="label">'+x[3]+'</span></td><td><a href="'+gs(x[1])+'" target="_blank" rel="noopener">Googleマップ ↗</a></td></tr>'}).join("");
 document.querySelectorAll("[data-hospital-filter]").forEach(function(b){b.addEventListener("click",function(){var t=this.dataset.hospitalFilter;document.querySelectorAll("[data-hospital-filter]").forEach(function(z){z.setAttribute("aria-pressed",String(z===b))});document.querySelectorAll(".facrow").forEach(function(r){r.classList.toggle("hide",t!=="all"&&r.dataset.region!==t)})})});
@@ -45,14 +45,14 @@ var devices=[
 ];
 $("deviceCards").innerHTML=devices.map(function(x){return '<article class="card"><h3>'+x[0]+'</h3><div class="note"><b>'+x[1]+'</b></div><p>'+x[2]+'</p></article>'}).join("");
 var sources=[
-["S1 沖縄県 推計人口（2026年9月）","https://www.pref.okinawa.lg.jp/toukeika/estimates/estimates_suikei.html"],
+["S1 沖縄県 推計人口（2026年11月1日・国勢調査確報値基準）","https://www.pref.okinawa.lg.jp/toukeika/estimates/estimates_suikei.html"],
 ["S2 沖縄県 第8次医療計画","https://www.pref.okinawa.lg.jp/iryokenko/iryo/1005807/1005824/1028660.html"],
 ["S3 沖縄県 病床機能報告・2025年7月病床","https://www.pref.okinawa.lg.jp/iryokenko/iryo/1005807/1005832.html"],
 ["S4 北部医療組合 新病院情報","https://okinawahokubuiryo.jp/new-hospital-information"],
 ["S5 沖縄県 2026年度医療提供体制協議会","https://www.pref.okinawa.lg.jp/iryokenko/iryo/1005280/1029225/1040738.html"],
 ["S6 2020年国勢調査人口（二次医療圏概況は提供の「医療需給総覧」2026版p.4と照合）","https://www.pref.okinawa.lg.jp/iryokenko/iryo/1005807/1005824/1028660.html"],
 ["S7 琉球大学病院 2025年西普天間移転","https://www.hosp.u-ryukyu.ac.jp/about/greeting.html"],
-["S8 沖縄県 2024年医療施設調査","https://www.pref.okinawa.lg.jp/kensei/tokei/1016416/1016421/1022665/1039873/1039875.html"],
+["S8 沖縄県 2024年医療施設調査（91病院・940一般診療所・600歯科診療所）","https://www.pref.okinawa.lg.jp/kensei/tokei/1016416/1016421/1022665/1039873/1039875.html"],
 ["S9 厚生労働省 病床機能報告オープンデータ","https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/open_data_00020.html"],
 ["S10 沖縄県医師会・地区医師会一覧","https://www.okinawa.med.or.jp/about/toiawase/"],
 ["S11 沖縄県産婦人科医会・医療機関一覧","https://okinawa-og.com/hospital-list/"],
@@ -60,9 +60,11 @@ var sources=[
 ["S13 沖縄メディコ・会社概要","https://okinawa-medico.com/company/"],
 ["S14 南西医療器・会社概要","https://www.swm-i.co.jp/company/"],
 ["S15 地理院地図","https://maps.gsi.go.jp/"],
-["S16 厚生労働省 2040年に向けた地域医療構想","https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000080850_00019.html"]
+["S16 厚生労働省 2040年に向けた地域医療構想","https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000080850_00019.html"],
+["S17 沖縄県 令和7年国勢調査確報値・最新推計人口","https://www.pref.okinawa.lg.jp/toukeika/estimates/estimates_suikei.html"],
+["S18 沖縄県 令和6年医師統計・圏域別主たる診療科","https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/039/874/r6sansi.pdf"]
 ];
-$("sourceLinks").innerHTML='<h3>公式出典</h3>'+sources.map(function(s){return '<a target="_blank" rel="noopener" href="'+s[1]+'">'+s[0]+' ↗</a>'}).join("");
+$("sourceLinks").innerHTML=sources.map(function(s){return '<a target="_blank" rel="noopener" href="'+s[1]+'">'+s[0]+' ↗</a>'}).join("");
 })();
 
 
@@ -121,7 +123,7 @@ if(el("hospitalRows"))Array.from(el("hospitalRows").querySelectorAll("tr")).forE
  if(col&&a){const v=geoFor(a);const b=document.createElement("a");b.href=pt?"https://maps.gsi.go.jp/#15/"+pt[0]+"/"+pt[1]+"/":"https://maps.gsi.go.jp/#15/"+v.lat+"/"+v.lon+"/";b.target="_blank";b.rel="noopener";b.textContent=pt?"｜地理院地図（施設地点）":"｜地理院地図（圏域中心参考）";col.appendChild(b)}
 });
 const sources=[
-["N1 沖縄県・2025年国勢調査速報","https://www.pref.okinawa.lg.jp/toukeika/pc/2025/R07kokutyou.html"],
+["N1 沖縄県・令和7年国勢調査確報人口と推計","https://www.pref.okinawa.lg.jp/toukeika/estimates/estimates_suikei.html"],
 ["N2 沖縄県・社人研2023年推計と高齢者保健計画","https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/007/235/00_gaiyou.pdf"],
 ["N3 沖縄2024年高齢化率24.2%・人口推計二次集計","https://opengov.jp/population/estimates/okinawa/"],
 ["N4 鹿児島県・2024年高齢化率34.2%と全国29.3%","https://www.pref.kagoshima.jp/ab13/kenko-fukushi/koreisya/koreika/kagoshimakennnokoureisyanogennzyounituite.html"],
