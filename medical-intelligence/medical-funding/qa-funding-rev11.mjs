@@ -10,7 +10,7 @@ import {createServer} from 'node:http';
 const dir=dirname(fileURLToPath(import.meta.url)),root=resolve(dir,'../..'),html=readFileSync(join(dir,'index.html'),'utf8');
 const scripts=[...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
 assert.equal(scripts.length,4);
-const raw=scripts[0],db=JSON.parse(raw.slice(9,raw.indexOf(';const AGENCY_CONTACTS=')));
+const raw=scripts[0],db=new Function(raw+';return DB;')();
 assert.equal(db.programs.length,151);assert.equal(db.prefectures.length,47);
 assert.equal(new Set(db.programs.map(x=>x.ID)).size,151);
 for(const x of scripts)new Function(x);
