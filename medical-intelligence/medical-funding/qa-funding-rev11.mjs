@@ -11,15 +11,19 @@ const dir=dirname(fileURLToPath(import.meta.url)),root=resolve(dir,'../..'),html
 const scripts=[...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
 assert.equal(scripts.length,4);
 const raw=scripts[0],db=new Function(raw+';return DB;')();
-assert.equal(db.programs.length,151);assert.equal(db.prefectures.length,47);
-assert.equal(new Set(db.programs.map(x=>x.ID)).size,151);
+const expectedCount=db.rowCounts['総計'],expectedVerified=db.programs.filter(r=>/^[PV]/.test(r.ID)).length,expectedTokyo=db.programs.filter(r=>r['都道府県']==='東京都').length;
+assert.ok(Number.isInteger(expectedCount)&&expectedCount>=153,'Keep prior funding records');
+assert.equal(db.programs.length,expectedCount);assert.equal(db.prefectures.length,47);
+assert.equal(new Set(db.programs.map(x=>x.ID)).size,expectedCount);
+for(const id of ['R089','R090','P105']){const r=db.programs.find(x=>x.ID===id);assert.equal(r['上限額（万円）'],null,id);assert.equal(r['補助対象経費の基準額（万円）'],1650,id);}
+assert.equal(db.programs.find(x=>x.ID==='P105')['申請期限'],'2026-05-08');
 for(const x of scripts)new Function(x);
 const body=html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g,'');
 const ids=[...body.matchAll(/\bid=["']([^"']+)["']/g)].map(x=>x[1]);
 assert.equal(ids.length,new Set(ids).size,'Static ID duplication');
 for(const ref of body.matchAll(/href="#([^"]+)"/g))assert.ok(ids.includes(ref[1]),'Missing anchor '+ref[1]);
 assert.ok(html.includes('funding-ui-rev11.css?v=20261113b'));
-console.log('FUNDING REV15 STATIC QA PASS: 151 unique records / 47 prefectures / links and JavaScript.');
+console.log('FUNDING STATIC QA PASS: '+expectedCount+' unique records / 47 prefectures / links and JavaScript.');
 if(!process.argv.includes('--browser'))process.exit(0);
 const sleep=n=>new Promise(ok=>setTimeout(ok,n)),artifacts=join(dir,'qa-artifacts');
 mkdirSync(artifacts,{recursive:true});
@@ -52,7 +56,9 @@ try{
   assert.equal(z.modes,8,JSON.stringify(z));assert.equal(z.regions,9,JSON.stringify(z));assert.equal(z.heat,54,JSON.stringify(z));assert.equal(z.tokyoCards,10,JSON.stringify(z));
   assert.ok(z.docW<=w+4&&z.bodyW<=w+4,'Page width overflow '+JSON.stringify(z));
   let f=await ev(filterCode);
-  assert.ok(f.initialRows===40&&f.expandedRows===80&&f.tokyo.includes('5')&&f.verified.includes('56')&&f.reset.includes('151')&&/\d+/.test(f.ct),JSON.stringify(f));
+  assert.ok(f.initialRows===40&&f.expandedRows===80&&f.tokyo===`検索結果 ${expectedTokyo}件`&&f.verified===`検索結果 ${expectedVerified}件`&&f.reset===`検索結果 ${expectedCount}件`&&/\d+/.test(f.ct),JSON.stringify(f));
+  let amount=await ev(`(async()=>{const by=id=>document.getElementById(id),k=by('keyword');k.value='R089';k.dispatchEvent(new Event('input',{bubbles:true}));const sort=by('sortFilter');sort.value='amount';sort.dispatchEvent(new Event('change',{bubbles:true}));const desktop=by('tableBody').textContent.includes('基準額：1,650 万円'),mobile=by('mobileResults').textContent.includes('基準額：1,650 万円');let blob;const url=URL.createObjectURL,click=HTMLAnchorElement.prototype.click;try{URL.createObjectURL=v=>{blob=v;return url.call(URL,v)};HTMLAnchorElement.prototype.click=function(){};by('exportCsv').click();return {desktop,mobile,csv:blob?await blob.text():''};}finally{URL.createObjectURL=url;HTMLAnchorElement.prototype.click=click;by('resetFilters').click();}})()`);
+  assert.ok(amount.desktop&&amount.mobile&&amount.csv.includes('"上限額（万円）","補助対象経費の基準額（万円）"')&&amount.csv.includes('"1/2","","1650"'),'Cost basis must stay outside the grant ceiling');
   await ev("window.scrollTo({top:0,behavior:'instant'});true");await sleep(200);
   const png=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false,fromSurface:true});
   writeFileSync(join(artifacts,'funding-'+label+'.png'),Buffer.from(png.data,'base64'));
