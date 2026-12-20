@@ -1055,7 +1055,7 @@ const map=v=>"https://www.google.com/maps/search/?api=1&query="+encodeURICompone
 const route=v=>"https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(places[v]?.[1]||v);
 let live={scores:{},standings:[],updated_at:"2026-11-14",status:"初期データ（結果・順位は公式サイトをご確認ください）"}, mode="all";
 // Explicit official finals stay visible even if the automatic feed is empty or offline.
-const confirmedResults={"1":{for:31,against:19,verified:true,url:"https://league-one.jp/match/31138"}};
+const confirmedResults={"1":{for:31,against:19,verified:true,url:"https://league-one.jp/match/31138"},"2":{for:13,against:29,verified:true,url:"https://league-one.jp/match/31143"}};
 function result(g){
  const key=String(g.round), ok=p=>p&&p.verified===true&&Number.isInteger(p.for)&&Number.isInteger(p.against)&&p.for>=0&&p.against>=0;
  const got=live.scores?.[key], p=ok(got)?got:confirmedResults[key];
@@ -1121,7 +1121,7 @@ $("standings").innerHTML=S.length?S.map(x=>
   '<tr'+(String(x.team).includes("横浜")?' style="background:#fff0ed;font-weight:800"':'')+'><td>'+esc(x.rank)+'</td><td>'+esc(x.team)+'</td><td>'+esc(x.played)+'</td><td>'+esc(x.points)+'</td><td>'+esc(x.wins)+'</td><td>'+esc(x.draws)+'</td><td>'+esc(x.losses)+'</td></tr>'
 ).join(""):'<tr><td colspan="7">順位表は未取得です。公式順位表リンクをご覧ください。</td></tr>';
 $("rankCount").textContent=S.find(x=>String(x.team).includes("横浜"))?.rank||"—";chart();
-$("dataStatus").textContent="第1節：公式確定 ／ 結果・順位の自動更新："+(live.updated_at||"未確認")+" ／ "+(live.status||"公式の最新情報をご確認ください")+(live.last_checked_at?"（自動照会："+live.last_checked_at+"）":"");
+$("dataStatus").textContent="第1・2節：公式確定 ／ 結果・順位の自動更新："+(live.updated_at||"未確認")+" ／ "+(live.status||"公式の最新情報をご確認ください")+(live.last_checked_at?"（自動照会："+live.last_checked_at+"）":"");
 const now=Date.now();
 const n=F.find(g=>!result(g)&&new Date(g.date.replaceAll("/","-")+"T23:59:59+09:00").getTime()>=now);
 if(n){
@@ -1675,5 +1675,5 @@ fetch("./data/history5.json?v="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok
  if(data&&Array.isArray(data.seasons)&&data.seasons.length===5){historyFiveData=data;refreshHistory5();}
 }).catch(()=>{$("history5Status").textContent="シーズン別の公式集計のみ表示しています。試合別データを取得できなかったため、月別等は未表示です。";});
 
-fetch("./data/season.json?v="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("HTTP"+r.status);return r.json()}).then(d=>{if(d&&typeof d==="object"&&d.scores){live=d;draw();renderLivePanel();calendar()}}).catch(()=>{$("dataStatus").textContent="第1節：リーグワン公式確定。その他の試合・順位は公式サイトをご確認ください（自動更新データ未接続）"});
+fetch("./data/season.json?v="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("HTTP"+r.status);return r.json()}).then(d=>{if(d&&typeof d==="object"&&d.scores){live=d;draw();renderLivePanel();calendar()}}).catch(()=>{$("dataStatus").textContent="第1・2節：リーグワン公式確定。その他の試合・順位は公式サイトをご確認ください（自動更新データ未接続）"});
 </script></body></html>

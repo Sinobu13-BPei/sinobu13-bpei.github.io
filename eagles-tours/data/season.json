@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "updated_at": "2026-12-14",
+  "updated_at": "2026-12-20",
   "status": "一部確認待ち。最新情報は公式サイトをご確認ください",
   "source": "https://league-one.jp/match/31138",
   "standings_source": "https://league-one.jp/standings/?t1=1&year=2026",
@@ -11,6 +11,13 @@
       "against": 19,
       "verified": true,
       "source": "https://www.canon-eagles.jp/gameinfo/2026-2027/",
+      "source_status": "FULL TIME"
+    },
+    "2": {
+      "for": 13,
+      "against": 29,
+      "verified": true,
+      "source": "https://league-one.jp/match/31143",
       "source_status": "FULL TIME"
     }
   },
