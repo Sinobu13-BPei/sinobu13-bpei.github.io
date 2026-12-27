@@ -904,8 +904,8 @@ main section{padding-top:16px}
 <div class="card" id="nextGame">試合情報を読み込み中</div></section>
 <section id="practice" class="practice-updated">
 <h2>練習試合｜次の予定と過去の結果</h2><p class="sub">公式リーグ戦とは別の記録です。12月4日の浦安戦は公式結果を反映しました。終了試合は月別に折りたたんで保存しています。</p>
-<article class="card practice-upcoming"><span class="chip">次の練習試合（有料会員限定観戦）</span><strong>12月26日（土）13:00</strong><h3>横浜キヤノンイーグルス vs 栃木ホンダヒート</h3><p>キヤノンスポーツパーク（CSP）／観戦はサポーターズクラブのゴールド会員・ゴールドユース会員限定。申込詳細は公式案内でご確認ください。</p><div class="links"><a href="https://www.canon-eagles.jp/news/info/20261127.html" target="_blank" rel="noopener">観戦条件・公式案内 ↗</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%AD%E3%83%A4%E3%83%8E%E3%83%B3%E3%82%B9%E3%83%9D%E3%83%BC%E3%83%84%E3%83%91%E3%83%BC%E3%82%AF" target="_blank" rel="noopener">Googleマップ ↗</a></div></article>
-<details class="practice-fold" id="december-results"><summary>12月の練習試合結果 <b>1戦1敗（12/4時点）</b><span class="fold-label">詳細を見る ▼</span></summary><div class="practice-results"><div><time>12/04</time><span>浦安D-Rocks</span><b><span class="result-face" aria-hidden="true">😢</span> 敗戦 31–82</b><a href="https://www.canon-eagles.jp/gameinfo/2026-2027/practice-match/20261204.html" target="_blank" rel="noopener">公式結果 ↗</a><small>浦安Dパーク／13:00 KO</small></div></div><p class="fine">得点は横浜E–相手の順。12月26日の栃木ホンダヒート戦は開催予定です。</p></details>
+<article class="card practice-upcoming"><span class="chip">練習試合：中止</span><strong>12月26日（土）13:00</strong><h3>横浜キヤノンイーグルス vs 栃木ホンダヒート</h3><p>キヤノンスポーツパーク（CSP）で予定されていた練習試合・ゴールド／ゴールドユース会員限定イベントは中止。公式リーグ戦の成績には含みません。</p><div class="links"><a href="https://www.canon-eagles.jp/news/info/20261222.html" target="_blank" rel="noopener">公式中止案内 ↗</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%AD%E3%83%A4%E3%83%8E%E3%83%B3%E3%82%B9%E3%83%9D%E3%83%BC%E3%83%84%E3%83%91%E3%83%BC%E3%82%AF" target="_blank" rel="noopener">Googleマップ ↗</a></div></article>
+<details class="practice-fold" id="december-results"><summary>12月の練習試合結果 <b>1戦1敗（12/4時点）</b><span class="fold-label">詳細を見る ▼</span></summary><div class="practice-results"><div><time>12/04</time><span>浦安D-Rocks</span><b><span class="result-face" aria-hidden="true">😢</span> 敗戦 31–82</b><a href="https://www.canon-eagles.jp/gameinfo/2026-2027/practice-match/20261204.html" target="_blank" rel="noopener">公式結果 ↗</a><small>浦安Dパーク／13:00 KO</small></div></div><p class="fine">得点は横浜E–相手の順。12月26日の栃木ホンダヒート練習試合は中止（集計対象外）。</p></details>
 <details class="practice-fold" id="november-results"><summary>11月の練習試合結果 <b>3戦3勝</b><span class="fold-label">詳細を見る ▼</span></summary><div class="practice-results">
 <div><time>11/14</time><span>リコーブラックラムズ東京</span><b><span class="result-face" aria-hidden="true">😊</span> 勝利 36–29</b><a href="https://www.canon-eagles.jp/gameinfo/2026-2027/" target="_blank" rel="noopener">公式結果 ↗</a><small>リコー総合グラウンド</small></div>
 <div><time>11/21</time><span>クボタスピアーズ船橋・東京ベイ</span><b><span class="result-face" aria-hidden="true">😊</span> 勝利 43–26</b><a href="https://www.canon-eagles.jp/gameinfo/2026-2027/practice-match/20261121.html" target="_blank" rel="noopener">公式結果 ↗</a><small>クボタ船橋グラウンド</small></div>
@@ -1055,7 +1055,7 @@ const map=v=>"https://www.google.com/maps/search/?api=1&query="+encodeURICompone
 const route=v=>"https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(places[v]?.[1]||v);
 let live={scores:{},standings:[],updated_at:"2026-11-14",status:"初期データ（結果・順位は公式サイトをご確認ください）"}, mode="all";
 // Explicit official finals stay visible even if the automatic feed is empty or offline.
-const confirmedResults={"1":{for:31,against:19,verified:true,url:"https://league-one.jp/match/31138"},"2":{for:13,against:29,verified:true,url:"https://league-one.jp/match/31143"}};
+const confirmedResults={"1":{for:31,against:19,verified:true,url:"https://league-one.jp/match/31138"},"2":{for:13,against:29,verified:true,url:"https://league-one.jp/match/31143"},"3":{for:28,against:31,verified:true,url:"https://league-one.jp/match/31150"}};
 function result(g){
  const key=String(g.round), ok=p=>p&&p.verified===true&&Number.isInteger(p.for)&&Number.isInteger(p.against)&&p.for>=0&&p.against>=0;
  const got=live.scores?.[key], p=ok(got)?got:confirmedResults[key];
@@ -1121,11 +1121,12 @@ $("standings").innerHTML=S.length?S.map(x=>
   '<tr'+(String(x.team).includes("横浜")?' style="background:#fff0ed;font-weight:800"':'')+'><td>'+esc(x.rank)+'</td><td>'+esc(x.team)+'</td><td>'+esc(x.played)+'</td><td>'+esc(x.points)+'</td><td>'+esc(x.wins)+'</td><td>'+esc(x.draws)+'</td><td>'+esc(x.losses)+'</td></tr>'
 ).join(""):'<tr><td colspan="7">順位表は未取得です。公式順位表リンクをご覧ください。</td></tr>';
 $("rankCount").textContent=S.find(x=>String(x.team).includes("横浜"))?.rank||"—";chart();
-$("dataStatus").textContent="第1・2節：公式確定 ／ 結果・順位の自動更新："+(live.updated_at||"未確認")+" ／ "+(live.status||"公式の最新情報をご確認ください")+(live.last_checked_at?"（自動照会："+live.last_checked_at+"）":"");
+$("dataStatus").textContent="第1～3節：公式確定 ／ 結果・順位の自動更新："+(live.updated_at||"未確認")+" ／ "+(live.status||"公式の最新情報をご確認ください")+(live.last_checked_at?"（自動照会："+live.last_checked_at+"）":"");
 const now=Date.now();
 const n=F.find(g=>!result(g)&&new Date(g.date.replaceAll("/","-")+"T23:59:59+09:00").getTime()>=now);
 if(n){
- $("nextGame").innerHTML='<span class="chip">'+(n.kind==="H"?"ホストゲーム":"ビジターゲーム")+'</span><h3 style="font-size:24px;color:#9e0000;margin:8px 0">'+n.date+' '+n.time+' キックオフ</h3><b>vs '+esc(n.opp)+'</b><p>'+esc(n.venue)+'</p><p>🏉 '+esc(M[n.round-1])+'</p><div class="links"><a href="'+map(n.venue)+'" target="_blank" rel="noopener">会場アクセス</a><a href="https://www.canon-eagles.jp/tickets/" target="_blank" rel="noopener">公式チケット</a></div>';
+ const event4=n.round===4?'<p><b>当日の楽しみ：</b>先着5,000名にビッグT、崎陽軒の応援弁当、新春ふるさとグルメ。入場：ゴールド・ゴールドユース12:10／レギュラー・ユース12:20／一般12:30。試合終了16:10予定。</p><p><a href="https://www.canon-eagles.jp/lp/game/20270109.html" target="_blank" rel="noopener noreferrer">1/9公式イベント・当日案内 ↗</a></p>':"";
+ $("nextGame").innerHTML='<span class="chip">'+(n.kind==="H"?"ホストゲーム":"ビジターゲーム")+'</span><h3 style="font-size:24px;color:#9e0000;margin:8px 0">'+n.date+' '+n.time+' キックオフ</h3><b>vs '+esc(n.opp)+'</b><p>'+esc(n.venue)+'</p><p>🏉 '+esc(M[n.round-1])+'</p>'+event4+'<div class="links"><a href="'+map(n.venue)+'" target="_blank" rel="noopener">会場アクセス</a><a href="https://www.canon-eagles.jp/tickets/" target="_blank" rel="noopener">公式チケット</a></div>';
 }else{
  $("nextGame").innerHTML='<h3 style="color:#980000">2026–27リーグ戦、全18試合の日程が終了しました</h3><p>今シーズンも素敵なラグビーをありがとう！プレーオフ情報や次のシーズンのお知らせはクラブ公式サイトをチェックしよう。</p><div class="links"><a href="https://www.canon-eagles.jp/" target="_blank" rel="noopener">クラブ公式サイト</a></div>';
 }
@@ -1422,7 +1423,7 @@ const morePre=[
 {date:"2026/11/21",opp:"クボタスピアーズ船橋・東京ベイ",venue:"クボタ船橋グラウンド",a:43,b:26},
 {date:"2026/11/28",opp:"三菱重工相模原ダイナボアーズ",venue:"キヤノン スポーツパーク",a:52,b:49},
 {date:"2026/12/04",opp:"浦安D-Rocks",venue:"浦安Dパーク",time:"13:00",a:31,b:82,url:"https://www.canon-eagles.jp/gameinfo/2026-2027/practice-match/20261204.html"},
-{date:"2026/12/26",opp:"栃木ホンダヒート",venue:"キヤノン スポーツパーク",time:"13:00"}
+{date:"2026/12/26",opp:"栃木ホンダヒート",venue:"キヤノン スポーツパーク",time:"13:00",cancelled:true,url:"https://www.canon-eagles.jp/news/info/20261222.html"}
 ];
 // Always open the calendar at the current month in Japan, without showing stale prior-month defaults.
 const todayTokyo=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
@@ -1477,9 +1478,12 @@ function calendarMatchCard(g,isPractice=false){
  const matchHref=isPractice?"#practice":"#round-"+g.round;
  const outcome=p?(p.a>p.b?"勝利":p.a<p.b?"敗戦":"引き分け"):null;
  const outcomeClass=outcome==="勝利"?"won":outcome==="敗戦"?"lost":"drawn";
- const cls="calfixture calendar-rugby-match"+(isPractice?" pre":g.kind==="A"?" away":"")+(p?" is-finished "+outcomeClass:" is-upcoming");
+ const cls="calfixture calendar-rugby-match"+(isPractice?" pre":g.kind==="A"?" away":"")+(g.cancelled?" is-cancelled":p?" is-finished "+outcomeClass:" is-upcoming");
  const fullName=esc(g.opp),short=esc(opponent);
  const fixtureName='<a class="calendar-rugby-opponent" href="'+matchHref+'" title="'+fullName+'">'+short+'</a>';
+ if(g.cancelled){
+  return '<div class="'+cls+'" role="group" aria-label="'+esc(g.opp+" 練習試合中止")+'">'+fixtureName+'<a class="calendar-rugby-result" href="'+esc(g.url)+'" target="_blank" rel="noopener noreferrer">中止・公式案内 ↗</a></div>';
+ }
  if(p){
   const label=esc(g.opp+" "+outcome+" "+p.a+"対"+p.b+"（横浜イーグルス－対戦相手）");
   return '<div class="'+cls+'" role="group" aria-label="'+label+'">'+fixtureName+
@@ -1503,7 +1507,7 @@ function calendarMonthlyAgenda(){
   const dt=Number(g.date.slice(8,10))+"日（"+dayNames[date.getDay()]+"）";
   const label=g.isPractice?"練習試合":"リーグ戦 第"+g.round+"節";
   const fixtureResult=g.isPractice?(Number.isFinite(g.a)&&Number.isFinite(g.b)?true:false):!!result(g);
-  return '<div class="mobile-agenda-event"><div class="mobile-agenda-date"><time datetime="'+g.date.replaceAll("/","-")+'">'+dt+'</time><small>'+label+'</small></div>'+card+'<span class="mobile-agenda-status">'+(fixtureResult?"結果確定":"日程・会場は公式発表を確認")+'</span></div>';
+  return '<div class="mobile-agenda-event"><div class="mobile-agenda-date"><time datetime="'+g.date.replaceAll("/","-")+'">'+dt+'</time><small>'+label+'</small></div>'+card+'<span class="mobile-agenda-status">'+(g.cancelled?"中止・集計対象外":fixtureResult?"結果確定":"日程・会場は公式発表を確認")+'</span></div>';
  }).join("");
  $("calendarMobileAgenda").innerHTML=html||'<p class="mobile-agenda-empty">この月のラグビー試合は登録されていません。<br>祝日・医学会は「月間カレンダー・学会も見る」で確認できます。</p>';
 }
@@ -1539,7 +1543,7 @@ function calendar(){
  visibleMeetings,
  restMeetings
  ].join("");
- html+='<div class="calday '+(dow===0?"sun":dow===6?"sat":"")+(official.length||practice.length||historic.length?" has-rugby":"")+(isTodayTokyo?" is-today":"")+'" aria-label="'+shownMonth+"月"+day+"日"+(official.length||practice.length?" ラグビーの試合あり":"")+'"><div class="daynum">'+day+(isTodayTokyo?'<span class="cal-today-word">今日</span>':"")+'</div>'+items+'</div>';
+ html+='<div class="calday '+(dow===0?"sun":dow===6?"sat":"")+(official.length||practice.length||historic.length?" has-rugby":"")+(isTodayTokyo?" is-today":"")+'" aria-label="'+shownMonth+"月"+day+"日"+(official.length||practice.some(g=>!g.cancelled)?" ラグビーの試合あり":practice.some(g=>g.cancelled)?" 練習試合中止":"")+'"><div class="daynum">'+day+(isTodayTokyo?'<span class="cal-today-word">今日</span>':"")+'</div>'+items+'</div>';
  }
   $("calendarGrid").innerHTML=html;
  calendarMonthlyAgenda();
@@ -1675,5 +1679,5 @@ fetch("./data/history5.json?v="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok
  if(data&&Array.isArray(data.seasons)&&data.seasons.length===5){historyFiveData=data;refreshHistory5();}
 }).catch(()=>{$("history5Status").textContent="シーズン別の公式集計のみ表示しています。試合別データを取得できなかったため、月別等は未表示です。";});
 
-fetch("./data/season.json?v="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("HTTP"+r.status);return r.json()}).then(d=>{if(d&&typeof d==="object"&&d.scores){live=d;draw();renderLivePanel();calendar()}}).catch(()=>{$("dataStatus").textContent="第1・2節：リーグワン公式確定。その他の試合・順位は公式サイトをご確認ください（自動更新データ未接続）"});
+fetch("./data/season.json?v="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("HTTP"+r.status);return r.json()}).then(d=>{if(d&&typeof d==="object"&&d.scores){live=d;draw();renderLivePanel();calendar()}}).catch(()=>{$("dataStatus").textContent="第1～3節：リーグワン公式確定。その他の試合・順位は公式サイトをご確認ください（自動更新データ未接続）"});
 </script></body></html>
