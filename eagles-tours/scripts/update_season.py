@@ -14,7 +14,7 @@ from bs4 import BeautifulSoup
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "season.json"
 RESULTS = "https://www.canon-eagles.jp/gameinfo/2026-2027/"
-STANDINGS = "https://league-one.jp/standings/?t1=1&year=2026"
+STANDINGS = "https://league-one.jp/standings/?t1=0&year=2026"
 JST = datetime.timezone(datetime.timedelta(hours=9))
 UA = {"User-Agent": "Mozilla/5.0 (EaglesFanTours/1.0; weekly results checker)"}
 
@@ -91,13 +91,19 @@ def official_scores(page):
     return verified
 
 def standings(page):
-    for table in page.select("table"):
+    section = page.select_one("#division-1")
+    if section is None or not any("2026-27" in clean(h.get_text(" ", strip=True)) and "ディビジョン1" in clean(h.get_text(" ", strip=True)) for h in section.select("h2")):
+        return None
+    for table in section.select("table"):
         heading = clean(table.get_text(" ", strip=True))
         if "横浜キヤノンイーグルス" not in heading or "勝点" not in heading:
             continue
+        headers = [clean(c.get_text(" ", strip=True)) for c in table.select("thead tr th")]
+        if headers[:8] != ["順位", "チーム", "", "試合数", "勝点", "勝", "分", "負"]:
+            continue
         rows = []
-        for tr in table.select("tr"):
-            cells = [clean(c.get_text(" ", strip=True)) for c in tr.find_all("td", recursive=False)]
+        for tr in table.select("tbody tr"):
+            cells = [clean(c.get_text(" ", strip=True)) for c in tr.find_all(["th", "td"], recursive=False)]
             if len(cells) < 8:
                 continue
             name_idx = next((i for i, cell in enumerate(cells)
@@ -111,6 +117,8 @@ def standings(page):
                 continue
             nums = cells[name_idx + 1:]
             if len(nums) < 5 or not all(re.fullmatch(r"\d+", n) for n in nums[:5]):
+                continue
+            if int(nums[0]) != sum(int(n) for n in nums[2:5]):
                 continue
             rank = cells[0]
             if not re.fullmatch(r"(?:\d+|-)", rank):
@@ -146,6 +154,13 @@ def main():
     try:
         fresh_ranking = standings(soup(STANDINGS))
         if fresh_ranking is not None:
+            previous = {r["team"]: r["played"] for r in state.get("standings") or []}
+            eagles = next(r for r in fresh_ranking if "横浜キヤノン" in r["team"])
+            verified_games = sum(bool(r.get("verified")) for r in (state.get("scores") or {}).values())
+            if eagles["played"] < verified_games or any(r["played"] < previous.get(r["team"], 0) for r in fresh_ranking):
+                raise ValueError("公式順位が確認済み試合数より古いため、前回取得値を保持")
+            state["standings_verified_at"] = checked_at
+            state["standings_source"] = STANDINGS
             if fresh_ranking != state.get("standings", []):
                 state["standings"] = fresh_ranking
                 standings_changed = True
@@ -168,3 +183,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
