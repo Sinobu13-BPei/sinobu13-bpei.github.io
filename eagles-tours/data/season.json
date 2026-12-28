@@ -1,10 +1,119 @@
 {
   "season": "2026-27",
   "updated_at": "2026-12-28",
-  "status": "一部確認待ち。最新情報は公式サイトをご確認ください",
+  "status": "試合結果・順位の自動確認を実施（確認済みデータのみ掲載）",
   "source": "https://league-one.jp/match/31138",
-  "standings_source": "https://league-one.jp/standings/?t1=1&year=2026",
-  "standings": [],
+  "standings_source": "https://league-one.jp/standings/?t1=0&year=2026",
+  "standings": [
+    {
+      "rank": "1",
+      "team": "埼玉ワイルドナイツ",
+      "played": 3,
+      "points": 14,
+      "wins": 3,
+      "draws": 0,
+      "losses": 0
+    },
+    {
+      "rank": "2",
+      "team": "クボタスピアーズ船橋・東京ベイ",
+      "played": 3,
+      "points": 10,
+      "wins": 2,
+      "draws": 0,
+      "losses": 1
+    },
+    {
+      "rank": "3",
+      "team": "ヤマハ静岡ブルーレヴズ",
+      "played": 3,
+      "points": 9,
+      "wins": 2,
+      "draws": 0,
+      "losses": 1
+    },
+    {
+      "rank": "4",
+      "team": "コベルコ神戸スティーラーズ",
+      "played": 3,
+      "points": 8,
+      "wins": 2,
+      "draws": 0,
+      "losses": 1
+    },
+    {
+      "rank": "5",
+      "team": "ブラックラムズ東京",
+      "played": 3,
+      "points": 8,
+      "wins": 2,
+      "draws": 0,
+      "losses": 1
+    },
+    {
+      "rank": "6",
+      "team": "東芝ブレイブルーパス武蔵",
+      "played": 3,
+      "points": 6,
+      "wins": 1,
+      "draws": 1,
+      "losses": 1
+    },
+    {
+      "rank": "7",
+      "team": "栃木ホンダヒート",
+      "played": 3,
+      "points": 6,
+      "wins": 1,
+      "draws": 1,
+      "losses": 1
+    },
+    {
+      "rank": "8",
+      "team": "横浜キヤノンイーグルス",
+      "played": 3,
+      "points": 5,
+      "wins": 1,
+      "draws": 0,
+      "losses": 2
+    },
+    {
+      "rank": "9",
+      "team": "浦安D-Rocks",
+      "played": 3,
+      "points": 5,
+      "wins": 1,
+      "draws": 0,
+      "losses": 2
+    },
+    {
+      "rank": "10",
+      "team": "東京サンゴリアス",
+      "played": 3,
+      "points": 4,
+      "wins": 1,
+      "draws": 0,
+      "losses": 2
+    },
+    {
+      "rank": "11",
+      "team": "トヨタヴェルブリッツ",
+      "played": 3,
+      "points": 4,
+      "wins": 1,
+      "draws": 0,
+      "losses": 2
+    },
+    {
+      "rank": "12",
+      "team": "三菱重工相模原ダイナボアーズ",
+      "played": 3,
+      "points": 1,
+      "wins": 0,
+      "draws": 0,
+      "losses": 3
+    }
+  ],
   "scores": {
     "1": {
       "for": 31,
@@ -28,8 +137,7 @@
       "source_status": "FULL TIME"
     }
   },
-  "last_checked_at": "2026-12-28T14:26+09:00",
-  "update_warnings": [
-    "公式順位の表構造が判定できませんでした"
-  ]
+  "last_checked_at": "2026-12-28T17:21+09:00",
+  "update_warnings": [],
+  "standings_verified_at": "2026-12-28T17:21+09:00"
 }
