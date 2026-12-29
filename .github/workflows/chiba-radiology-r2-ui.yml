@@ -1,0 +1,34 @@
+name: Chiba Radiology Atlas R2 UI
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "medical-intelligence/radiology-physicians/chiba/**"
+      - ".github/workflows/chiba-radiology-r2-ui.yml"
+jobs:
+  visual-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout site
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Playwright
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Launch local Pages preview
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/chiba-radio-server.log 2>&1 &
+      - name: Verify charts, hospital links, filters and viewports
+        run: node medical-intelligence/radiology-physicians/chiba/qa-r2.mjs
+      - name: Upload viewport screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: chiba-radiology-r2-screenshots
+          path: medical-intelligence/radiology-physicians/chiba/qa-artifacts/*.png
+          if-no-files-found: ignore
