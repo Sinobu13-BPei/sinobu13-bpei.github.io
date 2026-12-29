@@ -30,7 +30,7 @@
  const funding=frame("grant-and-donation","07B / RESTRICTED FINANCING","寄附金・基金・補助金を使途別に分解","「寄附」「自治体財政」「地域医療介護総合確保基金」「物価高対策の給付金」は財源、法的性格、対象費用が異なる。機器購入可能性を個別に検証する。",
  `<div class="rev-grid"><div class="rev-card"><strong>① 自治体から大学への寄附講座</strong><div class="number">4,340万円</div><span class="caption">2024年度、千葉県→千葉大学、地域医療教育学講座</span><p>教育・実習・地域病院指導医育成のための寄附。医療機器購入補助ではない。</p>${src("donationPref")}${src("prefPolicy")}</div><div class="rev-card"><strong>② 地域医療介護総合確保基金</strong><div class="number">対象限定</div><span class="caption">県計画・年度別の公表資料</span><p>医療機能分化・連携、人材確保など事業メニューと交付要件を照合する。</p>${src("fund")}</div><div class="rev-card"><strong>③ 寄附金による設備・研究支援</strong><div class="number">制度あり</div><span class="caption">千葉大基金、県立がんセンター、NHO、JCHO等</span><p>寄附額の総計は未確認。医療機器調達の随意契約を意味しない。</p>${src("uniFund")}${src("cancerDonate")}</div></div>
  <div class="rev-tablewrap"><table><thead><tr><th>制度区分・財源</th><th>公表された用途・目的</th><th>現状・注意点</th><th>公的資料</th></tr></thead><tbody>${D.grantTypes.map(g=>`<tr><th><small>${e(g.kind)}</small><br>${e(g.name)}</th><td>${e(g.use)}</td><td><span class="rev-issue">${e(g.status)}</span><br><span class="rev-mini">${e(g.caution)}</span></td><td>${src(g.source)}</td></tr>`).join("")}</tbody></table></div>
- <details><summary>寄附制度別：使途・金額・根拠を詳しく見る（5件）</summary><div><div class="rev-tablewrap"><table><thead><tr><th>寄附先</th><th>金額・期</th><th>使途</th><th>公式リンク</th></tr></thead><tbody>${D.donations.map(d=>`<tr><th>${e(d.name)}</th><td>${e(d.amount)}<br><small>${e(d.period)}</small></td><td>${e(d.use)}<br><small class="rev-mini">${e(d.note)}</small></td><td>${src(d.source)}</td></tr>`).join("")}</tbody></table></div></div></details>
+ <details><summary>寄附制度別：使途・金額・根拠を詳しく見る（6件）</summary><div><div class="rev-tablewrap"><table><thead><tr><th>寄附先</th><th>金額・期</th><th>使途</th><th>公式リンク</th></tr></thead><tbody>${D.donations.map(d=>`<tr><th>${e(d.name)}</th><td>${e(d.amount)}<br><small>${e(d.period)}</small></td><td>${e(d.use)}<br><small class="rev-mini">${e(d.note)}</small></td><td>${src(d.source)}</td></tr>`).join("")}</tbody></table></div></div></details>
  <div class="rev-highlight"><b>法務・コンプライアンス：</b>寄附採否は病院・大学の規程に従う。寄附と将来の販売・購買選定を交換条件にしない。法人寄附・物品寄附・研究費・国庫補助金・企業版ふるさと納税は相互に代替できない。制度名・受入審査・使途制限・税務処理・公募実績を個別確認する。</div>`
  );
  const group=frame("hospital-groups","07C / HOSPITAL GROUPS & PUBLIC OWNERS","病院グループ・施設の系列構造を可視化","系列本部・個別法人・病院ごとに設備意思決定が異なる。公式施設一覧で確認できた6グループ・25病院の代表例を掲載。全国グループ総施設数ではない。",
@@ -110,6 +110,11 @@
  ch("rev-fee-chart",{type:"bar",data:{labels:comps.map(x=>x[0]),datasets:[{data:comps.map(x=>x[1]),backgroundColor:comps.map(x=>x[1]<0?"#cc745c":"#167e9d"),borderRadius:4,maxBarThickness:24}]},options:{indexAxis:"y",responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:x=>`${x.raw>0?"+":""}${x.raw}%（2年平均）`}}},scales:{x:{ticks:{callback:x=>x+"%"}}}}});
  const hist=D.history;
  ch("rev-history-chart",{type:"line",data:{labels:hist.map(x=>x.year),datasets:[{label:"過去推計・億円",data:hist.map(x=>x.amount),borderColor:"#167d98",backgroundColor:"#bde0e9",tension:.2,fill:true,pointRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{min:800,title:{display:true,text:"億円（過去資料の推計）"}}}}});
+ const historical=$("#rev-history-chart");
+ const historicalDetails=historical?.closest("details");
+ if(historicalDetails)historicalDetails.addEventListener("toggle",()=>{
+  if(historicalDetails.open && window.Chart && historical){const instance=Chart.getChart(historical);if(instance){instance.resize();instance.update("none");}}
+ });
  const m=$("#rev-groups-map");
  if(m&&window.L&&window.CHIBA_DATA){
   try{
