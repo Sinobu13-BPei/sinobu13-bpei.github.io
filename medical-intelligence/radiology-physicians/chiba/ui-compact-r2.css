@@ -1,0 +1,81 @@
+/* 2026-12-30 R2: responsive compact retrofit, preserves original dataset */
+:root{--r2-line:#d3e1e8;--r2-ink:#133b56;--r2-bg:#f5f9fb}
+html{scroll-padding-top:62px}
+body{font-size:14px;line-height:1.66}
+.container{max-width:1250px;padding-inline:18px}
+.header{padding:26px 0 21px}
+.header h1{font-size:clamp(25px,3.45vw,42px);margin:9px 0}
+.header p{font-size:14px;line-height:1.62;margin:6px 0}
+.header .quicklinks{margin-top:12px;gap:7px}
+.header .quicklinks a{min-height:39px;padding:6px 11px}
+.nav .container{gap:15px}
+.nav a{min-height:43px}
+.section{padding:22px 0 7px}
+.section-header{margin-bottom:11px}
+.section-header h2{font-size:clamp(21px,2.4vw,30px)}
+.section-header p{line-height:1.55;margin-top:3px}
+.panel{padding:14px;border-radius:12px}
+.panel h3{margin:0 0 8px}
+.panel p{margin:4px 0 9px;line-height:1.65}
+.grid{gap:10px}
+.kpi{padding:13px 15px}
+.kpi .value{font-size:clamp(25px,3vw,34px)}
+.kpi .caption{font-size:11px;line-height:1.55}
+.chartwrap{height:245px}
+.chartwrap.tall{height:285px}
+.notice,.good{margin:10px 0;padding:10px 13px}
+.controls{gap:7px;margin:9px 0}
+.table-scroll{border-radius:9px;max-width:100%;overscroll-behavior-inline:contain}
+table{font-size:12px;line-height:1.55}
+th,td{padding:9px 11px}
+thead th{background:#e9f3f6;position:sticky;top:0;z-index:1}
+tbody tr:nth-child(even){background:#f9fcfd}
+tbody tr:hover{background:#edf7fa}
+a.hospital-direct-link{display:inline-block;color:#075c80;font-size:13px;font-weight:800;line-height:1.5;text-decoration:underline;text-underline-offset:3px}
+a.hospital-direct-link:hover{color:#0a95a7}
+a.hospital-direct-link::after{content:"公式サイト";margin-left:5px;background:#e9f5f7;border:1px solid #c7e2e7;border-radius:4px;padding:1px 4px;color:#1a6274;font-weight:600;font-size:9px;vertical-align:middle;text-decoration:none}
+.link{padding:3px 7px;margin:2px 2px 2px 0}
+.facilityname small{margin:3px 0}
+.source{padding:9px 10px}
+.source a{line-height:1.4}
+.map{height:310px}
+.groups{gap:5px}
+.study{padding:5px 8px}
+.foot{padding:14px 0 25px}
+#visualizations-2026{background:#edf4f8;border-top:1px solid #dbe7ed;border-bottom:1px solid #dbe7ed;margin-top:10px;padding:19px 0 16px}
+#visualizations-2026 .section-header{align-items:center}
+#visualizations-2026 .viz-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+#visualizations-2026 .viz-panel{background:#fff;border:1px solid var(--r2-line);border-radius:12px;min-width:0;padding:12px 14px;box-shadow:0 4px 16px rgba(15,56,80,.035)}
+#visualizations-2026 .viz-panel h3{font-size:15px;color:#153e58;margin:0 0 3px}
+#visualizations-2026 .viz-panel .viz-sub{margin:0 0 8px;color:#617789;font-size:11px;line-height:1.5}
+#visualizations-2026 .viz-panel .viz-canvas{height:228px;position:relative;width:100%}
+#visualizations-2026 .viz-panel .viz-canvas canvas{max-width:100%!important;max-height:100%!important}
+#visualizations-2026 .viz-panel .viz-canvas.high{height:259px}
+#visualizations-2026 .viz-panel .viz-foot{font-size:11px;line-height:1.55;color:#597082;margin:6px 0 0}
+#visualizations-2026 .viz-panel .viz-side{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#visualizations-2026 .viz-panel .viz-mini{min-width:0}
+#visualizations-2026 .viz-panel .viz-mini strong{font-size:12px;color:#28536b;display:block;text-align:center}
+#visualizations-2026 .viz-panel .viz-mini .viz-canvas{height:192px}
+#visualizations-2026 .viz-panel .viz-mini p{text-align:center;font-size:11px;color:#596e7c;margin:1px 0}
+#visualizations-2026 .viz-panel .viz-mini b{color:#134d66}
+#visualizations-2026 .viz-panel.viz-full{grid-column:1/-1}
+#visualizations-2026 .viz-heatmap{overflow-x:auto;max-width:100%}
+#visualizations-2026 .viz-heatmap table{width:100%;min-width:600px;table-layout:fixed;font-size:11px}
+#visualizations-2026 .viz-heatmap table th,#visualizations-2026 .viz-heatmap table td{padding:6px 9px}
+#visualizations-2026 .viz-cell{text-align:right;min-width:0;font-variant-numeric:tabular-nums;font-weight:750}
+#visualizations-2026 .viz-cell.void{background:#e8edf0!important;color:#64707c}
+#visualizations-2026 .viz-label{color:#38556a;white-space:nowrap;font-size:11px}
+#visualizations-2026 .viz-kpi{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:8px 0}
+#visualizations-2026 .viz-kpi .big{font-size:27px;font-weight:850;color:#0c7388;line-height:1.1}
+#visualizations-2026 .viz-kpi small{font-size:11px;color:#617487}
+#visualizations-2026 .viz-link{font-size:11px;margin-top:3px;display:inline-block}
+#visualizations-2026 .viz-badges{display:flex;flex-wrap:wrap;gap:5px}
+#visualizations-2026 .viz-badges span{font-size:10px;padding:3px 7px;border-radius:50px;background:#e7f3f7;color:#1a5970;border:1px solid #c9dfe8}
+#visualizations-2026 .viz-fallback{font-size:12px;color:#5d7080;line-height:1.55}
+#visualizations-2026 .viz-panel:focus-within{outline:1px solid #abd4df}
+#visualizations-2026 .viz-annotation{display:inline-flex;align-items:center;gap:5px;border-radius:8px;background:#f7fafc;border:1px solid #d9e6ec;padding:5px 8px;font-size:11px;color:#52677a}
+@media(max-width:900px){#visualizations-2026 .viz-grid{gap:9px}#visualizations-2026 .viz-panel{padding:11px}#visualizations-2026 .viz-panel .viz-canvas{height:213px}#visualizations-2026 .viz-panel .viz-mini .viz-canvas{height:165px}}
+@media(max-width:720px){#visualizations-2026 .viz-grid{grid-template-columns:1fr}#visualizations-2026 .viz-panel.viz-full{grid-column:1}#visualizations-2026 .viz-panel .viz-canvas{height:240px}#visualizations-2026 .viz-panel .viz-canvas.high{height:280px}}
+@media(max-width:520px){.container{padding-inline:12px}.header{padding:19px 0 15px}.header h1{font-size:25px}.section{padding:17px 0 5px}.section-header{margin-bottom:9px}.panel{padding:11px}.nav .container{gap:12px}.nav a{min-height:42px;font-size:11px}.kpi{padding:11px}.chartwrap{height:225px}.grid.two{grid-template-columns:1fr}#visualizations-2026{padding:14px 0 8px}#visualizations-2026 .viz-panel .viz-canvas{height:230px}#visualizations-2026 .viz-panel .viz-mini .viz-canvas{height:165px}#visualizations-2026 .viz-panel{padding:10px}.table-scroll table{min-width:690px}.map{height:280px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{#visualizations-2026 .viz-grid{grid-template-columns:repeat(2,1fr)}#visualizations-2026 .viz-panel{break-inside:avoid}#visualizations-2026 .viz-panel.viz-full{grid-column:1/-1}}
