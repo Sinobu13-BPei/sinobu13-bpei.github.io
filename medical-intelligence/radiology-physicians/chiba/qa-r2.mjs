@@ -33,7 +33,7 @@ for(const width of [1440,768,375]){
     assert.ok(v.scroll<=v.inner+3,"horizontal overflow "+v.scroll+"/"+v.inner);
     assert.equal(v.charts,6,"all six new charts must render");
     assert.equal(errors.length,0,"browser errors "+errors.join("; "));
-    await page.locator("#hospital-search").fill("多古");
+    await page.locator("#hospital-search").fill("国保多古中央病院");
     assert.equal(await page.locator("#hospital-body tr").count(),1,"search filters hospital");
     assert.equal(await page.locator("#hospital-body a.hospital-direct-link").getAttribute("href"),"https://takochu.jp/","Tako homepage link");
     await page.locator("#hospital-reset").click();
