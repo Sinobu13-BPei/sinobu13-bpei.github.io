@@ -40,6 +40,11 @@
  <div class="rev-dual" style="margin-top:17px"><div class="rev-card"><h3>公開施設マスターとの照合</h3><p>既存の全国病院施設マスターは施設名・設置主体・病床等の暫定台帳。必ず公式情報で現況と照合し、旧施設名・移転・系列変更を追跡。</p>${src("oldAtlas")}</div><div class="rev-card"><h3>安全性と公開範囲</h3><p>パスワード保護された病院Atlasや社内名寄せ情報は転載しない。公式サイトに明示された系列だけを採用し、病院ごとの仕入先・購買権限を推定しない。</p></div></div>
  <div class="rev-dual" style="margin-top:14px"><div class="rev-card"><h3>グループ別の主要拠点を地図で確認</h3><div id="rev-groups-map" class="rev-map" role="region" aria-label="医療圏の概略位置に重ねたグループ施設例数"></div><p class="rev-caution">ピンは医療圏の概略中心を示し、個別病院の所在地・地番を示しません。地理院タイル © 国土地理院。</p></div><div class="rev-card"><h3>9医療圏における掲載施設数（独自集計）</h3><div class="rev-chart"><canvas id="rev-region-chart" role="img" aria-label="掲載グループ病院例の医療圏別件数"></canvas></div><p class="rev-mini">医療圏別の全病院分布ではなく、上記6グループ25施設の例示分布。</p></div></div>`
  );
+ const publicNetwork=frame("public-hospital-networks","07C2 / PUBLIC AND NATIONAL HOSPITAL SYSTEMS","国・公的病院ネットワークと紹介受診重点医療機関","独立行政法人・国立研究開発法人・赤十字・社会福祉法人は、県立・市立・民間医療法人と財政や調達の仕組みが異なる。公式施設一覧を基に主な10施設を整理。全施設数ではない。",
+ `<div class="rev-grid"><div class="rev-card"><strong>千葉県・紹介受診重点医療機関</strong><div class="number">45施設</div><p>2026年11月現在。重点外来機能の指定は、病院グループ系列や医療機器の調達権限とは別の指標。</p>${src("referral45")}</div><div class="rev-card"><strong>国立病院機構（千葉県）</strong><div class="number">4施設</div><p>千葉医療センター、千葉東、下総精神医療センター、下志津病院。機能が大きく異なる。</p>${src("nho")}</div><div class="rev-card"><strong>JCHO・国立がん・労災等</strong><div class="number">異なる法人</div><p>法人・事業主体別の競争手続きや研究目的、整備予算を区別する。</p>${src("jchoF")}${src("ncc")}</div></div>
+ <div class="rev-tablewrap"><table><thead><tr><th>法人系列・設置主体</th><th>主な千葉県内施設</th><th>担う医療機能（公表概要）</th><th>公式情報と地図</th></tr></thead><tbody>${D.publicNetworks.map(x=>`<tr><th>${e(x.network)}</th><td><strong>${e(x.name)}</strong><br><span class="rev-mini">${e(x.city)}</span></td><td>${e(x.focus)}</td><td>${src(x.source)}${map(x.name,x.city)}</td></tr>`).join("")}</tbody></table></div>
+ <div class="rev-highlight"><b>運営主体別の調達比較：</b>県病院局、自治体病院、国立病院機構、JCHO、赤十字、済生会、国立がん研究センター、大学、民間グループのそれぞれで予算・資本関係・施設基準・委託契約が異なる。事業主体を同一視した「県内共同購買」を推定しない。</div>
+ `);
  const fee=frame("fee2026","07D / 2026 MEDICAL FEE REVISION","2026年度診療報酬改定と病院の設備投資余力","診療報酬改定率と実際の病院別収支は異なる。国の改定資料を用い、病院機能・DPC・外来・在宅・医療DXへの影響を分けて評価。",
  `<div class="rev-kpis"><div class="rev-card"><small class="caption">2026年度・診療報酬本体</small><div class="number">+2.41%</div></div><div class="rev-card"><small class="caption">2027年度・診療報酬本体</small><div class="number">+3.77%</div></div><div class="rev-card"><small class="caption">2026–27年度平均</small><div class="number">+3.09%</div></div><div class="rev-card"><small class="caption">施行基準</small><div class="number">2026年6月</div></div></div>
  <div class="rev-dual" style="margin-top:15px"><div class="rev-card"><h3>改定の内訳（2026–27年度2年平均・％）</h3><div class="rev-chart" style="height:300px"><canvas id="rev-fee-chart" role="img" aria-label="診療報酬本体3.09%の構成要素"></canvas></div>${note("＋3.09％は2年度平均。図の各構成値を2026年度単独の診療報酬増分と解釈しない。")}${src("fee")}</div><div class="rev-card"><h3>制度改定を投資の条件に読み替える</h3><div class="rev-timeline"><div class="rev-event"><strong>賃上げ・物価支援</strong><p>労務・材料・保守コスト増を相殺する資金需要。余剰利益への転換は別途検証が必要。</p></div><div class="rev-event"><strong>DPC/PDPS・急性期</strong><p>包括評価・病院機能・病棟要件を検証し、検査の収益性ではなく診療プロセスの価値を評価。</p></div><div class="rev-event"><strong>在宅・外来・救急</strong><p>病診連携、迅速診断、地域包括期、救急の効率化が重要。算定条件は各通知で確認。</p></div><div class="rev-event"><strong>医療機器・材料</strong><p>技術料と材料価格は別概念。装置更新費に対する直接の補助ではない。</p></div></div>${src("feeLegal")}</div></div>
@@ -64,7 +69,7 @@
  );
  const dist=$("#distribution");
  if(!dist)return;
- const host=document.createElement("div");host.innerHTML=finance+funding+group+fee;
+ const host=document.createElement("div");host.innerHTML=finance+funding+group+publicNetwork+fee;
  while(host.firstChild)dist.parentNode.insertBefore(host.firstChild,dist);
  dist.classList.add("rev26");dist.innerHTML=vendors.slice(vendors.indexOf('<div class="max">'),vendors.lastIndexOf("</section>"));
  const seg=document.createElement("div");seg.innerHTML=cross;
