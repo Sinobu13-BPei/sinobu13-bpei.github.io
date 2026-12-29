@@ -25,6 +25,20 @@ jobs:
           python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/chiba-radio-server.log 2>&1 &
       - name: Verify charts, hospital links, filters and viewports
         run: node medical-intelligence/radiology-physicians/chiba/qa-r2.mjs
+      - name: Check public GitHub Pages serves updated radiology atlas
+        shell: bash
+        run: |
+          URL="https://sinobu13-bpei.github.io/medical-intelligence/radiology-physicians/chiba/?v=20261230-r3"
+          for attempt in {1..12}; do
+            if curl -fsSL --connect-timeout 8 --max-time 20 "$URL" -o /tmp/chiba-radiology-pages.html && grep -q 'id="visualizations-2026"' /tmp/chiba-radiology-pages.html; then
+              echo "LIVE_PAGES_CONFIRMED: $URL"
+              exit 0
+            fi
+            echo "Page deployment not yet confirmed (attempt $attempt)"
+            sleep 5
+          done
+          echo "Public Pages HTML did not contain the R2 visualization section."
+          exit 1
       - name: Upload viewport screenshots
         if: always()
         uses: actions/upload-artifact@v4
