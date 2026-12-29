@@ -1125,7 +1125,7 @@ $("dataStatus").textContent="第1～3節：公式確定 ／ 結果・順位の�
 const now=Date.now();
 const n=F.find(g=>!result(g)&&new Date(g.date.replaceAll("/","-")+"T23:59:59+09:00").getTime()>=now);
 if(n){
- const event4=n.round===4?'<p><b>当日の楽しみ：</b>先着5,000名にビッグT、崎陽軒の応援弁当、新春ふるさとグルメ。入場：ゴールド・ゴールドユース12:10／レギュラー・ユース12:20／一般12:30。試合終了16:10予定。</p><p><a href="https://www.canon-eagles.jp/lp/game/20270109.html" target="_blank" rel="noopener noreferrer">1/9公式イベント・当日案内 ↗</a></p>':"";
+ const event4=n.round===4?'<p><b>当日の楽しみ：</b>先着5,000名にビッグT、新春ふるさとグルメ。崎陽軒応援弁当は税込1,400円（12:10〜16:30、15ゲート付近）。</p><p><b>初観戦にもおすすめ：</b>11:00〜14:30 病院前広場で本の寄付（2冊以上でステッカー1枚から、数量限定）。14:15〜無料実況解説「イーグルス・オンエアー」（イヤホン持参）。</p><p><b>入場・アクセス：</b>ゴールド／ゴールドユース12:10、レギュラー／ユース12:20、一般12:30。ブルーライン三ツ沢上町駅から徒歩約15分。試合終了16:10予定。</p><p><a href="https://www.canon-eagles.jp/lp/game/20270109.html" target="_blank" rel="noopener noreferrer">1/9公式イベント・当日案内 ↗</a></p>':"";
  $("nextGame").innerHTML='<span class="chip">'+(n.kind==="H"?"ホストゲーム":"ビジターゲーム")+'</span><h3 style="font-size:24px;color:#9e0000;margin:8px 0">'+n.date+' '+n.time+' キックオフ</h3><b>vs '+esc(n.opp)+'</b><p>'+esc(n.venue)+'</p><p>🏉 '+esc(M[n.round-1])+'</p>'+event4+'<div class="links"><a href="'+map(n.venue)+'" target="_blank" rel="noopener">会場アクセス</a><a href="https://www.canon-eagles.jp/tickets/" target="_blank" rel="noopener">公式チケット</a></div>';
 }else{
  $("nextGame").innerHTML='<h3 style="color:#980000">2026–27リーグ戦、全18試合の日程が終了しました</h3><p>今シーズンも素敵なラグビーをありがとう！プレーオフ情報や次のシーズンのお知らせはクラブ公式サイトをチェックしよう。</p><div class="links"><a href="https://www.canon-eagles.jp/" target="_blank" rel="noopener">クラブ公式サイト</a></div>';
