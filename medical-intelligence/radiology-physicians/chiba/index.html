@@ -6,23 +6,23 @@
 <meta name="description" content="千葉県の放射線科医師250人・診療放射線技師2550人の医療圏別配置、病院15施設、非常勤医・遠隔読影・千葉県診療放射線技師会、研究会を一次情報で調査。2026年12月版。">
 <link rel="canonical" href="https://sinobu13-bpei.github.io/medical-intelligence/radiology-physicians/chiba/">
 <title>千葉県 放射線科医師・診療放射線技師 Atlas｜医療機器MKT 2026</title>
-<link rel="stylesheet" href="./style-20261230.css?v=20261230-1">
+<link rel="stylesheet" href="./style-20261230.css?v=20261230-2"><link rel="stylesheet" href="./ui-compact-r2.css?v=20261230-r2">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script defer src="./data-20261230.js?v=20261230-1"></script>
-<script defer src="./app-20261230.js?v=20261230-1"></script>
+<script defer src="./data-20261230.js?v=20261230-r2"></script>
+<script defer src="./app-20261230.js?v=20261230-r2"></script><script defer src="./charts-20261230-r2.js?v=20261230-r2"></script>
 </head>
 <body>
 <a href="#main" class="skip">本文へ移動</a>
 <header class="header"><div class="container">
-<div class="eyebrow">CHIBA RADIOLOGY WORKFORCE & CLINICAL NETWORK ATLAS · REV 2026.12</div>
+<div class="eyebrow">CHIBA RADIOLOGY WORKFORCE & CLINICAL NETWORK ATLAS · REV 2026.12 · GRAPH EDITION R2</div>
 <h1>千葉県｜放射線科医師・診療放射線技師<br>配置・非常勤支援・診断ネットワーク</h1>
 <p>9二次医療圏の医師数、技師の常勤換算、専門職育成、放射線科医師が診療に関わる病院、大学医局・非常勤・遠隔読影を一次資料から分析。</p>
 <p>医療機器市場の観点から、CT・MRI・PET/CT・IVR・放射線治療の診療提供力と人材不足を理解します。</p>
 <div class="quicklinks"><a class="strong" href="https://sinobu13-bpei.github.io/medical-intelligence/chiba/">千葉県 医療MKT総合ページ ↗</a><a href="../?pref=%E5%8D%83%E8%91%89%E7%9C%8C">全国放射線科医師 比較 ↗</a><a href="https://cart.or.jp/" target="_blank" rel="noopener noreferrer">千葉県診療放射線技師会 ↗</a><a href="#hospitals">病院別一覧へ</a></div>
 </div></header>
-<nav class="nav" aria-label="ページ内メニュー"><div class="container"><a href="#summary">総覧</a><a href="#regions">9医療圏</a><a href="#hospitals">病院別配置</a><a href="#links">非常勤・ネーベン</a><a href="#technologists">診療放射線技師</a><a href="#cart">技師会・研究会</a><a href="#strategy">MKT分析</a><a href="#sources">出典</a></div></nav>
+<nav class="nav" aria-label="ページ内メニュー"><div class="container"><a href="#summary">総覧</a><a href="#regions">9医療圏</a><a href="#visualizations-2026">多彩なグラフ</a><a href="#hospitals">病院別配置</a><a href="#links">非常勤・ネーベン</a><a href="#technologists">診療放射線技師</a><a href="#cart">技師会・研究会</a><a href="#strategy">MKT分析</a><a href="#sources">出典</a></div></nav>
 <main id="main">
 <section id="summary" class="section"><div class="container">
 <div class="section-header"><div><div class="section-index">01 / EXECUTIVE SUMMARY</div><h2>放射線科医師と診療放射線技師の実態</h2><p>医師は主たる診療科、技師は常勤換算、技師会は会員数。異なる母集団を分けて表示。</p></div></div>
@@ -34,6 +34,22 @@
 <div class="notice"><strong>重要な解釈：</strong>山武長生夷隅医療圏の2024年「主たる診療科・放射線科」医師は0人ですが、これは病院で一切画像診断が行われていないことを意味しません。千葉大学から東千葉メディカルセンター等へ、非常勤での画像診断支援実績が公表されています。医師の常勤配置、他科医の診断、非常勤読影、遠隔読影を混同しないことが重要です。</div>
 <div class="mutual"><div><strong>関連調査｜千葉県 医療マーケット Intelligence</strong><p>地域医療構想、人口、病院グループ、寄附金・基金、診療報酬、商社・販社とクロス分析できます。</p></div><a href="https://sinobu13-bpei.github.io/medical-intelligence/chiba/">千葉県医療MKTに移動 ↗</a></div>
 <p class="caption" style="margin-top:10px"><a href="https://www.pref.chiba.lg.jp/kf-awa/shingikai/iryousingikai/documents/r802-siryou2-3.pdf#page=55" target="_blank" rel="noopener noreferrer">千葉県・放射線科医師数（2024）↗</a>　｜　<a href="https://scueldata.me/insight/workforce/radiologic-technologist/chiba/" target="_blank" rel="noopener noreferrer">診療放射線技師・医療施設調査（2023）↗</a></p>
+</div></section>
+<section id="visualizations-2026" class="section" aria-labelledby="viz-title"><div class="container">
+<div class="section-header"><div><div class="section-index">02 / INTERACTIVE ANALYSIS • GRAPH VARIETY</div><h2 id="viz-title">多角的グラフ分析｜地域の配置・集中・偏在</h2><p>ドーナツ・横棒・レーダー・散布図／バブル・ポーラー・ヒートマップで同じ9医療圏を異なる角度から比較します。グラフは独自可視化であり、実際の医師派遣数を示すものではありません。</p></div><button type="button" class="link" id="viz-export-csv" aria-label="9医療圏の放射線科医師と診療放射線技師の統計をCSVダウンロード">医療圏データをCSV出力</button></div>
+<div class="viz-badges"><span>放射線科医師 2024年</span><span>診療放射線技師 2023年常勤換算</span><span>技師会 2025年度末</span><span>未確認値を推計補完しない</span></div>
+<div class="viz-grid" style="margin-top:11px">
+<article class="viz-panel"><h3>ドーナツ図｜北西4医療圏への人材集中</h3><p class="viz-sub">千葉・東葛南部・東葛北部・印旛を集約。残り5医療圏との構成比（職種別・年次別）。</p>
+<div class="viz-side"><div class="viz-mini"><strong>放射線科医師（2024年）</strong><div class="viz-canvas"><canvas id="viz-doctors-share" role="img" aria-label="放射線科医師の北西4医療圏とその他5医療圏の人数割合"></canvas></div><p>北西4医療圏 <b id="viz-doctor-percentage">―</b></p></div><div class="viz-mini"><strong>診療放射線技師（2023年）</strong><div class="viz-canvas"><canvas id="viz-tech-share" role="img" aria-label="診療放射線技師の北西4医療圏とその他5医療圏の常勤換算人数割合"></canvas></div><p>北西4医療圏 <b id="viz-tech-percentage">―</b></p></div></div>
+<p class="viz-foot">地理的な「北西4医療圏」の占有率。医師実人数と技師常勤換算の母集団は異なります。</p></article>
+<article class="viz-panel"><h3>横棒グラフ｜人口当たり放射線科医師</h3><p class="viz-sub">医療圏を人口10万人当たり医師人数（2024年）で降順表示。都市部と安房の構造差を比較。</p><div class="viz-canvas high"><canvas id="viz-density-bar" role="img" aria-label="9医療圏別の2024年放射線科医師人口10万人当たり人数・横棒図"></canvas></div><p class="viz-foot">医師「主たる診療科」が放射線科の統計。非常勤読影の実施状況とは一致しません。</p></article>
+<article class="viz-panel"><h3>レーダーチャート｜配置密度の地域差</h3><p class="viz-sub">医師・技師をそれぞれ県内最大の医療圏＝100とする相対指数に変換。単純な人数比ではありません。</p><div class="viz-canvas high"><canvas id="viz-radar" role="img" aria-label="放射線科医師と診療放射線技師それぞれの県内最大密度を100とするレーダー比較"></canvas></div><p class="viz-foot">医師2024年、技師2023年。軸の医療圏順は地理的な隣接順を意味しません。</p></article>
+<article class="viz-panel"><div style="display:flex;justify-content:space-between;align-items:start;gap:8px;flex-wrap:wrap"><div><h3>散布図・バブル図｜医師と技師の配置</h3><p class="viz-sub">医師密度 × 技師密度の交差を観察。因果関係や必要人数の推定ではありません。</p></div><label style="font-size:11px;color:#435a6e">表示<select id="viz-plot-mode" style="display:block;min-height:34px;border:1px solid #bed1da;border-radius:7px;padding:4px"><option value="scatter">散布図</option><option value="bubble">バブル図</option></select></label></div><div class="viz-canvas high"><canvas id="viz-scatter" role="img" aria-label="医療圏ごとの医師密度と技師密度の散布図・バブル図"></canvas></div><p class="viz-foot">バブル図では円のサイズを放射線科医師数の参考尺度にします。ゼロ人の区域にも確認可能な点を表示。</p></article>
+<article class="viz-panel"><h3>ポーラーエリア図｜県技師会4支部</h3><p class="viz-sub">千葉県診療放射線技師会の2025年度末の4支部所属会員数。</p><div class="viz-canvas high"><canvas id="viz-branch-polar" role="img" aria-label="千葉県診療放射線技師会の4支部会員数・ポーラーエリア図"></canvas></div><p class="viz-foot">支部計1,005人、公表正会員1,006人。1名差の理由は未確認。県内技師の総従事者数ではありません。</p></article>
+<article class="viz-panel"><h3>ヒートマップ｜人数・密度の異なる指標を横断</h3><p class="viz-sub">各列の最大値を濃色として表示。医師数と技師常勤換算を直接足し合わせない。</p><div class="viz-heatmap" id="viz-heatmap"><p class="viz-fallback">9医療圏の比較表を準備しています。JavaScriptを有効にしてご覧ください。</p></div><p class="viz-foot">色は各列内だけの比較尺度です。色の濃さから異なる職種の人数を直接比較することはできません。</p></article>
+</div>
+<p id="viz-status" class="note" style="margin:9px 0 0" aria-live="polite">9医療圏の比較データを読み込み中</p>
+<div class="summary-links" style="margin-top:6px"><a href="#regions">詳細数値表・医療圏地図へ</a><a href="#hospitals">病院ホームページ一覧へ</a><a href="https://sinobu13-bpei.github.io/medical-intelligence/chiba/">千葉県医療MKT総合ページ</a></div>
 </div></section>
 <section id="regions" class="section"><div class="container">
 <div class="section-header"><div><div class="section-index">02 / SECONDARY MEDICAL AREAS</div><h2>9医療圏｜人数・密度の可視化</h2><p>2024年医師人数と2023年診療放射線技師常勤換算を並べ、年次の違いを明示。</p></div></div>
