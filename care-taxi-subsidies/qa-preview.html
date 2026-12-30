@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>介護タクシー補助制度 — 画面幅の検証</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        "Noto Sans JP", sans-serif;
+      color: #172534;
+      background: #edf1f5;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    .toolbar {
+      padding: 20px clamp(16px, 3vw, 40px);
+      background: #fff;
+      border-bottom: 1px solid #cbd5df;
+    }
+    .heading {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      margin-bottom: 8px;
+    }
+    h1 { margin: 0; font-size: 1.2rem; line-height: 1.5; }
+    .badge {
+      padding: 3px 9px;
+      border-radius: 5px;
+      background: #e8eff7;
+      color: #294963;
+      font-size: .75rem;
+      font-weight: 700;
+    }
+    .notice {
+      margin: 0 0 14px;
+      color: #4c5d6d;
+      font-size: .875rem;
+      line-height: 1.7;
+    }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; }
+    button {
+      min-height: 44px;
+      padding: 9px 13px;
+      border: 1px solid #b9c7d5;
+      border-radius: 8px;
+      background: #fff;
+      color: #203b51;
+      font: inherit;
+      font-size: .875rem;
+      font-weight: 650;
+      line-height: 1.35;
+      cursor: pointer;
+    }
+    button:hover { background: #edf4fa; }
+    button[aria-pressed="true"] {
+      border-color: #145e8c;
+      background: #145e8c;
+      color: #fff;
+    }
+    button:focus-visible, .scroll-area:focus-visible {
+      outline: 3px solid #cb6b10;
+      outline-offset: 3px;
+    }
+    .reload { margin-left: 4px; }
+    .dimensions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 18px;
+      margin: 13px 0 0;
+      color: #435769;
+      font-size: .8rem;
+      line-height: 1.65;
+      font-variant-numeric: tabular-nums;
+    }
+    #selectedSize { font-weight: 750; color: #172534; }
+    .print-check {
+      margin-top: 15px;
+      padding: 13px 15px;
+      border: 1px solid #cbd5df;
+      border-radius: 9px;
+      background: #f6f9fc;
+    }
+    .print-check h2 { margin: 0 0 6px; font-size: .95rem; }
+    .print-check p { margin: 6px 0 10px; font-size: .8rem; line-height: 1.65; }
+    #printCheckStatus {
+      margin-bottom: 0;
+      color: #173e57;
+      font-weight: 650;
+      overflow-wrap: anywhere;
+      font-variant-numeric: tabular-nums;
+    }
+    .scroll-area {
+      width: 100%;
+      max-height: calc(100vh - 260px);
+      min-height: 320px;
+      overflow: auto;
+      overscroll-behavior: contain;
+      scrollbar-gutter: stable;
+      padding: 24px;
+    }
+    .device-shell {
+      width: max-content;
+      padding: 9px;
+      border: 1px solid #a7b8c8;
+      border-radius: 15px;
+      background: #d5dfe8;
+      box-shadow: 0 8px 25px rgb(20 42 61 / 12%);
+    }
+    #devicePreview {
+      display: block;
+      box-sizing: content-box;
+      width: 390px;
+      height: 844px;
+      min-width: 0;
+      max-width: none;
+      border: 0;
+      border-radius: 7px;
+      background: #fff;
+      flex: none;
+    }
+    .footnote {
+      margin: 0;
+      padding: 10px 24px 16px;
+      color: #566b7c;
+      font-size: .8rem;
+      line-height: 1.6;
+    }
+    noscript p {
+      margin: 12px 24px;
+      padding: 12px;
+      background: #fff0da;
+      color: #6e4400;
+    }
+  </style>
+</head>
+<body>
+  <header class="toolbar">
+    <div class="heading">
+      <h1>介護タクシー補助制度 — 画面幅の検証</h1>
+      <span class="badge">開発用プレビュー</span>
+    </div>
+    <p class="notice">画面幅の検証用・Safari実機検証ではありません</p>
+    <div class="controls" id="sizeControls" role="group" aria-label="表示サイズ">
+      <button type="button" data-width="375" data-height="812"
+        aria-pressed="false">iPhone幅・小型 375 × 812</button>
+      <button type="button" data-width="390" data-height="844"
+        aria-pressed="true">iPhone幅・標準 390 × 844</button>
+      <button type="button" data-width="430" data-height="932"
+        aria-pressed="false">iPhone幅・大型 430 × 932</button>
+      <button type="button" data-width="768" data-height="1024"
+        aria-pressed="false">タブレット 768 × 1024</button>
+      <button type="button" data-width="1280" data-height="900"
+        aria-pressed="false">デスクトップ 1280 × 900</button>
+      <button type="button" id="reloadPreview" class="reload">再読み込み</button>
+    </div>
+    <p class="dimensions" aria-live="polite" aria-atomic="true">
+      <span id="selectedSize">指定サイズ：390 × 844 CSS px</span>
+      <span id="actualSize">内部ページを読み込み中</span>
+    </p>
+    <section class="print-check" aria-labelledby="printCheckTitle">
+      <h2 id="printCheckTitle">印刷前後の状態復元を確認</h2>
+      <p id="printCheckNotice">ブラウザー印刷そのものではなくイベント処理の検証です。
+        本文の自治体検索を絞り込み、出典などを閉じてから順に押してください。
+        印刷用CSSやPDF出力は、この操作では適用しません。</p>
+      <div class="controls" role="group" aria-label="印刷イベントの検証"
+        aria-describedby="printCheckNotice">
+        <button type="button" id="simulateBeforePrint">印刷前イベントを確認</button>
+        <button type="button" id="simulateAfterPrint">印刷後イベントで復元</button>
+      </div>
+      <p id="printCheckStatus" role="status" aria-live="polite" aria-atomic="true">
+        操作後に、自治体の全件数・可視件数、detailsの開閉数、検索入力値を表示します。
+      </p>
+    </section>
+  </header>
+
+  <main>
+    <div class="scroll-area" tabindex="0" role="region"
+      aria-label="プレビュー領域。画面に収まらない場合は横・縦にスクロールできます。">
+      <div class="device-shell">
+        <iframe id="devicePreview" src="./index.html"
+          width="390" height="844"
+          style="width:390px;height:844px"
+          title="介護タクシー補助制度のプレビュー：390 × 844 CSS px"></iframe>
+      </div>
+    </div>
+    <p class="footnote">
+      表示倍率を変更せず、iframeを指定したCSSピクセルの幅・高さで表示します。
+      広いサイズは外枠を横にスクロールしてください。
+      本体の更新後は「再読み込み」で確認できます。
+    </p>
+  </main>
+  <noscript><p>サイズの切り替えにはJavaScriptが必要です。現在は390 × 844 CSS pxで表示しています。</p></noscript>
+
+  <script>
+    "use strict";
+    const preview = document.getElementById("devicePreview");
+    const controls = document.getElementById("sizeControls");
+    const buttons = Array.from(controls.querySelectorAll("button[data-width]"));
+    const selectedSize = document.getElementById("selectedSize");
+    const actualSize = document.getElementById("actualSize");
+    const printCheckStatus = document.getElementById("printCheckStatus");
+
+    function checkPrintEvent(eventName) {
+      try {
+        const inner = preview.contentWindow;
+        const doc = preview.contentDocument;
+        if (!inner || !doc || !doc.documentElement) {
+          printCheckStatus.textContent = "本体を読み込み中です。読み込み完了後に押してください。";
+          return;
+        }
+        const cards = Array.from(doc.querySelectorAll("[data-municipality]"));
+        const search = doc.getElementById("areaSearch");
+        if (!cards.length || !search) {
+          printCheckStatus.textContent = "検証対象の自治体カードを読み取れません。本体を再読み込みしてください。";
+          return;
+        }
+        inner.dispatchEvent(new inner.Event(eventName));
+        const visible = cards.filter(function (card) {
+          return !card.hidden && card.getClientRects().length > 0 &&
+            inner.getComputedStyle(card).visibility !== "hidden";
+        }).length;
+        const details = Array.from(doc.querySelectorAll("details"));
+        const opened = details.filter(function (item) { return item.open; }).length;
+        const label = eventName === "beforeprint" ? "印刷前イベント後" : "印刷後イベント後";
+        printCheckStatus.textContent = label + "：自治体 全" + cards.length +
+          "件／可視" + visible + "件・非表示" + (cards.length - visible) +
+          "件 ｜ details 全" + details.length + "件／開" + opened +
+          "件・閉" + (details.length - opened) + "件 ｜ areaSearch：" +
+          JSON.stringify(search.value);
+        updateMetrics();
+      } catch {
+        printCheckStatus.textContent =
+          "本体のイベント処理を確認できません。同じサイト内で開き、読み込み完了後に再度お試しください。";
+      }
+    }
+
+    document.getElementById("simulateBeforePrint").addEventListener("click", function () {
+      checkPrintEvent("beforeprint");
+    });
+    document.getElementById("simulateAfterPrint").addEventListener("click", function () {
+      checkPrintEvent("afterprint");
+    });
+
+    function updateMetrics() {
+      const width = preview.getBoundingClientRect().width;
+      const height = preview.getBoundingClientRect().height;
+      try {
+        const inner = preview.contentWindow;
+        const doc = preview.contentDocument;
+        if (!inner || !doc || !doc.documentElement) {
+          actualSize.textContent = "内部ページを読み込み中";
+          return;
+        }
+        const contentWidth = doc.documentElement.scrollWidth;
+        actualSize.textContent =
+          "枠 " + Math.round(width) + " × " + Math.round(height) +
+          " px ／ 内部viewport " + inner.innerWidth +
+          " px ／ 内容幅 " + contentWidth + " px";
+      } catch {
+        actualSize.textContent =
+          "枠 " + Math.round(width) + " × " + Math.round(height) +
+          " px（内部DOMの読取り不可）";
+      }
+    }
+
+    function selectSize(button) {
+      const width = Number(button.dataset.width);
+      const height = Number(button.dataset.height);
+      if (!Number.isFinite(width) || !Number.isFinite(height)) return;
+      preview.setAttribute("width", String(width));
+      preview.setAttribute("height", String(height));
+      preview.style.width = width + "px";
+      preview.style.height = height + "px";
+      preview.title =
+        "介護タクシー補助制度のプレビュー：" + width + " × " +
+        height + " CSS px";
+      buttons.forEach(function (item) {
+        item.setAttribute("aria-pressed", String(item === button));
+      });
+      selectedSize.textContent =
+        "指定サイズ：" + width + " × " + height + " CSS px";
+      requestAnimationFrame(updateMetrics);
+    }
+
+    controls.addEventListener("click", function (event) {
+      const button = event.target.closest("button[data-width]");
+      if (button && controls.contains(button)) selectSize(button);
+    });
+
+    document.getElementById("reloadPreview").addEventListener("click", function () {
+      actualSize.textContent = "内部ページを再読み込み中";
+      printCheckStatus.textContent = "本体を再読み込み中です。印刷前の保存状態もリセットされます。";
+      preview.src = "./index.html";
+    });
+
+    preview.addEventListener("load", function () {
+      updateMetrics();
+      printCheckStatus.textContent =
+        "本体を読み込みました。自治体検索とdetailsを設定し、印刷前・印刷後の順に確認できます。";
+    });
+    window.addEventListener("resize", updateMetrics);
+    selectSize(buttons.find(function (button) {
+      return button.dataset.width === "390";
+    }));
+  </script>
+</body>
+</html>
