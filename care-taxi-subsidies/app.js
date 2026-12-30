@@ -44,7 +44,7 @@
       const title = compact(heading ? heading.textContent : section.id);
       const copy = section.cloneNode(true);
       copy.querySelectorAll(
-        'script,style,noscript,#searchResults,#searchStatus,#areaCount,'
+        'script,style,noscript,.section-heading,#searchResults,#searchStatus,#areaCount,'
         + '#areaNoResults,[data-search-exclude]'
       ).forEach((element) => element.remove());
       copy.querySelectorAll(
@@ -57,7 +57,7 @@
         title,
         text,
         titleIndex: normalize(title),
-        textIndex: normalize(text + ' ' + keywords),
+        textIndex: normalize(title + ' ' + text + ' ' + keywords),
         order
       };
     });

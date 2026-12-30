@@ -96,7 +96,7 @@
     }
     .scroll-area {
       width: 100%;
-      max-height: calc(100vh - 260px);
+      max-height: none;
       min-height: 320px;
       overflow: auto;
       overscroll-behavior: contain;
@@ -136,6 +136,12 @@
       background: #fff0da;
       color: #6e4400;
     }
+  
+    .focus-preview .toolbar, .focus-preview .footnote { display:none; }
+    .focus-preview .scroll-area { padding:12px; min-height:0; overflow:visible; }
+    .focus-preview .device-shell { margin:0 auto; }
+    #exitFocus { position:fixed; top:12px; right:16px; z-index:20; }
+    [hidden] { display:none!important; }
   </style>
 </head>
 <body>
@@ -157,6 +163,7 @@
       <button type="button" data-width="1280" data-height="900"
         aria-pressed="false">デスクトップ 1280 × 900</button>
       <button type="button" id="reloadPreview" class="reload">再読み込み</button>
+      <button type="button" id="focusPreview">プレビューだけ表示</button>
     </div>
     <p class="dimensions" aria-live="polite" aria-atomic="true">
       <span id="selectedSize">指定サイズ：390 × 844 CSS px</span>
@@ -178,6 +185,7 @@
     </section>
   </header>
 
+  <button type="button" id="exitFocus" hidden>検証メニューへ戻る</button>
   <main>
     <div class="scroll-area" tabindex="0" role="region"
       aria-label="プレビュー領域。画面に収まらない場合は横・縦にスクロールできます。">
@@ -298,6 +306,15 @@
       preview.src = "./index.html";
     });
 
+    document.getElementById("focusPreview").addEventListener("click", function () {
+      document.body.classList.add("focus-preview");
+      document.getElementById("exitFocus").hidden = false;
+      window.scrollTo({top:0,behavior:"instant"});
+    });
+    document.getElementById("exitFocus").addEventListener("click", function () {
+      document.body.classList.remove("focus-preview");
+      document.getElementById("exitFocus").hidden = true;
+    });
     preview.addEventListener("load", function () {
       updateMetrics();
       printCheckStatus.textContent =

@@ -3549,3 +3549,9 @@ details.section-toggle {
     outline: 0;
   }
 }
+
+/* Use one header offset, and keep the phone reading area clear. */
+.report-section, .sources article, .contact-card { scroll-margin-top: 0; }
+@media (max-width: 900px) {
+  .back-top { position: static; inline-size: fit-content; margin: 14px auto 0; }
+}
