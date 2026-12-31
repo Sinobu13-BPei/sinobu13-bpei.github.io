@@ -73,6 +73,11 @@ function auditPage(){
  const filterCount=regionalList.querySelectorAll('.region').length;
  regionSearch.value='';regionSearch.dispatchEvent(new Event('input',{bubbles:true}));
  const restoredCount=regionalList.querySelectorAll('.region').length;
+ const freeSearch=document.querySelector('#hub-search-input');
+ freeSearch.value='沖縄県';freeSearch.dispatchEvent(new Event('input',{bubbles:true}));
+ const freeSearchResults=[...document.querySelectorAll('#hub-search-results a[role="option"]')].map(a=>a.innerText.replace(/[\\s　]+/g,' ').trim());
+ const freeSearchIrrelevant=freeSearchResults.filter(text=>!text.includes('沖縄県'));
+ freeSearch.value='';freeSearch.dispatchEvent(new Event('input',{bubbles:true}));
  const hospitalInput=document.querySelector('#hospitalGroupSearch');
  const hospitalRows=[...document.querySelectorAll('#hospitalGroupTable tbody tr')];
  hospitalInput.value='徳洲会';hospitalInput.dispatchEvent(new Event('input',{bubbles:true}));
@@ -101,7 +106,7 @@ function auditPage(){
  const footerDuplicates=footerPaths.filter((p,i)=>footerPaths.indexOf(p)!==i);
  const contactCount=document.querySelectorAll('#site-footer a[href^="mailto:"]').length;
  const footerWidth=footer?.clientWidth||0;
- return {width:innerWidth,documentWidth:document.documentElement.scrollWidth,regions:regions.length,buttons,checked:count,repairs:repaired.repaired,bad,footerLabels,footerDuplicates,footerWidth,contactCount,chapterLabels,tocValid,tocCount,duplicateLabels,filterCount,restoredCount,hospitalFiltered,hospitalRestored,hospitalRowCount:hospitalRows.length,buttonsClipped,duplicateIds,chartCount:canvas.length,chartFailures,chartsUnavailable,menuExpanded,menuClosed};
+ return {width:innerWidth,documentWidth:document.documentElement.scrollWidth,regions:regions.length,buttons,checked:count,repairs:repaired.repaired,bad,footerLabels,footerDuplicates,footerWidth,contactCount,chapterLabels,tocValid,tocCount,duplicateLabels,filterCount,restoredCount,freeSearchResults,freeSearchIrrelevant,hospitalFiltered,hospitalRestored,hospitalRowCount:hospitalRows.length,buttonsClipped,duplicateIds,chartCount:canvas.length,chartFailures,chartsUnavailable,menuExpanded,menuClosed};
 }
 const widths=[320,375,768,1280],report=[];
 try{
@@ -145,6 +150,8 @@ try{
   assert.deepEqual(result.duplicateIds,[],'Duplicate IDs are forbidden');
   assert.equal(result.filterCount,1,'Prefecture search for Shizuoka');
   assert.equal(result.restoredCount,47,'Clearing prefecture search restores all rows');
+  assert.ok(result.freeSearchResults.length>0,'Free-text search returns Okinawa links');
+  assert.deepEqual(result.freeSearchIrrelevant,[],'Free-text results must not include unrelated prefectures');
   assert.equal(result.hospitalFiltered,1,'Hospital group search filters to Tokushukai');
   assert.equal(result.hospitalRestored,result.hospitalRowCount,'Clearing hospital group search restores all rows');
   assert.deepEqual(result.buttonsClipped,[],'Link labels must not be clipped');
@@ -152,7 +159,7 @@ try{
   assert.deepEqual(result.chartFailures,[],'Every market graph must render or provide a visible error message');
   assert.ok(result.menuExpanded&&result.menuClosed,'Mobile shared menu open/close behavior');
 
-  const expectedFooter=["検体検査MKT ↗","医療サイバーセキュリティ白書2026 ↗","放射線管理・営業法務 ↗","医療・調剤・介護IT総合 ↗","医療IT｜PEST～KSF ↗","調剤IT｜PEST～KSF ↗","介護IT｜PEST～KSF ↗","診療所MKT分析 ↗","医師会 ↗","商社・HD ↗","JAHID","CT-MKT分析 ↗","MRI-MKT分析 ↗","救急医療MKT ↗","透析医療MKT ↗","検診MKT ↗","学会カレンダー（画像系） ↗","論文調査｜JRS・SMI・MSK ↗","VeterinaryーMKT ↗","戦略策定ハンドブック ↗","会食に関して ↗","お食事処 ↗","散策場所 ↗","動物医療MKT ↗"];
+  const expectedFooter=["検体検査MKT ↗","医療サイバーセキュリティ白書2026 ↗","放射線管理・営業法務 ↗","医療IT/電子カルテ ↗","医療IT｜PEST～KSF ↗","調剤IT｜PEST～KSF ↗","介護IT｜PEST～KSF ↗","診療所MKT分析 ↗","医師会 ↗","商社・HD ↗","JAHID","CT-MKT分析 ↗","CT地域・2040研究 ↗","MRI-MKT分析 ↗","ポケットエコーMKT ↗","救急医療MKT ↗","透析医療MKT ↗","検診MKT ↗","学会カレンダー（画像系） ↗","論文調査｜JRS・SMI・MSK・MVFI ↗","MVFI Literature Atlas ↗","VeterinaryーMKT ↗","戦略策定ハンドブック ↗","会食に関して ↗","お食事処 ↗","散策場所 ↗","動物医療MKT ↗","老健・特養転換戦略 ↗","介護タクシー補助制度調査 ↗","福祉タクシー K.assist ↗"];
   assert.deepEqual(result.footerLabels,expectedFooter,'footer navigation order and deduplication');
   assert.deepEqual(result.footerDuplicates,[],'Identical footer URL destinations must not repeat');
   assert.equal(result.contactCount,1,'one contact link in footer');
